@@ -4,12 +4,15 @@ import {
   bigint,
   bigserial,
   boolean,
+  date,
   index,
   integer,
   jsonb,
   numeric,
   pgTable,
-  text
+  serial,
+  text,
+  uniqueIndex
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 
@@ -418,3 +421,60 @@ export type SyncAnomalyInsert = typeof syncAnomalies.$inferInsert;
 export type IncidentSyncState = typeof incidentSyncState.$inferSelect;
 export type IncidentSyncStateInsert = typeof incidentSyncState.$inferInsert;
 export type VehicleStationHistory = typeof vehicleStationHistory.$inferSelect;
+
+/** Durable administrative backfill requests. Calendar dates are in Costa Rica time. */
+export const backfillRuns = pgTable("backfill_runs", {
+  id: serial().primaryKey(),
+  fromDate: date({ mode: "string" }).notNull(),
+  toDate: date({ mode: "string" }).notNull(),
+  status: text({ enum: ["pending", "running", "paused", "cancelled", "completed", "failed"] })
+    .notNull()
+    .default("pending"),
+  createdAt: timestamptz().notNull().defaultNow(),
+  startedAt: timestamptz(),
+  finishedAt: timestamptz()
+});
+
+/** Discovery is tracked independently for each calendar day, including empty days. */
+export const backfillDays = pgTable(
+  "backfill_days",
+  {
+    id: serial().primaryKey(),
+    runId: integer()
+      .notNull()
+      .references(() => backfillRuns.id, { onDelete: "cascade" }),
+    day: date({ mode: "string" }).notNull(),
+    status: text({ enum: ["pending", "running", "completed", "failed"] })
+      .notNull()
+      .default("pending"),
+    attempts: integer().notNull().default(0),
+    lastError: text(),
+    completedAt: timestamptz()
+  },
+  (table) => [
+    uniqueIndex("backfill_days_run_day_idx").on(table.runId, table.day),
+    index("backfill_days_status_idx").on(table.status, table.runId)
+  ]
+);
+
+/** A discovered incident is recorded before it is scheduled in Redis. */
+export const backfillItems = pgTable(
+  "backfill_items",
+  {
+    id: serial().primaryKey(),
+    runId: integer()
+      .notNull()
+      .references(() => backfillRuns.id, { onDelete: "cascade" }),
+    incidentId: integer().notNull(),
+    status: text({ enum: ["pending", "running", "completed", "partial", "failed"] })
+      .notNull()
+      .default("pending"),
+    attempts: integer().notNull().default(0),
+    lastError: text(),
+    completedAt: timestamptz()
+  },
+  (table) => [
+    uniqueIndex("backfill_items_run_incident_idx").on(table.runId, table.incidentId),
+    index("backfill_items_status_idx").on(table.status, table.runId)
+  ]
+);

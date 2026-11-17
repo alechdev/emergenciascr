@@ -51,6 +51,14 @@ export interface SigaeResponseEvent {
   codigo?: string;
 }
 
+/** Optional shared admission control for requests made by this client. */
+export interface SigaeRequestGate {
+  /** Resolves with a release function after the request is admitted. */
+  acquire(signal?: AbortSignal, requestTimeoutMs?: number): Promise<() => void | Promise<void>>;
+  /** Reports an upstream HTTP response before releasing the admission lease. */
+  onResponse?(status: number, retryAfterMs?: number): void | Promise<void>;
+}
+
 export interface SigaeClientOptions {
   baseUrl: string;
   credentials: SigaeCredentials;
@@ -61,6 +69,8 @@ export interface SigaeClientOptions {
   /** Requests in flight at once, shared by every caller of this client. */
   maxConcurrency?: number;
   onResponse?: (event: SigaeResponseEvent) => void;
+  /** Admission is acquired before the request timeout starts. */
+  requestGate?: SigaeRequestGate;
   /** Replaces the network layer, for tests. Cannot be combined with `proxy`. */
   fetch?: SigaeFetch;
   tracerProvider?: TracerProvider;
@@ -170,6 +180,25 @@ export function createSigaeClient(options: SigaeClientOptions): SigaeClient {
       return err(error);
     }
 
+    let releaseGate: (() => void | Promise<void>) | undefined;
+    try {
+      releaseGate = await options.requestGate?.acquire(callerSignal, requestTimeoutMs);
+    } catch (cause) {
+      release();
+      const aborted = callerSignal?.aborted ?? false;
+      const error = new SigaeError({
+        kind: aborted ? "aborted" : "network",
+        endpoint,
+        durationMs: 0,
+        message: aborted
+          ? "aborted while waiting for request admission"
+          : "request admission failed",
+        cause: sanitizeError(cause, secrets)
+      });
+      finish(endpoint, undefined, error, 0);
+      return err(error);
+    }
+
     return telemetry.tracer.startActiveSpan(
       `sigae ${endpoint}`,
       {
@@ -211,6 +240,7 @@ export function createSigaeClient(options: SigaeClientOptions): SigaeClient {
 
         let result: Result<SigaeResponse<SigaeEndpointTypes[E]>, SigaeError>;
         let httpStatus: number | undefined;
+        let retryAfterMs: number | undefined;
         try {
           let response: Response;
           try {
@@ -238,6 +268,8 @@ export function createSigaeClient(options: SigaeClientOptions): SigaeClient {
           }
 
           httpStatus = response.status;
+          if (httpStatus === 429)
+            retryAfterMs = parseRetryAfter(response.headers.get("retry-after"));
           let text: string;
           try {
             text = await abortable(response.text(), signal);
@@ -270,7 +302,19 @@ export function createSigaeClient(options: SigaeClientOptions): SigaeClient {
           );
         } finally {
           clearTimeout(timer);
-          release();
+          try {
+            if (httpStatus !== undefined)
+              await options.requestGate?.onResponse?.(httpStatus, retryAfterMs);
+          } catch {
+            // Admission control must not hide the upstream result.
+          }
+          try {
+            await releaseGate?.();
+          } catch {
+            // A failed release must not hide the request result; shared gates must expire leases.
+          } finally {
+            release();
+          }
         }
 
         finish(endpoint, span, result.isErr() ? result.error : result.value, elapsed(), httpStatus);
@@ -440,4 +484,12 @@ function safeDecode(value: string): string {
   } catch {
     return value;
   }
+}
+
+/** Parse the Retry-After header with a bounded maximum cooldown. */
+function parseRetryAfter(value: string | null): number | undefined {
+  if (!value) return undefined;
+  const seconds = /^\d+$/.test(value) ? Number(value) : NaN;
+  const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(value) - Date.now();
+  return Number.isFinite(delay) && delay >= 0 ? Math.min(delay, 15 * 60_000) : undefined;
 }

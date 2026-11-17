@@ -2,13 +2,14 @@
  * One-off, at the switch from the legacy sync: polls every incident the legacy sync left open
  * without tracking it (see `adoptLegacyOpenIncidents`). Run it with the sync-v2 image and
  * environment, next to the running service (each poll takes the incident's lock); it uses the
- * database and SIGAE, not Redis. Adopted incidents that are still open get their scheduled
+ * database, SIGAE and the shared Redis request limiter. Adopted incidents that are still open get their scheduled
  * polls from the service's next hourly queue resume.
  */
 import { closeDb, db } from "@bomberoscr/db/index";
 
 import { referenceResolver } from "@/config/pipeline";
-import { sigae } from "@/config/sigae";
+import { closeRedis } from "@/config/redis";
+import { backfillSigae, sigae } from "@/config/sigae";
 import logger from "@/lib/logger";
 import { adoptLegacyOpenIncidents } from "@/services/legacyOpen.service";
 
@@ -46,11 +47,16 @@ try {
   logger.error("adopting legacy open incidents failed", { error });
   exitCode = 1;
 } finally {
-  const closed = await Promise.allSettled([closeDb(), sigae.close()]);
+  const closed = await Promise.allSettled([
+    closeDb(),
+    sigae.close(),
+    backfillSigae.close(),
+    closeRedis()
+  ]);
   for (const [index, outcome] of closed.entries()) {
     if (outcome.status === "fulfilled") continue;
     logger.error("closing a connection failed", {
-      connection: index === 0 ? "database" : "sigae",
+      connection: ["database", "sigae", "backfill sigae", "redis"][index],
       error: outcome.reason
     });
     exitCode = 1;

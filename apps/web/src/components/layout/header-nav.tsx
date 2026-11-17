@@ -11,6 +11,9 @@ export function HeaderNav({ className }: { className?: string }) {
   const pathname = location.pathname;
 
   const getActiveTab = () => {
+    if (pathname.startsWith("/admin/")) {
+      return "";
+    }
     if (pathname === "/" || pathname === "") {
       return "inicio";
     }

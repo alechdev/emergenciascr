@@ -2,9 +2,9 @@ import { closeDb, db, sql } from "@bomberoscr/db/index";
 import { countIncidentsByPhase } from "@bomberoscr/sync-domain/persist";
 
 import env from "@/config/env";
-import { referenceResolver } from "@/config/pipeline";
+import { backfillReferenceResolver, referenceResolver } from "@/config/pipeline";
 import { closeRedis, redis } from "@/config/redis";
-import { lastSigaeSuccessAt, sigae } from "@/config/sigae";
+import { backfillSigae, lastSigaeSuccessAt, sigae } from "@/config/sigae";
 import { type HealthServer, startHealthServer } from "@/lib/health";
 import { removeFinishedJob, removeLegacyQueues } from "@/lib/jobs";
 import logger from "@/lib/logger";
@@ -18,6 +18,7 @@ import {
 import { createPollScheduler } from "@/queues/incidentPoll.queue";
 import { allQueues } from "@/queues/index";
 import { referenceQueue } from "@/queues/reference.queue";
+import { createBackfillWorkers, reconcileBackfills } from "@/workers/backfill.worker";
 import { createIncidentDiscoveryWorker } from "@/workers/incidentDiscovery.worker";
 import { createIncidentPollWorker } from "@/workers/incidentPoll.worker";
 import { createReferenceWorker } from "@/workers/reference.worker";
@@ -59,6 +60,19 @@ let health: HealthServer | undefined;
 let stopObservingQueues: (() => void) | undefined;
 let stopObservingPhases: (() => void) | undefined;
 let telemetry: Telemetry | undefined;
+let backfillTimer: ReturnType<typeof setInterval> | undefined;
+let backfillReconciliation: Promise<void> | undefined;
+
+function reconcileBackfillWork(): void {
+  if (backfillReconciliation) return;
+  backfillReconciliation = reconcileBackfills(db)
+    .catch((error: unknown) => {
+      logger.error("backfill reconciliation failed", { error });
+    })
+    .finally(() => {
+      backfillReconciliation = undefined;
+    });
+}
 
 async function main(): Promise<void> {
   logger.info("starting sync-v2", { telemetry: telemetry?.enabled ?? false });
@@ -103,9 +117,19 @@ async function main(): Promise<void> {
     createStationsWorker(),
     createVehiclesWorker(),
     createIncidentDiscoveryWorker({ db, sigae, scheduler: createPollScheduler(), now }),
-    createIncidentPollWorker({ db, sigae, references: referenceResolver, now })
+    createIncidentPollWorker({ db, sigae, references: referenceResolver, now }),
+    ...createBackfillWorkers(
+      { db, sigae: backfillSigae },
+      { db, sigae: backfillSigae, references: backfillReferenceResolver, now },
+      createPollScheduler()
+    )
   );
   queueEvents.push(...reference.queueEvents);
+  // A process-local timer also recovers work if Redis loses its scheduler keys while the
+  // service stays up. Database rows are authoritative and BullMQ job IDs deduplicate.
+  reconcileBackfillWork();
+  backfillTimer = setInterval(reconcileBackfillWork, 10_000);
+  backfillTimer.unref();
 
   // Reference data runs once at boot, then on the 12h cron. A boot job postponed by the
   // previous shutdown is still delayed, and adding the same ID again leaves it as is.
@@ -165,7 +189,9 @@ function shutdown(reason: string, exitCode: number): Promise<void> {
       exit(1);
     }, SHUTDOWN_TIMEOUT_MS);
 
+    if (backfillTimer) clearInterval(backfillTimer);
     const steps: [string, () => Promise<unknown>][] = [
+      ["backfill reconciliation", async () => backfillReconciliation],
       ["workers", () => Promise.all(workers.map(closeWorker))],
       ["queue metrics", async () => stopObservingQueues?.()],
       ["phase metrics", async () => stopObservingPhases?.()],
@@ -174,7 +200,7 @@ function shutdown(reason: string, exitCode: number): Promise<void> {
       ["health endpoint", async () => health?.close()],
       ["redis", closeRedis],
       ["database", closeDb],
-      ["sigae client", () => sigae.close()]
+      ["sigae client", () => Promise.all([sigae.close(), backfillSigae.close()])]
     ];
     for (const [name, step] of steps) {
       try {

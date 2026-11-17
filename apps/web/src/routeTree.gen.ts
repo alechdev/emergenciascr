@@ -24,6 +24,7 @@ import { Route as IncidentsIncidentesIndexRouteImport } from './routes/_incident
 import { Route as DashboardEstacionesIndexRouteImport } from './routes/_dashboard/estaciones/index'
 import { Route as DashboardIncidentesSlugRouteImport } from './routes/_dashboard/incidentes/$slug'
 import { Route as DashboardEstacionesNameRouteImport } from './routes/_dashboard/estaciones/$name'
+import { Route as DashboardAdminBackfillRouteImport } from './routes/_dashboard/admin/backfill'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -101,6 +102,11 @@ const DashboardEstacionesNameRoute = DashboardEstacionesNameRouteImport.update({
   path: '/estaciones/$name',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAdminBackfillRoute = DashboardAdminBackfillRouteImport.update({
+  id: '/admin/backfill',
+  path: '/admin/backfill',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/api/$': typeof ApiSplatRoute
   '/api/': typeof ApiIndexRoute
+  '/admin/backfill': typeof DashboardAdminBackfillRoute
   '/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/estaciones/': typeof DashboardEstacionesIndexRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/api/$': typeof ApiSplatRoute
   '/api': typeof ApiIndexRoute
+  '/admin/backfill': typeof DashboardAdminBackfillRoute
   '/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/estaciones': typeof DashboardEstacionesIndexRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/_dashboard/': typeof DashboardIndexRoute
   '/api/': typeof ApiIndexRoute
+  '/_dashboard/admin/backfill': typeof DashboardAdminBackfillRoute
   '/_dashboard/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/_dashboard/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/_dashboard/estaciones/': typeof DashboardEstacionesIndexRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/.well-known/api-catalog'
     | '/api/$'
     | '/api/'
+    | '/admin/backfill'
     | '/estaciones/$name'
     | '/incidentes/$slug'
     | '/estaciones/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/.well-known/api-catalog'
     | '/api/$'
     | '/api'
+    | '/admin/backfill'
     | '/estaciones/$name'
     | '/incidentes/$slug'
     | '/estaciones'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/_dashboard/'
     | '/api/'
+    | '/_dashboard/admin/backfill'
     | '/_dashboard/estaciones/$name'
     | '/_dashboard/incidentes/$slug'
     | '/_dashboard/estaciones/'
@@ -320,11 +332,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEstacionesNameRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/admin/backfill': {
+      id: '/_dashboard/admin/backfill'
+      path: '/admin/backfill'
+      fullPath: '/admin/backfill'
+      preLoaderRoute: typeof DashboardAdminBackfillRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
 interface DashboardRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardAdminBackfillRoute: typeof DashboardAdminBackfillRoute
   DashboardEstacionesNameRoute: typeof DashboardEstacionesNameRoute
   DashboardIncidentesSlugRoute: typeof DashboardIncidentesSlugRoute
   DashboardEstacionesIndexRoute: typeof DashboardEstacionesIndexRoute
@@ -332,6 +352,7 @@ interface DashboardRouteChildren {
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardAdminBackfillRoute: DashboardAdminBackfillRoute,
   DashboardEstacionesNameRoute: DashboardEstacionesNameRoute,
   DashboardIncidentesSlugRoute: DashboardIncidentesSlugRoute,
   DashboardEstacionesIndexRoute: DashboardEstacionesIndexRoute,

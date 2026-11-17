@@ -8,6 +8,7 @@ export {
   type SigaeCredentials,
   type SigaeOutcome,
   type SigaeResponseEvent,
+  type SigaeRequestGate,
   type SigaeResult
 } from "./client";
 export {

@@ -1,5 +1,7 @@
 import { DelayedError } from "bullmq";
 
+import { redis } from "@/config/redis";
+import { withIncidentLease } from "@/lib/incident-lease";
 import { RetryLaterError, createWorker } from "@/lib/jobs";
 import logger from "@/lib/logger";
 import { infraRetryDelayMs, nextPollFor } from "@/lib/schedule";
@@ -40,7 +42,9 @@ export function createIncidentPollWorker(deps: PollDeps) {
       const { incidentId } = job.data;
       let outcome: Awaited<ReturnType<typeof pollIncident>>;
       try {
-        outcome = await pollIncident(deps, { incidentId, jobId: job.id });
+        outcome = await withIncidentLease(redis, incidentId, () =>
+          pollIncident(deps, { incidentId, jobId: job.id })
+        );
       } catch (error) {
         const retries = (job.data.retries ?? 0) + 1;
         const delayMs = infraRetryDelayMs(retries);

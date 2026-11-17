@@ -25,7 +25,7 @@ export type PollDeps = Omit<SyncIncidentDeps, "span"> & {
  */
 export async function pollIncident(
   deps: PollDeps,
-  job: { incidentId: number; jobId?: string }
+  job: { incidentId: number; jobId?: string; force?: boolean }
 ): Promise<SyncIncidentOutcome> {
   const tracer = deps.tracer ?? trace.getTracer("sync-v2");
   const log = deps.log ?? logger;
@@ -39,7 +39,8 @@ export async function pollIncident(
       try {
         const outcome = await syncIncident(
           { ...deps, span: (name, step) => inSpan(tracer, name, step) },
-          incidentId
+          incidentId,
+          { force: job.force }
         );
         span.setAttributes({
           "sync.poll.result": outcome.kind,

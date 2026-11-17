@@ -29,6 +29,23 @@ Reference data runs as one `reference` job, in order: provinces, cantons and dis
 
 See [`.env.example`](./.env.example). `SIGAE_PROXY_URL` is optional; when set, every SIGAE request goes through it. At boot the service pings SIGAE and logs the result; a failed ping is logged but doesn't stop it.
 
+## Historical backfills
+
+After applying the database migrations, set `ADMIN_TOKEN` for the web app and open
+`/admin/backfill`. A date range creates durable per-day discovery work; every discovered
+incident is force-refreshed through the normal sync pipeline. The dashboard shows progress,
+failures and controls for pausing, cancelling and retrying. PostgreSQL stores the work and
+sync-v2 reconstructs missing queue jobs every 10 seconds, including after Redis data loss.
+Pausing or cancelling stops new work; a job already running can still finish.
+
+`SIGAE_REQUESTS_PER_SECOND` (default 4) and `SIGAE_MAX_IN_FLIGHT` (default 4, minimum 2)
+limit HTTP requests across sync-v2 processes. Live requests have priority, and background
+requests leave one in-flight slot available for live traffic. A SIGAE 429 applies a shared
+cooldown. All sync-v2 replicas targeting the same SIGAE service must share the same Redis and
+the same limit values. Tune the defaults to the capacity of the upstream service. Running the
+legacy sync service or standalone SIGAE scripts at the same time adds traffic outside this
+limit.
+
 ## Observability
 
 - Logs are JSON lines on stdout (pretty in `NODE_ENV=development`), plus OpenTelemetry. They never contain SIGAE bodies, credentials or the proxy URL.

@@ -16,6 +16,8 @@ const EnvSchema = z.object({
   SIGAE_PASSWORD: z.string().min(1),
   SIGAE_COD_SYS: z.string().min(1),
   SIGAE_PROXY_URL: optional(z.url()),
+  SIGAE_REQUESTS_PER_SECOND: z.coerce.number().int().min(1).default(4),
+  SIGAE_MAX_IN_FLIGHT: z.coerce.number().int().min(2).default(4),
   HEALTH_PORT: z.coerce.number().int().min(1).max(65535).default(8080),
   HEALTH_HOST: optional(z.string()).transform((value) => value ?? "127.0.0.1"),
   OTEL_EXPORTER_OTLP_ENDPOINT: optional(z.url()),

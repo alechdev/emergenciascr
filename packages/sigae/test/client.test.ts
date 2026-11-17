@@ -688,3 +688,74 @@ function callEndpoint(client: SigaeClient, endpoint: SigaeEndpoint): AnyResult {
   };
   return calls[endpoint]();
 }
+
+describe("shared request admission", () => {
+  test("waits for admission before starting the timeout and releases the slot", async () => {
+    let admit!: () => void;
+    const release = vi.fn();
+    const gate = {
+      acquire: vi.fn(
+        () =>
+          new Promise<() => void>((resolve) => {
+            admit = () => resolve(release);
+          })
+      )
+    };
+    const fetch = vi.fn(async () => json(loadFixture("ObtenerProvinciaLista", "ok")));
+    const client = createSigaeClient({
+      baseUrl: BASE_URL,
+      credentials: CREDENTIALS,
+      timeoutMs: 5,
+      requestGate: gate,
+      fetch
+    });
+    const result = client.getProvinces();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(fetch).not.toHaveBeenCalled();
+    admit();
+    expect((await result).isOk()).toBe(true);
+    expect(release).toHaveBeenCalledOnce();
+    await client.close();
+  });
+
+  test("reports admission errors without making a request", async () => {
+    const fetch = vi.fn();
+    const client = createSigaeClient({
+      baseUrl: BASE_URL,
+      credentials: CREDENTIALS,
+      requestGate: {
+        acquire: async () => {
+          throw new Error("limiter unavailable");
+        }
+      },
+      fetch
+    });
+    const result = await client.getProvinces();
+    expect(result.isErr()).toBe(true);
+    if (result.isErr()) expect(result.error.kind).toBe("network");
+    expect(fetch).not.toHaveBeenCalled();
+    await client.close();
+  });
+
+  test("reports upstream throttling to the gate before releasing it", async () => {
+    const events: string[] = [];
+    const report = vi.fn(async () => {
+      events.push("report");
+    });
+    const client = createSigaeClient({
+      baseUrl: BASE_URL,
+      credentials: CREDENTIALS,
+      requestGate: {
+        acquire: async () => () => {
+          events.push("release");
+        },
+        onResponse: report
+      },
+      fetch: async () => new Response("throttled", { status: 429, headers: { "retry-after": "2" } })
+    });
+    expect((await client.getProvinces()).isErr()).toBe(true);
+    expect(report).toHaveBeenCalledWith(429, 2000);
+    expect(events).toEqual(["report", "release"]);
+    await client.close();
+  });
+});

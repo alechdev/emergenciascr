@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./backfill": "./src/backfill/index.ts",
     "./lifecycle": "./src/lifecycle/index.ts",
     "./normalize": "./src/normalize/index.ts",
     "./persist": "./src/persist/index.ts",

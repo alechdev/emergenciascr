@@ -5,10 +5,16 @@
     "packages/*"
   ],
   "scripts": {
+    "setup": ".agents/setup",
     "dev": "bun run --cwd apps/web dev",
     "dev:web": "bun run --cwd apps/web dev",
     "dev:sync": "bun run --cwd apps/sync-v2 dev",
     "dev:all": "concurrently --names web,sync --prefix-colors auto \"bun run --cwd apps/web dev\" \"bun run --cwd apps/sync-v2 dev\"",
+    "dev:seeded": "bun run --cwd packages/db dev:web",
+    "dev:fake": "bun run --cwd packages/db seed:live",
+    "dev:local": "concurrently --names web,fake --prefix-colors auto \"bun run --cwd packages/db dev:web\" \"bun run --cwd packages/db seed:live\"",
+    "seed:dev": "bun run --cwd packages/db seed:dev",
+    "seed:reset": "bun run --cwd packages/db seed:reset",
     "lint:check": "bun run --cwd apps/web lint",
     "lint:safefix": "bun run --cwd apps/web lint:fix",
     "lint:next": "next lint",

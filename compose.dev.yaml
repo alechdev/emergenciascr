@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: emergenciascr-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bomberos
+      POSTGRES_PASSWORD: bomberos-local
+      POSTGRES_DB: emergenciascr_dev
+      TZ: UTC
+    ports:
+      - "127.0.0.1:25434:5432"
+    volumes:
+      - emergenciascr-dev-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bomberos -d emergenciascr_dev -h 127.0.0.1"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  emergenciascr-dev-postgres:

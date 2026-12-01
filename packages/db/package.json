@@ -22,6 +22,11 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsgo --noEmit",
+    "test": "vitest run",
+    "seed:dev": "bun run scripts/dev/seed.ts",
+    "seed:live": "bun run scripts/dev/live.ts",
+    "seed:reset": "bun run scripts/dev/seed.ts --reset",
+    "dev:web": "bun run scripts/dev/web.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "drizzle:migrate": "drizzle-kit migrate",
     "drizzle:generate": "drizzle-kit generate",

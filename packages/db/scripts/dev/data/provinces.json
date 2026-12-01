@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "SAN JOSE", "code": "1 " },
+  { "id": 2, "name": "ALAJUELA", "code": "2 " },
+  { "id": 3, "name": "CARTAGO", "code": "3 " },
+  { "id": 4, "name": "HEREDIA", "code": "4 " },
+  { "id": 9, "name": "LIMON", "code": "7 " },
+  { "id": 19, "name": "PUNTARENAS", "code": "6 " },
+  { "id": 20, "name": "GUANACASTE", "code": "5 " }
+]

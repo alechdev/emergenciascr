@@ -1,0 +1,6354 @@
+[
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 4432
+  },
+  {
+    "details": "SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 3780
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 3335
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 3191
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 2110
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 1966
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1741
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 1501
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1344
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 889
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 834
+  },
+  {
+    "details": "ATAQUE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 681
+  },
+  {
+    "details": "SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 655
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 641
+  },
+  {
+    "details": "ESCAPE DE GAS LP",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 623
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 572
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 451
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 439
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 412
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.9",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 406
+  },
+  {
+    "details": "CAIDA DE ARBOL SOBRE TENDIDO ELECTRICO",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 381
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 374
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 372
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 357
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 355
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 351
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 327
+  },
+  {
+    "details": "RESCATE DE PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 317
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 312
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 289
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 275
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 255
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 253
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 245
+  },
+  {
+    "details": "CORTO CIRCUITO EN ACOMETIDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.6",
+    "n": 241
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 240
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 233
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 231
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 224
+  },
+  {
+    "details": "RESCATE DE PEREZOSO EN TENDIDO ELECTRICO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 216
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 215
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 212
+  },
+  {
+    "details": "ARBOL CON FUEGO",
+    "incident_code": "1",
+    "specific_code": "1.2.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.4",
+    "n": 211
+  },
+  {
+    "details": "ATAQUE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 199
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 198
+  },
+  {
+    "details": "RESCATE DE OSO PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 188
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 178
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 174
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 174
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 174
+  },
+  {
+    "details": "PEREZOSO EN TENDIDO ELECTRICO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 172
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 171
+  },
+  {
+    "details": "RESCATE DE OSO PEREZOSO EN TENDIDO ELECTRICO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 163
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 160
+  },
+  {
+    "details": "ESCAPE DE GAS LP CILINDRO 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 156
+  },
+  {
+    "details": "ESCAPE DE GAS LP SE DESCONOCE LA CAPACIDAD DEL CILINDRO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 148
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 145
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 142
+  },
+  {
+    "details": "ESCAPE DE GAS LP CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 140
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 137
+  },
+  {
+    "details": "SERPIENTE DENTRO DE VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 135
+  },
+  {
+    "details": "PEREZOSO EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 128
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 128
+  },
+  {
+    "details": "RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 125
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN UN ARBOL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 125
+  },
+  {
+    "details": "SERPIENTE EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 122
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 118
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 115
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 112
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 109
+  },
+  {
+    "details": "ESCAPE LPG EN ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 106
+  },
+  {
+    "details": "RESCATE DE PEREZOSO EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 105
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 103
+  },
+  {
+    "details": "SERPIENTE EN VIA PUBLICA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 101
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 101
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 95
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 95
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "9",
+    "specific_code": "9.3.3.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 95
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 94
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 94
+  },
+  {
+    "details": "AMENAZA DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 93
+  },
+  {
+    "details": "ATAQUE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 92
+  },
+  {
+    "details": "ESCAPE DE GAS LP SE DESCONOCE CAPACIDAD DEL CILINDRO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 91
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 91
+  },
+  {
+    "details": "SERPIENTE EN VIVIENDA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 90
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 89
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "9",
+    "specific_code": "9.2.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 89
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "9",
+    "specific_code": "9.3.3.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 87
+  },
+  {
+    "details": "ESTACION DE CARTAGO REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 87
+  },
+  {
+    "details": "AMENAZA ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 86
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 85
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 85
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 82
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 82
+  },
+  {
+    "details": "RESCATE DE OSO PEREZOSO EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 82
+  },
+  {
+    "details": "RESCATE DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 81
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS SECUNDARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 80
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 80
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 80
+  },
+  {
+    "details": "SERPIENTE EN CENTRO EDUCATIVO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 79
+  },
+  {
+    "details": "AMENAZA DE CANINO EN VIA PUBLICA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 78
+  },
+  {
+    "details": "ATAQUE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 76
+  },
+  {
+    "details": "RESCATE DE FELINO",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 76
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 75
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 75
+  },
+  {
+    "details": "ATAQUE POR ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 73
+  },
+  {
+    "details": "COLISION DE VEHICULOS CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 72
+  },
+  {
+    "details": "CAIDA DE ARBOL SOBRE TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 72
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 70
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 69
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 69
+  },
+  {
+    "details": "FUEGO EN MOTOCICLETA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.4",
+    "n": 68
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 68
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VIVIENDA CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 67
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "9",
+    "specific_code": "9.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 67
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 67
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 66
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 65
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 65
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 64
+  },
+  {
+    "details": "ESTACION DE BAGACES REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 61
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.2.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 60
+  },
+  {
+    "details": "ESTACION DE TURRIALBA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 60
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.2.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 59
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN CENTRO EDUCATIVO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 58
+  },
+  {
+    "details": "ESCAPE DE GAS LP",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 58
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 57
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN CENTRO EDUCATIVO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 57
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS SECUNDARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 56
+  },
+  {
+    "details": "ESCAPE DE GAS LP",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.6.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 55
+  },
+  {
+    "details": "COLISION DE VEHICULO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 54
+  },
+  {
+    "details": "SALIDA DE HUMO EN ESTRUCTURA POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 54
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 54
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VEHICULO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.2",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.2",
+    "n": 53
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR DE VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 53
+  },
+  {
+    "details": "AMENAZA DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 53
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS SECUNDARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 53
+  },
+  {
+    "details": "SERPIENTE DENTRO DE UNA VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 53
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN UN CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 52
+  },
+  {
+    "details": "SALIDA DE HUMO POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 52
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 52
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 50
+  },
+  {
+    "details": "REVISION POR OLOR NO DETERMINADO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 50
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 49
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.6.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 49
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 49
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 49
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "9",
+    "specific_code": "9.3.3.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 49
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 49
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DEL SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 48
+  },
+  {
+    "details": "FUEGO EN VEHICULO DE CARGA PESADA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.2.1",
+    "n": 47
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 47
+  },
+  {
+    "details": "ARBOL CON FUEGO",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.4",
+    "n": 46
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 46
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 45
+  },
+  {
+    "details": "AMENAZA DE CANINO EN VIA PUBLICA",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 45
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.1",
+    "n": 45
+  },
+  {
+    "details": "SALIDA DE HUMO EN ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 45
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 45
+  },
+  {
+    "details": "RESCATE ANIMAL EN TENDIDO ELECTRICO",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 44
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN CILINDRO DE 25 LB",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 44
+  },
+  {
+    "details": "ESTACION DEL ROBLE REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 43
+  },
+  {
+    "details": "COLISION DE VEHICULO CONTRA OBJETO FIJO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 43
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA RESCATE DE PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 43
+  },
+  {
+    "details": "RESCATE DE FELINO ATRAPADO ENTRE DOS PAREDES",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 42
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 41
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.9",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 41
+  },
+  {
+    "details": "ESTACION DE BELEN REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 40
+  },
+  {
+    "details": "PRECIPITACION DE VEHICULO A UN GUINDO",
+    "incident_code": "7",
+    "specific_code": "7.1.5",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.5",
+    "n": 40
+  },
+  {
+    "details": "AMENAZA DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 40
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN UN ARBOL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 40
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 40
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO PRIMARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 40
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS PRIMARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 40
+  },
+  {
+    "details": "ESTACION DE TURRIALBA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 40
+  },
+  {
+    "details": "AMENAZA DE COCODRILO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.2",
+    "n": 40
+  },
+  {
+    "details": "ESTACION DE GRECIA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 39
+  },
+  {
+    "details": "CORTO CIRCUITO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 39
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 39
+  },
+  {
+    "details": "CAIDA DE ARBOL SOBRE TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 39
+  },
+  {
+    "details": "CORTO CIRCUITO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 38
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 38
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE DENTRO DE VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 38
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 38
+  },
+  {
+    "details": "ESCAPE DE GAS L.P",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 38
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO SECUNDARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 37
+  },
+  {
+    "details": "AMENAZA ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 37
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 37
+  },
+  {
+    "details": "ESTACION DE PALMAR NORTE REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 37
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 37
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN UN ARBOL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 37
+  },
+  {
+    "details": "SERPIENTE EN EL PATIO DE LA VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 37
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.14",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 36
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "9",
+    "specific_code": "9.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 36
+  },
+  {
+    "details": "ESTACION DE TURRIALBA REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 35
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 35
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 34
+  },
+  {
+    "details": "SERPIENTE EN ESTRUCTURA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 34
+  },
+  {
+    "details": "ESTACION DE BELEN REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 34
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "9",
+    "specific_code": "9.3.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 34
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 34
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA RESCATE DE PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 34
+  },
+  {
+    "details": "COLISION CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 34
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 34
+  },
+  {
+    "details": "ESTACION DE ATENAS REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 34
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 34
+  },
+  {
+    "details": "ESTACION DE PARAISO REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 33
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.10",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 33
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 33
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 33
+  },
+  {
+    "details": "ESTACION DE PALMARES REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 32
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 32
+  },
+  {
+    "details": "REVISION POR OLOR NO DETERMINADO",
+    "incident_code": "9",
+    "specific_code": "9.2.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 32
+  },
+  {
+    "details": "SERPIENTE",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 32
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 32
+  },
+  {
+    "details": "ESTACION DE GARABITO REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 32
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 32
+  },
+  {
+    "details": "COLISION DE VEHICULOS CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 32
+  },
+  {
+    "details": "CORTO CIRCUITO EN ACOMETIDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.6",
+    "n": 32
+  },
+  {
+    "details": "AMENAZA DE CANINO EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 32
+  },
+  {
+    "details": "ACTIVACION DE ALARMA CONTRA INCENDIOS",
+    "incident_code": "9",
+    "specific_code": "9.2.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.6",
+    "n": 32
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN VIA PUBLICA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 32
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONAS ATRAPADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 31
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 31
+  },
+  {
+    "details": "SALIDA DE HUMO POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.8",
+    "n": 31
+  },
+  {
+    "details": "ESTACION DE GARABITO REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 31
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 31
+  },
+  {
+    "details": "CORTO CIRCUITO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 31
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.13",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 31
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 31
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DEL SUELO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 31
+  },
+  {
+    "details": "SERPIENTE EN EL PATIO DE UNA VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 31
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.1.1",
+    "n": 30
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 30
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 30
+  },
+  {
+    "details": "ESTACION DE SANTA ANA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 30
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR DE VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 30
+  },
+  {
+    "details": "CORTO CIRCUITO EN ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 30
+  },
+  {
+    "details": "ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 30
+  },
+  {
+    "details": "ESCAPE LPG EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 30
+  },
+  {
+    "details": "AMENAZA DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 30
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 29
+  },
+  {
+    "details": "FUEGO EN AUTOBUS",
+    "incident_code": "1",
+    "specific_code": "1.4.1.6.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.6.1",
+    "n": 29
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VIVIENDA SE DESCONOCE LA CAPACIDAD DEL CILINDRO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 29
+  },
+  {
+    "details": "ARBOL CON FUEGO",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.4",
+    "n": 29
+  },
+  {
+    "details": "COLISION DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 29
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 29
+  },
+  {
+    "details": "RESCATE DE FELINO ATRAPADO EN MEDIO DE DOS PAREDES",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 29
+  },
+  {
+    "details": "PUERCO ESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 28
+  },
+  {
+    "details": "AMENAZA DE PUERCO ESPIN",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 28
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 28
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 28
+  },
+  {
+    "details": "SERPIENTE EN LOCAL COMERCIAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 28
+  },
+  {
+    "details": "RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 28
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 28
+  },
+  {
+    "details": "AMENAZA POR CAIDA DE ROTULO",
+    "incident_code": "9",
+    "specific_code": "9.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.2",
+    "n": 28
+  },
+  {
+    "details": "ESCAPE DE GAS LP DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 27
+  },
+  {
+    "details": "ESTACION DE CIUDAD QUESADA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 27
+  },
+  {
+    "details": "CAIDA DE ARBOL EN TENDIDO ELECTRICO",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 27
+  },
+  {
+    "details": "RESCATE DE FELINO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 27
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 27
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 27
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 27
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 26
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.13",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 26
+  },
+  {
+    "details": "ESTACION DE GOLFITO REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 26
+  },
+  {
+    "details": "ESTACION DE PALMARES REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 26
+  },
+  {
+    "details": "ESCAPE DE GAS L.P. EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 26
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.1",
+    "n": 26
+  },
+  {
+    "details": "AMENAZA DE PUERCOESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 26
+  },
+  {
+    "details": "FUEGO CONTROLADO POR INTERESADOS",
+    "incident_code": "9",
+    "specific_code": "9.2.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 26
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS CON PERSONAS ATRAPADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 25
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 25
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 25
+  },
+  {
+    "details": "ESTACION DE NICOYA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 25
+  },
+  {
+    "details": "SALIDA DE HUMO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 25
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN CENTRO EDUCATIVO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 25
+  },
+  {
+    "details": "RESCATE DE FELINO ATRAPADO",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 25
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 25
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 25
+  },
+  {
+    "details": "COLISION DE VEHICULO CONTRA OBJETO FIJO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 25
+  },
+  {
+    "details": "QUEMA DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 25
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 25
+  },
+  {
+    "details": "AMENAZA DE PUERCOESPIN",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 24
+  },
+  {
+    "details": "AMENAZA DE PUERCO ESPIN",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 24
+  },
+  {
+    "details": "ATAQUE DE CANINO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 24
+  },
+  {
+    "details": "ARBOL CON FUEGO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.4",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE NICOYA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 24
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.14",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 24
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 24
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "9",
+    "specific_code": "9.3.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA RESCATE DE OSO PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 24
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.1.1",
+    "n": 24
+  },
+  {
+    "details": "AMENAZA DE CANINO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 24
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO SECUNDARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 24
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN CENTRO EDUCATIVO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 24
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "9",
+    "specific_code": "9.3.3.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE LA CRUZ REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 24
+  },
+  {
+    "details": "CORTO CIRCUITO EN ACOMETIDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.6",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE ESPARZA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 24
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 23
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 23
+  },
+  {
+    "details": "ACTIVACION DE ALARMA CONTRA INCENDIO",
+    "incident_code": "9",
+    "specific_code": "9.2.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.6",
+    "n": 23
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 23
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO PRIMARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 23
+  },
+  {
+    "details": "ESTACION DE SARCHI REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 23
+  },
+  {
+    "details": "ESTACION DE LA FORTUNA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 23
+  },
+  {
+    "details": "ATAQUE DE ABEJAS A UN MASCULINO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 23
+  },
+  {
+    "details": "CORTO CIRCUITO EN ACOMETIDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.6",
+    "n": 23
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 22
+  },
+  {
+    "details": "ESTACION DE NARANJO REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 22
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 22
+  },
+  {
+    "details": "ESTACION DE SANTO DOMINGO REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 22
+  },
+  {
+    "details": "SERPIENTE EN VEHICULO",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 22
+  },
+  {
+    "details": "ENJMABRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 22
+  },
+  {
+    "details": "AMENAZA ANIMAL DENTRO DE VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 22
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "9",
+    "specific_code": "9.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 22
+  },
+  {
+    "details": "ESTACION DE CIUDAD QUESADA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 22
+  },
+  {
+    "details": "ESTACION DE CAÑAS REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 22
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 22
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 21
+  },
+  {
+    "details": "RESCATE DE PEREZOSO DENTRO DE VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 21
+  },
+  {
+    "details": "FUEGO EN UNA VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 21
+  },
+  {
+    "details": "ESTACION DEL ROBLE REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 21
+  },
+  {
+    "details": "TENDIDO ELECTRICO A NIVEL DE SUELO",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 21
+  },
+  {
+    "details": "QUEMA DE BASURA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.1",
+    "n": 21
+  },
+  {
+    "details": "ESCAPE GAS LP EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 21
+  },
+  {
+    "details": "CORTO CIRCUITO EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 21
+  },
+  {
+    "details": "ESTACION DEL ROBLE REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 21
+  },
+  {
+    "details": "FELINO ATRAPADO ENTRE DOS PAREDES",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.2",
+    "n": 21
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 21
+  },
+  {
+    "details": "ESTACION DE TURRIALBA REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE GRECIA REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 20
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA ACCIDENTE DE TRANSITO",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 20
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 20
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN VIVIENDA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE QUEPOS REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 20
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VIVIENDA CILINDRO CON CAPACIDAD DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DEL ROBLE REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 20
+  },
+  {
+    "details": "AMENAZA DE CANINO EN VIA PUBLICA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 20
+  },
+  {
+    "details": "CORTO CIRCUITO EN ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 20
+  },
+  {
+    "details": "ESCAPE GAS LP EN CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE SANTA CRUZ REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE CARTAGO REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 20
+  },
+  {
+    "details": "CAIDA DE ARBOL SOBRE TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 20
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 20
+  },
+  {
+    "details": "PUERCOESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 20
+  },
+  {
+    "details": "ESCAPE DE GAS LP CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.6.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 20
+  },
+  {
+    "details": "AMENAZA DE PUERCO ESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 20
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.6",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 20
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN CILINDRO 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 20
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 20
+  },
+  {
+    "details": "ESTACION DE EL ROBLE REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 19
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 19
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO SECUNDARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 19
+  },
+  {
+    "details": "COLISION DE VEHICULOS CON PERSONAS ATRAPADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE PALMAR NORTE REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 19
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 19
+  },
+  {
+    "details": "RESCATE DE CANINO EN ALCANTARILLA",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 19
+  },
+  {
+    "details": "SALIDA DE HUMO DE VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE ACOSTA REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 19
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 19
+  },
+  {
+    "details": "COLISION DE VEHICULO CONTRA MOTOCICLETA CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 19
+  },
+  {
+    "details": "OSO PEREZOSO EN TENDIDO ELECTRICO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 19
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.12",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE MONTEVERDE REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 19
+  },
+  {
+    "details": "RESCATE DE CANINO",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 19
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 19
+  },
+  {
+    "details": "COLISION CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 18
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 18
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE SAN VITO REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE PAQUERA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE PARAISO REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 18
+  },
+  {
+    "details": "PRECIPITACION DE VEHICULO EN UN GUINDO",
+    "incident_code": "7",
+    "specific_code": "7.1.5",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.5",
+    "n": 18
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 18
+  },
+  {
+    "details": "ACTIVACION DE ALARMA AUTOMATICA",
+    "incident_code": "9",
+    "specific_code": "9.2.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.6",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 18
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 18
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "3",
+    "specific_code": "3.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 18
+  },
+  {
+    "details": "RESCATE DE CANINO EN UNA ALCANTARILLA",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 18
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.2.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE SIQUIRRES REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 18
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 17
+  },
+  {
+    "details": "ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE QUEPOS REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 17
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS PRIMARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE TURRIALBA REPORTA ESCAPE DE GAS LP",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 17
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 17
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN LOCAL COMERCIAL",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 17
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 17
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.1.1",
+    "n": 17
+  },
+  {
+    "details": "RESCATE DE PERSONA ATRAPADA EN ASCENSOR",
+    "incident_code": "6",
+    "specific_code": "6.1.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.4",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE ATENAS REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE CIUDAD QUESADA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 17
+  },
+  {
+    "details": "COLISION DE VEHICULO CONTRA OBJETO FIJO",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE UPALA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 17
+  },
+  {
+    "details": "ENJAMBRE DE ABEJAS EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 17
+  },
+  {
+    "details": "CORTO CIRCUITO EN POSTE DE ALUMBRADO PUBLICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.9",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 17
+  },
+  {
+    "details": "RESCATE DE PERSONA ENCERRADA EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.2.8",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.8",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE PALMARES REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 17
+  },
+  {
+    "details": "ARBOL CON FUEGO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.4",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE SANTA ANA REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 17
+  },
+  {
+    "details": "AMENAZA DE PUERCO ESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 17
+  },
+  {
+    "details": "QUEMA DE BASURA",
+    "incident_code": "1",
+    "specific_code": "1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.1",
+    "n": 17
+  },
+  {
+    "details": "ESTACION DE SIQUIRRES REPORTA RESCATE DE PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 17
+  },
+  {
+    "details": "AMENAZA DE SERPIENTE EN ESTRUCTURA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "EXISTIO FUEGO CONTROLADO POR INTERESADOS",
+    "incident_code": "9",
+    "specific_code": "9.2.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 16
+  },
+  {
+    "details": "SALIDA DE HUMO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE PUNTARENAS REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE PALMARES REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "ATAQUE DE ABEJAS",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE ACOSTA REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "CAIDA DE ARBOL SOBRE TENDIDO ELECTRICO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 16
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.5",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE NARANJO REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO EN VIA PUBLICA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 16
+  },
+  {
+    "details": "SALIDA DE HUMO EN ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 16
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.14",
+    "n": 16
+  },
+  {
+    "details": "ENJMABRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE FILADELFIA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 16
+  },
+  {
+    "details": "SALIDA DE HUMO",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 16
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.1.1.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE GARABITO REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "SALIDA DE HUMO EN ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DEL ROBLE REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO PRIMARIO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 16
+  },
+  {
+    "details": "OSO PEREZOSO EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 16
+  },
+  {
+    "details": "QUEMA DE DESECHOS EN VIA PUBLICA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 16
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA POR EL PASO DE UN CAMION",
+    "incident_code": "5",
+    "specific_code": "5.1.1.6",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE CIUDAD QUESADA REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "CORTO CIRCUITO EN MEDIDOR",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.7",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE PURISCAL REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "ESCAPE DE GAS LP 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 16
+  },
+  {
+    "details": "PRECIPITACION DE VEHICULO A GUINDO",
+    "incident_code": "7",
+    "specific_code": "7.1.5",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.5",
+    "n": 16
+  },
+  {
+    "details": "SERPIENTE EN LOCAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE PEREZ ZELEDON REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 16
+  },
+  {
+    "details": "ESTACION DE ZARCERO REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 15
+  },
+  {
+    "details": "VUELCO DE VEHICULO CON PERSONAS PRENSADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.2",
+    "n": 15
+  },
+  {
+    "details": "SALIDA DE HUMO DE VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE CARTAGO REPORTA SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS CON PERSONAS PRENSADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE HUACAS REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "SERPIENTE",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.14",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 15
+  },
+  {
+    "details": "FUEGO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.9",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE BUENOS AIRES REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE BELEN REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE SIQUIRRES REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 15
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.1.2",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE BUENOS AIRES REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE NARANJO REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "PEREZOSO",
+    "incident_code": "6",
+    "specific_code": "6.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.3",
+    "n": 15
+  },
+  {
+    "details": "SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "RESCATE DE CANINO EN UN GUINDO",
+    "incident_code": "6",
+    "specific_code": "6.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE PARRITA REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "AMENAZA DE PUERCOESPIN",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 15
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 15
+  },
+  {
+    "details": "AMENAZA DE PUERCOESPIN EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE SANTA CRUZ REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "SALIDA DE HUMO POR POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA AMENAZA DE SERPIENTE",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 15
+  },
+  {
+    "details": "ESTACION DE NICOYA REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 15
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 15
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS LIVIANOS CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 14
+  },
+  {
+    "details": "ATAQUE POR ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 14
+  },
+  {
+    "details": "ESTACION DE HUACAS REPORTA QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 14
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS PRIMARIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 14
+  },
+  {
+    "details": "COLISION DE VEHICULOS CON PERSONAS PRENSADAS",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 14
+  },
+  {
+    "details": "ESTACION DE CARIARI REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 14
+  },
+  {
+    "details": "CORTO CIRCUITO EN ACOMETIDA",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.6",
+    "n": 14
+  },
+  {
+    "details": "AMENAZA DE CANINOS EN VIA PUBLICA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.3",
+    "n": 14
+  },
+  {
+    "details": "ESTACION DE LOS CHILES REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 14
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.9",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 14
+  },
+  {
+    "details": "COLISION DE DOS VEHICULOS LIVIANOS CON PERSONA ATRAPADA",
+    "incident_code": "7",
+    "specific_code": "7.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 14
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 14
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 14
+  },
+  {
+    "details": "ESTACION DE BELEN REPORTA ENJAMBRE DE ABEJAS",
+    "incident_code": "6",
+    "specific_code": "6.1.1.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.1",
+    "n": 14
+  },
+  {
+    "details": "CORTO CIRCUITO",
+    "incident_code": "9",
+    "specific_code": "9.2.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 14
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADORES",
+    "incident_code": "5",
+    "specific_code": "5.1.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 14
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": null,
+    "specific_code": null,
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 14
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 12
+  },
+  {
+    "details": "RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.5",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 12
+  },
+  {
+    "details": "SALIDA DE HUMO POSIBLE FUMIGACION",
+    "incident_code": "9",
+    "specific_code": "9.2.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 11
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.1.1.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 11
+  },
+  {
+    "details": "ATROPELLO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.4",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.4",
+    "n": 11
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "5",
+    "specific_code": "5.1.1.10",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 10
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA AVANZADA PRESIDENCIAL",
+    "incident_code": "8",
+    "specific_code": "8.9.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.9.3",
+    "n": 10
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VEHICULO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.6.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.2",
+    "n": 8
+  },
+  {
+    "details": "ESCAPE DE GAS LP",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.5.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 7
+  },
+  {
+    "details": "RESCATE DE PERSONAS POR INUNDACION",
+    "incident_code": "2",
+    "specific_code": "2.1.4",
+    "dispatch_code": "2",
+    "specific_dispatch_code": "2.1.2",
+    "n": 7
+  },
+  {
+    "details": "FUEGO EN LOCAL COMERCIAL",
+    "incident_code": "1",
+    "specific_code": "1.1.9.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.8",
+    "n": 7
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.2",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 7
+  },
+  {
+    "details": "FUEGO EN VEHICULO DE CARGA PESADA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.2.1",
+    "n": 6
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 6
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.7.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 6
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.3.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 6
+  },
+  {
+    "details": "RESCATE DE PERSONA EN EL CAUCE DE UN RIO",
+    "incident_code": "6",
+    "specific_code": "6.1.4.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.4.1",
+    "n": 6
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 5
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "9",
+    "specific_code": "9.2.9",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 5
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.6.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 5
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 5
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.15",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 5
+  },
+  {
+    "details": "RESCATE DE MENOR ATRAPADO EN VEHICULO",
+    "incident_code": "6",
+    "specific_code": "6.1.2.13",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.13",
+    "n": 5
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.13",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.13",
+    "n": 4
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "9",
+    "specific_code": "9.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 4
+  },
+  {
+    "details": "RESCATE DE MASCULINO EN UN ARBOL",
+    "incident_code": "6",
+    "specific_code": "6.1.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.3",
+    "n": 4
+  },
+  {
+    "details": "FUEGO EN MUEBLERIA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.16",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.16",
+    "n": 4
+  },
+  {
+    "details": "COLISION DE VEHICULO CONTRA OBJETO FIJO CON PERSONA PRENSADA",
+    "incident_code": "7",
+    "specific_code": "7.1.3",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 4
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.8.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 4
+  },
+  {
+    "details": "PERSONA ELECTROCUTADA",
+    "incident_code": "5",
+    "specific_code": "5.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.4",
+    "n": 4
+  },
+  {
+    "details": "RESCATE DE PERSONA EN UN GUINDO",
+    "incident_code": "6",
+    "specific_code": "6.1.2.16",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 4
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.7",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 4
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "5",
+    "specific_code": "5.1.1.11",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 3
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE FEMENINA",
+    "incident_code": "8",
+    "specific_code": "8.1.9.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 3
+  },
+  {
+    "details": "ESTACION DE LA ISLA DEL COCO REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.6.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 3
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "9",
+    "specific_code": "9.2.7",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 3
+  },
+  {
+    "details": "RESCATE DE PERSONA EN TECHO",
+    "incident_code": "6",
+    "specific_code": "6.1.2.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.2",
+    "n": 3
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.2.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 3
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.2.8.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 3
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 3
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.8.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.8.5",
+    "n": 3
+  },
+  {
+    "details": "FUEGO EN HOTEL",
+    "incident_code": "1",
+    "specific_code": "1.1.8.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.4",
+    "n": 3
+  },
+  {
+    "details": "ESTACION DE GUAPILES REPORTA RESCATE ANIMAL",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.2.4",
+    "n": 3
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.3.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN SUPERMERCADO",
+    "incident_code": "1",
+    "specific_code": "1.1.5.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.1",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VEHICULO DE CARGA PESADA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.9",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.2.1",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 2
+  },
+  {
+    "details": "RESCATE DE PERSONA EN VIVIENDA POR INUNDACION",
+    "incident_code": "2",
+    "specific_code": "2.1.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.8",
+    "n": 2
+  },
+  {
+    "details": "DERRAME DE MERCURIO",
+    "incident_code": "5",
+    "specific_code": "5.2.6.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.6.1",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 2
+  },
+  {
+    "details": "ALERTA 3",
+    "incident_code": "7",
+    "specific_code": "7.2.1.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.2.1.2",
+    "n": 2
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA ACCIDENTE DE TRANSITO",
+    "incident_code": "8",
+    "specific_code": "8.7",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 2
+  },
+  {
+    "details": "TRASLADO INTER HOSPITALARIO",
+    "incident_code": "8",
+    "specific_code": "8.5.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.5.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION NAVAL REPORTA VUELCO DE EMBARCACION",
+    "incident_code": "7",
+    "specific_code": "7.3.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.3.2",
+    "n": 2
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.4.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.10",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.10",
+    "n": 2
+  },
+  {
+    "details": "UNIDAD RL-01 REPORTA PLAN OPERATIVO DE EPOCA SECA EN GUANACASTE Y PUNTARENAS",
+    "incident_code": "8",
+    "specific_code": "8.6.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 2
+  },
+  {
+    "details": "VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.2.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.5.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 2
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.21",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 2
+  },
+  {
+    "details": "RESCATE DE PERSONA POR INUNDACION",
+    "incident_code": "2",
+    "specific_code": "2.1.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 2
+  },
+  {
+    "details": "ESTACION DE LA ISLA DEL COCO REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.7.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.2.8.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 2
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.1.1",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 2
+  },
+  {
+    "details": "RESCATE DE PERSONA POR INUNDACION",
+    "incident_code": "2",
+    "specific_code": "2.1.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE CON PICADURAS DE ABEJAS",
+    "incident_code": "8",
+    "specific_code": "8.1.6.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 2
+  },
+  {
+    "details": "SALIDA DE HUMO DE ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 2
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN LOCAL COMERCIAL",
+    "incident_code": "5",
+    "specific_code": "5.2.2.8",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.12",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN TALLER DE EBANISTERIA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.6.1",
+    "n": 2
+  },
+  {
+    "details": "FUGA DE AMONIACO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.1.2",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.5",
+    "n": 2
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.2",
+    "n": 2
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "3",
+    "specific_code": "3.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.4",
+    "n": 2
+  },
+  {
+    "details": "MIKE-1 REPORTA TRASLADO EXTRA HOSPITALARIO",
+    "incident_code": "8",
+    "specific_code": "8.5.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.5.2",
+    "n": 2
+  },
+  {
+    "details": "QUEMA DE CHARRAL",
+    "incident_code": "1",
+    "specific_code": "1.1.1.1.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION DEL AEROPUERTO TOBIAS BOLAÑOS REPORTA ALERTA 2",
+    "incident_code": "7",
+    "specific_code": "7.2.1.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.2.1.1",
+    "n": 2
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA FEMENINA CON ALTERACION DE LA CONSCIENCIA",
+    "incident_code": "8",
+    "specific_code": "8.1.8.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION MEROPOLITANA NORTE REPORTAN CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.1.2.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA FEMENINA EN LABOR DE PARTO",
+    "incident_code": "8",
+    "specific_code": "8.4.7",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LA MATERIA PRIMA EN UNA TOLVA DENTRO DEL AREA DE PRODUCCION DE LA PLANTA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.9.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE MASCULINO DE 40 AÑOS",
+    "incident_code": "8",
+    "specific_code": "8.1.5.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "UNIDAD M-127 REPORTA RESCATE DE MASCULINO EN UNA ALCANTARILLA",
+    "incident_code": "6",
+    "specific_code": "6.1.2.12",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "1",
+    "specific_code": "1.1.7.5.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE HEREDIA REPORTA MENOR CON ANILLO EN UN DEDO",
+    "incident_code": "6",
+    "specific_code": "6.1.2.1",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA FEMENINA CON LABORES DE GESTACION",
+    "incident_code": "8",
+    "specific_code": "8.4.8",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.4.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO CONTROLADO POR INTERESADOS",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.16",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 1
+  },
+  {
+    "details": "RESCATE DE PERSONA POR DESLIZAMIENTO",
+    "incident_code": "4",
+    "specific_code": "4.1",
+    "dispatch_code": "4",
+    "specific_dispatch_code": "4.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA PACIENTE MASCULINO DOLOR TORACICO",
+    "incident_code": "8",
+    "specific_code": "8.1.2.8",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "OTRAS REVISIONES POR EL PASO DE UN TORNADO",
+    "incident_code": "3",
+    "specific_code": "3.2",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE GOLFITO REPORTA DESLIZAMIENTO DE TIERRA",
+    "incident_code": "4",
+    "specific_code": "4.2",
+    "dispatch_code": "4",
+    "specific_dispatch_code": "4.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE FEMENINA CON TRAUMA EN LA ESPALDA",
+    "incident_code": "8",
+    "specific_code": "8.2.6.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "DESLIZAMIENTO",
+    "incident_code": "11",
+    "specific_code": "11.1",
+    "dispatch_code": "4",
+    "specific_dispatch_code": "4.1",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO EN SUB ESTACION DEL ICE",
+    "incident_code": "5",
+    "specific_code": "5.1.1.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.3",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE BOMBEROS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.1.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.1.1.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA VALORACION DE PACIENTE CON SINCOPE",
+    "incident_code": "8",
+    "specific_code": "8.1.2.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FEMININA CON EXTREMIDAD INFERIOR ATRAPADA ENTRE UNOS TUBOS DE MADERA DE UNA CAMA",
+    "incident_code": "6",
+    "specific_code": "6.1.2.11",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 1
+  },
+  {
+    "details": "DOCTOR FERNANDEZ REPORTA PRECIPITACION DE MASCULINO",
+    "incident_code": "8",
+    "specific_code": "8.2.2.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION DE PACIENTE CON INCAPACIDAD DE MOVIMIENTO",
+    "incident_code": "8",
+    "specific_code": "8.1.4.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "RESCATE DE PERSONA ATRAPADA POR UN DERRUMBE",
+    "incident_code": "6",
+    "specific_code": "6.1.2.5",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.5",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA HERIDO DE ARMA BLANCA",
+    "incident_code": "8",
+    "specific_code": "8.2.7.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.2.8.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA VALORACION DE PACIENTE CON ALTERACION DE ESTADO DE LA CONCIENCIA",
+    "incident_code": "8",
+    "specific_code": "8.1.2.7",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.4.7",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA MENOR DE EDAD CON TRAUMA CRANEO ENCEFALICO",
+    "incident_code": "8",
+    "specific_code": "8.2.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.2.2",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE FEMENINA CON REACCION ALERGICA",
+    "incident_code": "8",
+    "specific_code": "8.1.6.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "RESCATE DE FEMENINA ATRAPADA EN UN HUECO",
+    "incident_code": "6",
+    "specific_code": "6.1.2.10",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.10",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE POAS REPORTA CORTO CIRCUITO",
+    "incident_code": "1",
+    "specific_code": "1.1.7.9.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE ADULTO MAYOR DESORIENTADO",
+    "incident_code": "8",
+    "specific_code": "8.1.2.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "5",
+    "specific_code": "5.2.11",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA PERSONA EN DUCTO DE ASCENSOR",
+    "incident_code": "6",
+    "specific_code": "6.1.2.6",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.9.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION ISLA DEL COCO REPORTA VALORACION MEDICA",
+    "incident_code": "8",
+    "specific_code": "8.1.1.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.1.1.3",
+    "n": 1
+  },
+  {
+    "details": "PRECIPITACION DE MASCULINO A UN GUINDO",
+    "incident_code": "6",
+    "specific_code": "6.6",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO EN TENDIDO ELECTRICO",
+    "incident_code": "1",
+    "specific_code": "1.1.10.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.5",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VEHICULO DENTRO DE VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.10.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE ALAJUELA REPORTA CORTO CIRCUITO EN MAQUINA DE EBANISTERIA",
+    "incident_code": "5",
+    "specific_code": "5.2.10.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO EN LINEAS SECUNDARTIAS",
+    "incident_code": "5",
+    "specific_code": "5.1.1.1",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 1
+  },
+  {
+    "details": "AMBULANCIA 01 REPORTA PACIENTE EN PARO CARDIACO",
+    "incident_code": "8",
+    "specific_code": "8.1.2.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.1.2.6",
+    "n": 1
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN CILINDRO DE 25 LIBRAS",
+    "incident_code": "5",
+    "specific_code": "5.2.9",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 1
+  },
+  {
+    "details": "UNIDAD M-111 REPORTA COLISION DE VEHICULO Y MOTOCICLETA",
+    "incident_code": "7",
+    "specific_code": "7.3.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.1.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE MASCULINO DE 62 AÑOS",
+    "incident_code": "6",
+    "specific_code": "6.1.2.14",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.7.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VEHICULO 50 LITROS",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.2",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 1
+  },
+  {
+    "details": "RESCATE DE PERSONA CON EXTREMIDAD PRENSADA",
+    "incident_code": "6",
+    "specific_code": "6.1.2.7",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.7",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.9.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.9.5",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.7.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "RESCATE DE PERSONAS EN SUPERFICIE",
+    "incident_code": "7",
+    "specific_code": "7.3.5",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.4.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.14",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.14",
+    "n": 1
+  },
+  {
+    "details": "REVISION POR SALIDA DE HUMO EN EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.4.3.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.8.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.6.16",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE CARTAGO REPORTA COLABORACION CON OIJ RESCATE DE PERSONA EN ALTURA",
+    "incident_code": "6",
+    "specific_code": "6.1.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE METROPOLITANA SUR REPORTA ADULTO CON ALTERACION DE LA CONSCIENCIA",
+    "incident_code": "8",
+    "specific_code": "8.1.3.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA FEMENINA CON TRAUMA EN EXTREMIDAD INFERIOR",
+    "incident_code": "8",
+    "specific_code": "8.2.6.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN CENTRO DE ACOPIO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.3.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE AEROPUERTO REPORTA VALORACION DE PERSONA HERIDA",
+    "incident_code": "8",
+    "specific_code": "8.2.11.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA VALORACION DE PACIENTE CON DOLOR PRECORDIAL",
+    "incident_code": "8",
+    "specific_code": "8.1.8",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE FEMENINA CON TRAUMATISMO",
+    "incident_code": "8",
+    "specific_code": "8.1.1.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VEHICULO DENTRO DE VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.8.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.2",
+    "n": 1
+  },
+  {
+    "details": "PRECIPITACION DE AVIONETA",
+    "incident_code": "7",
+    "specific_code": "7.2.2.2",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.2.2.2",
+    "n": 1
+  },
+  {
+    "details": "COMBUSTION DE MATERIAL PELIGROSO EN CONTENEDOR",
+    "incident_code": "5",
+    "specific_code": "5.2.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.6.2",
+    "n": 1
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.8.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE MASCULINO POR ARMA BLANCA",
+    "incident_code": "8",
+    "specific_code": "8.2.11.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.2.11.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LIMON REPORTA OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LOCAL COMERCIAL",
+    "incident_code": "1",
+    "specific_code": "1.1.5.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.8",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.8.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.8",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN CHATARRERA",
+    "incident_code": "1",
+    "specific_code": "1.1.10.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.7.5",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE ADULTO MAYOR QUE CAE DE SU ALTURA",
+    "incident_code": "8",
+    "specific_code": "8.2.8.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ETACION DE PAVAS REPORTA VALORACION DE BOMBERO",
+    "incident_code": "8",
+    "specific_code": "8.1.5.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 1
+  },
+  {
+    "details": "MIKE-1 REPORTA TRASLADO DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.9.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.5.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA VALORACION DE PACIENTE POR POSIBLE INTOXICACION MEDICAMENTOSA",
+    "incident_code": "8",
+    "specific_code": "8.8.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE BOMBEROS PERMANENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.8.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 1
+  },
+  {
+    "details": "VALORACION POR VIOLENCIA DOMESTICA",
+    "incident_code": "8",
+    "specific_code": "8.2.11.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION NAVAL REPORTA EMBARCACION ENCALLADA",
+    "incident_code": "7",
+    "specific_code": "7.3.4",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.3.3",
+    "n": 1
+  },
+  {
+    "details": "REVISION POR OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE DESAMPARADOS REPORTA COBERTURA DE INCENDIOS FORESTALES",
+    "incident_code": "8",
+    "specific_code": "8.8.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION MEDICA DE PERSONA CON FRACTURA EN EL TOBILLO IZQUIERDO",
+    "incident_code": "8",
+    "specific_code": "8.2.8.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION NAVAL REPORTA VALORACION DE FEMENINA CON PROBLEMAS DE SALUD",
+    "incident_code": "8",
+    "specific_code": "8.1.1.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.3.7",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "PROBLEMAS EMBARCACION DE CRUZ ROJA",
+    "incident_code": "7",
+    "specific_code": "7.3.6",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.3.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN BODEGA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.2",
+    "n": 1
+  },
+  {
+    "details": "REPORTADO POR MIKE-01",
+    "incident_code": "8",
+    "specific_code": "8.5.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.5.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO CONTROLADO POR INTERESADOS",
+    "incident_code": "1",
+    "specific_code": "1.1.10.7",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.1.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1
+  },
+  {
+    "details": "UNIDAD RL-01 REPORTA PLAN OPERATIVO DE EPOCA SECA EN GUANACASTE",
+    "incident_code": "8",
+    "specific_code": "8.9.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.9.5",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.4.3.25",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.25",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA OVACE",
+    "incident_code": "8",
+    "specific_code": "8.1.3.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.1.3.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.2.8",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.6.16",
+    "n": 1
+  },
+  {
+    "details": "SALIDA DE HUMO DENTRO DE ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.6.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.6.3",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.11",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE AGREDIDO",
+    "incident_code": "8",
+    "specific_code": "8.2.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE SAN RAMON REPORTA AUTOBUS CON FUEGO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.6.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.4.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.4.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.4.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE GOLFITO REPORTA CAIDA DE ARBOL SOBRE VIVIENDA",
+    "incident_code": "4",
+    "specific_code": "4.3",
+    "dispatch_code": "3",
+    "specific_dispatch_code": "3.3",
+    "n": 1
+  },
+  {
+    "details": "EXISTIO FUEGO CONTROLADO POR LOS INTERESADOS",
+    "incident_code": "1",
+    "specific_code": "1.1.3.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE FEMENINA DE 20 AÑOS POR SOBREDOSIS",
+    "incident_code": "8",
+    "specific_code": "8.1.1.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.8.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN CENTRO MEDICO",
+    "incident_code": "1",
+    "specific_code": "1.1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.3.2",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE DESECHOS",
+    "incident_code": "5",
+    "specific_code": "5.2.8.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "AEROPUERTO INTERNACIONAL TOBIAS BOLAÑOS DECLARA ALERTA 4A",
+    "incident_code": "7",
+    "specific_code": "7.2.2.1",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.2.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN BARCO",
+    "incident_code": "1",
+    "specific_code": "1.4.3.20",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.21",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION DE PACIENTE POR SOBRE DOSIS DE DROGA",
+    "incident_code": "8",
+    "specific_code": "8.8.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.8.2",
+    "n": 1
+  },
+  {
+    "details": "PRECIPITACION DE MASCULINO EN UN RIO",
+    "incident_code": "6",
+    "specific_code": "6.5",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.4.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LOCAL COMERCIAL",
+    "incident_code": "1",
+    "specific_code": "1.1.5.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.21",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.1.8.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VEHICULO DENTRO DE UNA COCHERA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.2.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE ISLA DEL COCO REPORTA VALORACION DE FEMENINA POR NAUSEAS Y VOMITO",
+    "incident_code": "8",
+    "specific_code": "8.1.5.8",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN UN TALLER",
+    "incident_code": "1",
+    "specific_code": "1.1.7.7.5",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.7.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE CON PROBLEMAS RESPIRATORIOS",
+    "incident_code": "8",
+    "specific_code": "8.1.3.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "VUELCO DE MAQUINA CON PERSONA PRENSADA",
+    "incident_code": "6",
+    "specific_code": "6.1.2.9",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.9",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE BOMBERO PERMANENTE",
+    "incident_code": "8",
+    "specific_code": "8.2.8.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.5.7",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE QUEPOS REPORTA SALIDA DE HUMO DE EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.4.3.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN PLANTA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.8.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.15",
+    "n": 1
+  },
+  {
+    "details": "TENDIDO ELECTRICO A BAJA ALTURA",
+    "incident_code": "2",
+    "specific_code": "2.2",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.3.3.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.3.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA HERIDO CON ARMA DE FUEGO",
+    "incident_code": "8",
+    "specific_code": "8.2.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE BOMBEROS POR ATAQUE DE ABEJAS",
+    "incident_code": "8",
+    "specific_code": "8.2.9",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.1.4",
+    "n": 1
+  },
+  {
+    "details": "UNIDAD R-09 REPORTA CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.2.8.7",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LOCAL",
+    "incident_code": "1",
+    "specific_code": "1.1.11",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VIVIENDA",
+    "incident_code": "5",
+    "specific_code": "5.2.10.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "PERSONA ELECTROCUTADA EN EL TERCER PISO DE UN EDIFICIO",
+    "incident_code": "8",
+    "specific_code": "8.2.1.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO CONTROLADO POR INTERESADOS",
+    "incident_code": "1",
+    "specific_code": "1.1.4.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE TARIMAS",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.7",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.6.7",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DEL AEROPUERTO REPORTA AERONAVE QUE SUFRE UN PINCHONAZO, ALERTA 2",
+    "incident_code": "7",
+    "specific_code": "7.2.3",
+    "dispatch_code": "7",
+    "specific_dispatch_code": "7.2.1.1",
+    "n": 1
+  },
+  {
+    "details": "PRECIPITACION DE FEMENINA A UN GUINDO",
+    "incident_code": "6",
+    "specific_code": "6.1.4.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.16",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO DENTRO DE ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.7.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.8",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.22",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.15",
+    "n": 1
+  },
+  {
+    "details": "SALIDA DE HUMO EN VEHICULO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.1.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.1.6.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "CASO MEDICO VALORACION DE PACIENTE INDICADA POR ALFA-1",
+    "incident_code": "8",
+    "specific_code": "8.1.5.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.3.8",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA PACIENTE CON DOLOR TORACICO",
+    "incident_code": "8",
+    "specific_code": "8.1.3.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LA ISLA DEL COCO REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.2.5.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.2.5.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE BOMBEROS REPORTA VALORACION DE PACIENTE MULTIPLES HERIDAS ARMA BLANCA",
+    "incident_code": "8",
+    "specific_code": "8.2.6.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE PACIENTE POR QUEMADURA SOLAR",
+    "incident_code": "8",
+    "specific_code": "8.2.1.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE ISLA DEL COCO REPORTA REVISION / VALORACION",
+    "incident_code": "8",
+    "specific_code": "8.2.5.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "PERSONA ENCERRADA DENTRO DE VIVIENDA",
+    "incident_code": "8",
+    "specific_code": "8.1.9.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE METRO NORTE REPORTA PERSONA CON TRASTORNOS DE LA GLUCOSA",
+    "incident_code": "8",
+    "specific_code": "8.1.4.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.1.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PUERTO JIMENEZ REPORTA FUEGO EN EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.4.3.30",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.30",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE GUADALUPE REPORTA ACTIVIDAD PROGRAMADA",
+    "incident_code": "8",
+    "specific_code": "8.9.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.9.5",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA SILO CON TEMPERATURA",
+    "incident_code": "1",
+    "specific_code": "1.1.1.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA FEMENINA EN LABORES DE PARTO",
+    "incident_code": "8",
+    "specific_code": "8.4.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LA ISLA DEL COCO REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.2.8.6",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN CAMION DE CARGA PESADA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.1.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ALMACEN",
+    "incident_code": "1",
+    "specific_code": "1.1.7.2.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.3",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN CASETA",
+    "incident_code": "1",
+    "specific_code": "1.1.6.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.6.4",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE MASCULINO CON TRAUMA A NIVEL FACIAL",
+    "incident_code": "8",
+    "specific_code": "8.2.2.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LA ISLA REPORTA ESCAPE DE AIRE COMPRIMIDO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.1.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LAVANDERIA DE CENTRO MEDICO",
+    "incident_code": "1",
+    "specific_code": "1.1.3.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.7",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE LIBERIA REPORTA VALORACION DE BOMBERO PERAMENTNE",
+    "incident_code": "8",
+    "specific_code": "8.2.5.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.11",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.15",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE ZARCERO REPORTA FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.11",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.11",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.7",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.7",
+    "n": 1
+  },
+  {
+    "details": "EL SR LUIS SALAS SOLICITA TRASLADO DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.5.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.5.2",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.1.10.4.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.3.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN UNA VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.7.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAQUERA REPORTA FUEGO EN VIVIENDA",
+    "incident_code": "1",
+    "specific_code": "1.1.4.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA REPORTA FUERZA PUBLICA ALERTA FEMENINA VICTIMA DE ASALTO",
+    "incident_code": "8",
+    "specific_code": "8.2.11.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN BODEGA",
+    "incident_code": "1",
+    "specific_code": "1.1.1.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.2",
+    "n": 1
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.8.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA PERSONA CON QUEMADURAS CON AGUA HIRVIENDO",
+    "incident_code": "8",
+    "specific_code": "8.2.1.1",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESCAPE DE GAS LP EN VEHICULO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.6",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.1.3",
+    "n": 1
+  },
+  {
+    "details": "VALORACION DE FEMENINA Y MASCULINO POR IRRITACION POR GAS PIMIENTA",
+    "incident_code": "8",
+    "specific_code": "8.2.1.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.5.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.5.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE TIBAS REPORTA MASCULINO ADULTO QUE CAE DE SU PROPIA ALTURA",
+    "incident_code": "8",
+    "specific_code": "8.1.5.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA TIPO TALLER",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.13",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.7.5",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA VALORACION DE PACIENTE DE 3 AÑOS CON MALESTAR GENERAL",
+    "incident_code": "8",
+    "specific_code": "8.1.1.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "REVISION POR OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 1
+  },
+  {
+    "details": "AMENAZA ANIMAL EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.3",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.5",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN UNA BODEGA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.2.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN UNA FABRICA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.4.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.1.1.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE ZARCERO REPORTA AYUDA COMUNAL",
+    "incident_code": "10",
+    "specific_code": "10.1",
+    "dispatch_code": "10",
+    "specific_dispatch_code": "10.1",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE CHARRAL CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.3.6",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.2.1",
+    "n": 1
+  },
+  {
+    "details": "AMBULANCIA-01 REPOTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.6.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.3",
+    "n": 1
+  },
+  {
+    "details": "CORTO CIRCUITO EN TRANSFORMADOR",
+    "incident_code": "1",
+    "specific_code": "1.1.7.1.5",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.1.1.9",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE METROPOLITANA NORTE REPORTA VALORACION DE ADULTA MAYOR",
+    "incident_code": "8",
+    "specific_code": "8.2.7.2",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA NORTE REPORTA CASO MEDICO",
+    "incident_code": "8",
+    "specific_code": "8.1.3.10",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "PERSONAS ENCERRADAS DENTRO DE UN ASCENSOR",
+    "incident_code": "8",
+    "specific_code": "8.1.9.2",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.2.4",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PARRITA REPORTA FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.6.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.11",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.7.6.9",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.5.15",
+    "n": 1
+  },
+  {
+    "details": "QUEMA DE DESECHOS CON AMENAZA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.13",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.3.2",
+    "n": 1
+  },
+  {
+    "details": "SERPIENTE EN VIVIENDA",
+    "incident_code": "6",
+    "specific_code": "6.1.1.2.4",
+    "dispatch_code": "6",
+    "specific_dispatch_code": "6.1.1.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN MOTOCICLETA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.3.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.4",
+    "n": 1
+  },
+  {
+    "details": "ESCAPE DE GAS LP",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.6.2",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION",
+    "incident_code": "8",
+    "specific_code": "8.1.7.3",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PALMAR NORTE REPORTA VALORACION POR OVACE",
+    "incident_code": "8",
+    "specific_code": "8.1.10.4",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "ESTACION METROPOLITANA SUR REPORTA VALORACION DE PACIENTE",
+    "incident_code": "8",
+    "specific_code": "8.1.5.5",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN EDIFICIO",
+    "incident_code": "1",
+    "specific_code": "1.1.4.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.4.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.5.7",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.7",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN LOCAL COMERCIAL",
+    "incident_code": "1",
+    "specific_code": "1.1.7.2.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.9.5",
+    "n": 1
+  },
+  {
+    "details": "CILINDRO DE GAS CON FUEGO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.3.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.3",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PUNTARENAS REPORTA FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.6.2.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.8.8",
+    "n": 1
+  },
+  {
+    "details": "ESTACION DE PAVAS REPORTA UNIDAD 2001 DE FUERZA PUBLICA SE PRESENTA CON UN MASCULINO POLITRAUMATIZADO",
+    "incident_code": "8",
+    "specific_code": "8.2.10",
+    "dispatch_code": "8",
+    "specific_dispatch_code": "8.6",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN ESTRUCTURA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.2",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.2",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN EMBARCACION",
+    "incident_code": "1",
+    "specific_code": "1.4.3.21",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN BENEFICIO",
+    "incident_code": "1",
+    "specific_code": "1.1.7.2.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.7.2.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN COCINA DE IGLESIA",
+    "incident_code": "1",
+    "specific_code": "1.1.9.3",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.9.3",
+    "n": 1
+  },
+  {
+    "details": "EXPOSICION DE MATERIAL RADIACTIVO",
+    "incident_code": "5",
+    "specific_code": "5.1.3",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.7",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN VEHICULO LIVIANO",
+    "incident_code": "1",
+    "specific_code": "1.4.1.7.4",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.1.8.1",
+    "n": 1
+  },
+  {
+    "details": "FUEGO CONTROLADO",
+    "incident_code": "1",
+    "specific_code": "1.1.3.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.2",
+    "n": 1
+  },
+  {
+    "details": "OLOR NO DETERMINADO",
+    "incident_code": "5",
+    "specific_code": "5.2.2.4",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.4",
+    "n": 1
+  },
+  {
+    "details": "FUEGO EN BODEGA",
+    "incident_code": "1",
+    "specific_code": "1.1.6.1",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.1.6.2.2",
+    "n": 1
+  },
+  {
+    "details": "ESTACION NAVAL REPORTA SALIDA DE HUMO DE EMBARCACION ATUNERA",
+    "incident_code": "1",
+    "specific_code": "1.4.3.17",
+    "dispatch_code": "1",
+    "specific_dispatch_code": "1.4.3.19",
+    "n": 1
+  },
+  {
+    "details": "ESCAPE DE GAS EN CILINDRO DE 58000 LITROS",
+    "incident_code": "1",
+    "specific_code": "1.1.7.4.4",
+    "dispatch_code": "5",
+    "specific_dispatch_code": "5.2.2.3.1",
+    "n": 1
+  },
+  {
+    "details": "SALIDA DE HUMO",
+    "incident_code": "1",
+    "specific_code": "1.1.6.3",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  },
+  {
+    "details": "SALIDA DE HUMO EN MONTACARGA",
+    "incident_code": "1",
+    "specific_code": "1.4.1.3.5",
+    "dispatch_code": "9",
+    "specific_dispatch_code": "9.2.1",
+    "n": 1
+  }
+]

@@ -23,6 +23,7 @@ Keep API feature logic close to its boundary (`api/` route + schema + DB query).
 - `bun run --cwd apps/sync-v2 test`: run sync-v2 tests (Vitest).
 - `bun run --cwd packages/sigae test`: run SIGAE client tests (Vitest); `test:tz` runs them on Node and Bun under `TZ=UTC` and `TZ=America/Costa_Rica`.
 - `bun run --cwd packages/sync-domain test`: run the pure sync core and fixture tests (Vitest); `test:tz` runs them under `TZ=UTC` and `TZ=America/Costa_Rica`.
+- `bun run --cwd packages/db test`: run the dev seed generator tests (no database needed).
 - `bun run test:integration`: run the sync-domain, sync-v2 and db query integration tests against throwaway Postgres and Redis containers (needs Docker), under both time zones. A package's own `test:integration` runs against servers you started yourself instead, given a loopback `TEST_DATABASE_URL` (database name with `test`, empty or created by the tests); `apps/sync-v2` also needs a loopback `TEST_REDIS_URL` (a database other than 0, like `/15`).
 - Optional: `bun run --cwd apps/web dev:api` runs Hono alone (standalone) for debugging.
   For DB tasks, use `packages/db` scripts (example: `bun run --cwd packages/db drizzle:generate`).
@@ -30,6 +31,21 @@ Keep API feature logic close to its boundary (`api/` route + schema + DB query).
   `bun run --cwd packages/db drizzle:generate --name <change>`, and apply them with
   `bun run --cwd apps/migrate start` (reads `DRIZZLE_POSTGRES_URL`). Keep `drizzle:push` for
   local throwaway databases only.
+
+### Local development data
+
+Run `.agents/setup` from the repository root to install dependencies, start the isolated dev
+Postgres on `:25434`, apply migrations, and seed reference data plus generated incidents. It keeps
+existing env files and is safe to re-run. See `.agents/README.md` for the full command list.
+
+- `bun run dev`: web app + API on `http://localhost:3000`, using `apps/web/.env`.
+- `bun run dev:seeded`: web app + API forced onto the seeded dev database.
+- `bun run dev:fake`: fake SIGAE generator that writes realistic incidents to the dev database.
+- `bun run dev:local`: seeded web app + fake generator together.
+- `bun run seed:reset`: remove generated incidents without touching reference data.
+
+The fake generator uses reserved incident and dispatch id ranges and never calls SIGAE. Do not run
+`bun run dev:all` with fake data, because `dev:all` starts `sync-v2`.
 
 ## Coding Style & Naming Conventions
 

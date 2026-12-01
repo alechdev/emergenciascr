@@ -36,7 +36,21 @@ Emergencias CR brings together real-time details, analysis, and statistics about
 
 ## Development
 
-Install dependencies:
+For a one-command local setup with generated data:
+
+```bash
+.agents/setup
+bun run dev:seeded
+```
+
+The setup starts an isolated Postgres container on `:25434`, applies migrations, and seeds public
+reference data plus realistic generated incidents. It does not start `sync-v2` or call SIGAE.
+`bun run dev` uses `apps/web/.env`; `bun run dev:seeded` forces the seeded dev database even when
+that file points elsewhere. To watch incidents change while the app is open, run `bun run dev:fake`
+in another terminal (or `bun run dev:local` for both). See [`.agents/README.md`](.agents/README.md)
+for the seeded data, options and reset commands.
+
+Install dependencies manually:
 
 ```bash
 bun install

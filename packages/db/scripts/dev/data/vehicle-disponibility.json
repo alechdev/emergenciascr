@@ -1,0 +1,18 @@
+[
+  { "id": 412, "description": "CUBRIENDO" },
+  { "id": 413, "description": "COMBUSTIBLE" },
+  { "id": 414, "description": "TRAMITES" },
+  { "id": 415, "description": "PRACTICA" },
+  { "id": 416, "description": "ACONDICIONAMIENTO FISICO" },
+  { "id": 417, "description": "VISITA RIESGO" },
+  { "id": 418, "description": "PUESTO CARRETERA" },
+  { "id": 419, "description": "CHARLA" },
+  { "id": 420, "description": "PRUEBA MECANICA" },
+  { "id": 421, "description": "FUERA DE SERVICIO POR MANTENIMIENTO" },
+  { "id": 422, "description": "EN INCIDENTE" },
+  { "id": 423, "description": "DISPONIBLE" },
+  { "id": 436, "description": "FUERA DE SERVICIO POR PERSONAL" },
+  { "id": 675, "description": "PRUEBA SFCI" },
+  { "id": 676, "description": "7-11" },
+  { "id": 679, "description": "REGRESO A LA BASE" }
+]

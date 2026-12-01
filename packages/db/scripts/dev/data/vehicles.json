@@ -1,0 +1,3845 @@
+[
+  {
+    "id": 55,
+    "internalNumber": "CIS-01",
+    "plate": "341-221",
+    "stationId": 172,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 56,
+    "internalNumber": "CIS-02",
+    "plate": "341-239",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 123,
+    "internalNumber": "M-14",
+    "plate": "341-72",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 125,
+    "internalNumber": "M-11",
+    "plate": "341-4",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 126,
+    "internalNumber": "M-64",
+    "plate": "341-258",
+    "stationId": 218,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 127,
+    "internalNumber": "TA-05",
+    "plate": "PE12-3854",
+    "stationId": 83,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 128,
+    "internalNumber": "M-59",
+    "plate": "341-12",
+    "stationId": 214,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 129,
+    "internalNumber": "M-58",
+    "plate": "341-14",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 131,
+    "internalNumber": "V-79",
+    "plate": "341-63",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "PICK-UPS",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 133,
+    "internalNumber": "V-80",
+    "plate": "341-79",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 135,
+    "internalNumber": "F-09",
+    "plate": "341-299",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 136,
+    "internalNumber": "M-43",
+    "plate": "341-8",
+    "stationId": 46,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 148,
+    "internalNumber": "M-62",
+    "plate": "341-252",
+    "stationId": 125,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 159,
+    "internalNumber": "M-07",
+    "plate": "341-66",
+    "stationId": 67,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 161,
+    "internalNumber": "M-37",
+    "plate": "341-45",
+    "stationId": 50,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 166,
+    "internalNumber": "M-78",
+    "plate": "341-204",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 167,
+    "internalNumber": "M-70",
+    "plate": "341-167",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 168,
+    "internalNumber": "M-69",
+    "plate": "341-145",
+    "stationId": 80,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 169,
+    "internalNumber": "M-40",
+    "plate": "341-243",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 170,
+    "internalNumber": "M-81",
+    "plate": "341-102",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 171,
+    "internalNumber": "M-57",
+    "plate": "341-10",
+    "stationId": 67,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 173,
+    "internalNumber": "M-83",
+    "plate": "341-225",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 174,
+    "internalNumber": "M-68",
+    "plate": "341-49",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 175,
+    "internalNumber": "M-67",
+    "plate": "341-61",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 176,
+    "internalNumber": "M-53",
+    "plate": "341-206",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 177,
+    "internalNumber": "M-80",
+    "plate": "341-226",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 178,
+    "internalNumber": "M-50",
+    "plate": "341-71",
+    "stationId": 86,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 179,
+    "internalNumber": "M-77",
+    "plate": "341-213",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 180,
+    "internalNumber": "M-54",
+    "plate": "341-125",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 182,
+    "internalNumber": "M-51",
+    "plate": "341-126",
+    "stationId": 152,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 195,
+    "internalNumber": "M-30",
+    "plate": "341-156",
+    "stationId": 148,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 196,
+    "internalNumber": "M-87",
+    "plate": "341-191",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 197,
+    "internalNumber": "F-14",
+    "plate": "341-232",
+    "stationId": 73,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 198,
+    "internalNumber": "F-10",
+    "plate": "341-67",
+    "stationId": 48,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 199,
+    "internalNumber": "F-15",
+    "plate": "341-93",
+    "stationId": 85,
+    "descriptionType": "EMERGENCIA",
+    "class": "Forestales",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 200,
+    "internalNumber": "F-16",
+    "plate": "61-747",
+    "stationId": 148,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 202,
+    "internalNumber": "M-55",
+    "plate": "341-251",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 213,
+    "internalNumber": "M-60",
+    "plate": "341-13",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 215,
+    "internalNumber": "F-11",
+    "plate": "341-245",
+    "stationId": 126,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 216,
+    "internalNumber": "F-12",
+    "plate": "341-95",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 217,
+    "internalNumber": "F-13",
+    "plate": "341-42",
+    "stationId": 91,
+    "descriptionType": "EMERGENCIA",
+    "class": "Forestales",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 218,
+    "internalNumber": "USCO-01",
+    "plate": "341-151",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 220,
+    "internalNumber": "M-20",
+    "plate": "341-168",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 224,
+    "internalNumber": "M-16",
+    "plate": "341-69",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 225,
+    "internalNumber": "M-31",
+    "plate": "341-242",
+    "stationId": 93,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 227,
+    "internalNumber": "S-02",
+    "plate": "341-277",
+    "stationId": 52,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 229,
+    "internalNumber": "PI-11",
+    "plate": "341-276",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 233,
+    "internalNumber": "M-61",
+    "plate": "341-238",
+    "stationId": 71,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 234,
+    "internalNumber": "M-06",
+    "plate": "341-76",
+    "stationId": 73,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 236,
+    "internalNumber": "M-48",
+    "plate": "341-97",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 238,
+    "internalNumber": "M-96",
+    "plate": "341-98",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 239,
+    "internalNumber": "Ambulancia-02",
+    "plate": "341-233",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 240,
+    "internalNumber": "M-63",
+    "plate": "341-253",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 245,
+    "internalNumber": "M-21",
+    "plate": "341-50",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 247,
+    "internalNumber": "M-56",
+    "plate": "341-15",
+    "stationId": 62,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 249,
+    "internalNumber": "M-52",
+    "plate": "341-9",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 261,
+    "internalNumber": "M-23",
+    "plate": "341-116",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 269,
+    "internalNumber": "B-04",
+    "plate": "341-31",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 271,
+    "internalNumber": "V-48",
+    "plate": "341-108",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 272,
+    "internalNumber": "V-50",
+    "plate": "341-112",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 288,
+    "internalNumber": "V-53",
+    "plate": "341-202",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 291,
+    "internalNumber": "M-41",
+    "plate": "341-103",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 292,
+    "internalNumber": "M-42",
+    "plate": "341-197",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 294,
+    "internalNumber": "M-24",
+    "plate": "341-150",
+    "stationId": 87,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 296,
+    "internalNumber": "TA-03",
+    "plate": "PE12-3850",
+    "stationId": 52,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 297,
+    "internalNumber": "TA-04",
+    "plate": "PE12-3851",
+    "stationId": 52,
+    "descriptionType": "EMERGENCIA",
+    "class": "Tanque",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 298,
+    "internalNumber": "TA-08",
+    "plate": "PE12-3855",
+    "stationId": 83,
+    "descriptionType": "EMERGENCIA",
+    "class": "Tanque",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 299,
+    "internalNumber": "TA-09",
+    "plate": "PE12-3849",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 300,
+    "internalNumber": "TA-10",
+    "plate": "PE12-3848",
+    "stationId": 83,
+    "descriptionType": "EMERGENCIA",
+    "class": "Tanque",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 301,
+    "internalNumber": "TA-11",
+    "plate": "PE12-3852",
+    "stationId": 83,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 302,
+    "internalNumber": "M-15",
+    "plate": "341-90",
+    "stationId": 92,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 304,
+    "internalNumber": "R-07",
+    "plate": "341-7",
+    "stationId": 51,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 305,
+    "internalNumber": "M-03",
+    "plate": "341-3",
+    "stationId": 89,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 307,
+    "internalNumber": "R-08",
+    "plate": "341-6",
+    "stationId": 47,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 308,
+    "internalNumber": "R-09",
+    "plate": "341-5",
+    "stationId": 46,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 312,
+    "internalNumber": "V-141",
+    "plate": "341-26",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 315,
+    "internalNumber": "M-38",
+    "plate": "341-11",
+    "stationId": 100,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 324,
+    "internalNumber": "V-51",
+    "plate": "341-96",
+    "stationId": 101,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 327,
+    "internalNumber": "V-30",
+    "plate": "341-184",
+    "stationId": 59,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 328,
+    "internalNumber": "V-27",
+    "plate": "341-183",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 330,
+    "internalNumber": "V-42",
+    "plate": "341-163",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 331,
+    "internalNumber": "V-44",
+    "plate": "341-164",
+    "stationId": 122,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 335,
+    "internalNumber": "B-03",
+    "plate": "341-2",
+    "stationId": 79,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 337,
+    "internalNumber": "V-24",
+    "plate": "341-176",
+    "stationId": 161,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 341,
+    "internalNumber": "V-46",
+    "plate": "341-157",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "PICK-UPS",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 345,
+    "internalNumber": "V-23",
+    "plate": "341-172",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 349,
+    "internalNumber": "V-25",
+    "plate": "341-170",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 350,
+    "internalNumber": "V-32",
+    "plate": "341-177",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 361,
+    "internalNumber": "V-60",
+    "plate": "341-105",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 362,
+    "internalNumber": "V-59",
+    "plate": "341-192",
+    "stationId": 84,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 372,
+    "internalNumber": "B-05",
+    "plate": "341-30",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "Microbuses",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 402,
+    "internalNumber": "M-74",
+    "plate": "341-273",
+    "stationId": 50,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 403,
+    "internalNumber": "M-75",
+    "plate": "341-266",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 404,
+    "internalNumber": "CIS-07",
+    "plate": "341-272",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 647,
+    "internalNumber": "P-03",
+    "plate": "341-86",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 649,
+    "internalNumber": "V-34",
+    "plate": "341-174",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 659,
+    "internalNumber": "P-02",
+    "plate": "341-56",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 671,
+    "internalNumber": "V-09",
+    "plate": "341-20",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 672,
+    "internalNumber": "V-138",
+    "plate": "341-22",
+    "stationId": 77,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 678,
+    "internalNumber": "V-39",
+    "plate": "341-158",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 680,
+    "internalNumber": "V-33",
+    "plate": "341-182",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 683,
+    "internalNumber": "M-66",
+    "plate": "341-256",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 684,
+    "internalNumber": "V-31",
+    "plate": "341-178",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 685,
+    "internalNumber": "MOT-11",
+    "plate": "341-271",
+    "stationId": 152,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 686,
+    "internalNumber": "B-02",
+    "plate": "341-1",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "Microbuses",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 688,
+    "internalNumber": "V-47",
+    "plate": "341-159",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 689,
+    "internalNumber": "V-40",
+    "plate": "341-165",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 690,
+    "internalNumber": "M-04",
+    "plate": "341-265",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 691,
+    "internalNumber": "M-02",
+    "plate": "341-267",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 692,
+    "internalNumber": "M-76",
+    "plate": "341-264",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 706,
+    "internalNumber": "V-140",
+    "plate": "341-35",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 724,
+    "internalNumber": "V-112",
+    "plate": "341-298",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 728,
+    "internalNumber": "V-113",
+    "plate": "341-295",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 730,
+    "internalNumber": "V-115",
+    "plate": "341-292",
+    "stationId": 63,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 731,
+    "internalNumber": "V-116",
+    "plate": "341-296",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 732,
+    "internalNumber": "V-120",
+    "plate": "341-284",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 734,
+    "internalNumber": "V-122",
+    "plate": "341-285",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 735,
+    "internalNumber": "V-106",
+    "plate": "341-287",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 736,
+    "internalNumber": "V-87",
+    "plate": "341-290",
+    "stationId": 74,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 737,
+    "internalNumber": "V-64",
+    "plate": "341-288",
+    "stationId": 88,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 739,
+    "internalNumber": "PI-01",
+    "plate": "341-306",
+    "stationId": 47,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 740,
+    "internalNumber": "PI-02",
+    "plate": "341-313",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 741,
+    "internalNumber": "PI-03",
+    "plate": "341-310",
+    "stationId": 79,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 742,
+    "internalNumber": "PI-04",
+    "plate": "341-319",
+    "stationId": 94,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 743,
+    "internalNumber": "PI-05",
+    "plate": "341-314",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 744,
+    "internalNumber": "PI-06",
+    "plate": "341-315",
+    "stationId": 63,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 745,
+    "internalNumber": "M-91",
+    "plate": "341-301",
+    "stationId": 91,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 746,
+    "internalNumber": "M-92",
+    "plate": "341-305",
+    "stationId": 151,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 747,
+    "internalNumber": "M-98",
+    "plate": "341-320",
+    "stationId": 86,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 748,
+    "internalNumber": "M-99",
+    "plate": "341-300",
+    "stationId": 152,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 749,
+    "internalNumber": "M-100",
+    "plate": "341-321",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 750,
+    "internalNumber": "M-101",
+    "plate": "341-318",
+    "stationId": 161,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 751,
+    "internalNumber": "M-102",
+    "plate": "341-316",
+    "stationId": 148,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 752,
+    "internalNumber": "M-103",
+    "plate": "341-309",
+    "stationId": 158,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 753,
+    "internalNumber": "M-104",
+    "plate": "341-303",
+    "stationId": 162,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 754,
+    "internalNumber": "M-29",
+    "plate": "341-302",
+    "stationId": 216,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 755,
+    "internalNumber": "M-49",
+    "plate": "341-312",
+    "stationId": 72,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 756,
+    "internalNumber": "M-71",
+    "plate": "341-308",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 757,
+    "internalNumber": "M-72",
+    "plate": "341-311",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 759,
+    "internalNumber": "M-85",
+    "plate": "341-307",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 760,
+    "internalNumber": "M-89",
+    "plate": "341-317",
+    "stationId": 126,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 767,
+    "internalNumber": "MATPEL-03",
+    "plate": "341-148",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 769,
+    "internalNumber": "V-61",
+    "plate": "341-322",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 770,
+    "internalNumber": "V-77",
+    "plate": "341-323",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 772,
+    "internalNumber": "M-105",
+    "plate": "341-332",
+    "stationId": 81,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 773,
+    "internalNumber": "M-106",
+    "plate": "341-327",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 774,
+    "internalNumber": "M-107",
+    "plate": "341-331",
+    "stationId": 53,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 775,
+    "internalNumber": "M-108",
+    "plate": "341-328",
+    "stationId": 101,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 776,
+    "internalNumber": "M-109",
+    "plate": "341-335",
+    "stationId": 97,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 777,
+    "internalNumber": "M-110",
+    "plate": "341-334",
+    "stationId": 74,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 778,
+    "internalNumber": "M-111",
+    "plate": "341-329",
+    "stationId": 77,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 779,
+    "internalNumber": "M-112",
+    "plate": "341-330",
+    "stationId": 78,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 780,
+    "internalNumber": "M-113",
+    "plate": "341-333",
+    "stationId": 54,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 781,
+    "internalNumber": "M-35",
+    "plate": "341-326",
+    "stationId": 47,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 782,
+    "internalNumber": "V-123",
+    "plate": "341-336",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 784,
+    "internalNumber": "V-94",
+    "plate": "341-325",
+    "stationId": 79,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 785,
+    "internalNumber": "V-76",
+    "plate": "341-337",
+    "stationId": 86,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 787,
+    "internalNumber": "Ambulancia-01",
+    "plate": "341-338",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 795,
+    "internalNumber": "B-08",
+    "plate": "341-352",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 797,
+    "internalNumber": "B-10",
+    "plate": "341-351",
+    "stationId": 87,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 798,
+    "internalNumber": "V-26",
+    "plate": "341-357",
+    "stationId": 72,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 799,
+    "internalNumber": "V-28",
+    "plate": "341-361",
+    "stationId": 45,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 800,
+    "internalNumber": "V-66",
+    "plate": "341-360",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 807,
+    "internalNumber": "V-73",
+    "plate": "341-367",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 813,
+    "internalNumber": "M-114",
+    "plate": "341-339",
+    "stationId": 69,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 814,
+    "internalNumber": "M-17",
+    "plate": "341-347",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 815,
+    "internalNumber": "M-22",
+    "plate": "341-343",
+    "stationId": 84,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 816,
+    "internalNumber": "M-86",
+    "plate": "341-346",
+    "stationId": 68,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 817,
+    "internalNumber": "RL-01",
+    "plate": "341-389",
+    "stationId": 51,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 818,
+    "internalNumber": "V-100",
+    "plate": "341-370",
+    "stationId": 135,
+    "descriptionType": "APOYO",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 819,
+    "internalNumber": "T-01",
+    "plate": "341-362",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 820,
+    "internalNumber": "T-02",
+    "plate": "341-349",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 821,
+    "internalNumber": "T-03",
+    "plate": "341-341",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 822,
+    "internalNumber": "T-04",
+    "plate": "341-340",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 823,
+    "internalNumber": "T-05",
+    "plate": "341-345",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 824,
+    "internalNumber": "T-06",
+    "plate": "341-344",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 825,
+    "internalNumber": "T-07",
+    "plate": "341-348",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 826,
+    "internalNumber": "T-08",
+    "plate": "341-364",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 828,
+    "internalNumber": "T-10",
+    "plate": "341-342",
+    "stationId": 90,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 829,
+    "internalNumber": "AR-12",
+    "plate": "341-406",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 830,
+    "internalNumber": "AR-17",
+    "plate": "341-401",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 831,
+    "internalNumber": "AR-18",
+    "plate": "341-409",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 832,
+    "internalNumber": "T-09",
+    "plate": "341-363",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 833,
+    "internalNumber": "AR-01",
+    "plate": "341-404",
+    "stationId": 53,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 834,
+    "internalNumber": "AR-02",
+    "plate": "341-407",
+    "stationId": 148,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 835,
+    "internalNumber": "AR-03",
+    "plate": "341-394",
+    "stationId": 77,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 836,
+    "internalNumber": "AR-04",
+    "plate": "341-399",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 837,
+    "internalNumber": "AR-05",
+    "plate": "341-393",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 838,
+    "internalNumber": "AR-06",
+    "plate": "341-413",
+    "stationId": 55,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 839,
+    "internalNumber": "AR-07",
+    "plate": "341-403",
+    "stationId": 216,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 840,
+    "internalNumber": "AR-08",
+    "plate": "341-414",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 841,
+    "internalNumber": "AR-09",
+    "plate": "341-396",
+    "stationId": 58,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 842,
+    "internalNumber": "AR-10",
+    "plate": "341-390",
+    "stationId": 63,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 843,
+    "internalNumber": "AR-11",
+    "plate": "341-417",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 844,
+    "internalNumber": "AR-13",
+    "plate": "341-398",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 845,
+    "internalNumber": "AR-14",
+    "plate": "341-400",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 846,
+    "internalNumber": "AR-15",
+    "plate": "341-397",
+    "stationId": 71,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 847,
+    "internalNumber": "AR-16",
+    "plate": "341-395",
+    "stationId": 54,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 848,
+    "internalNumber": "AR-19",
+    "plate": "341-405",
+    "stationId": 85,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 849,
+    "internalNumber": "AR-20",
+    "plate": "341-410",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 850,
+    "internalNumber": "AR-21",
+    "plate": "341-408",
+    "stationId": 90,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 851,
+    "internalNumber": "AR-22",
+    "plate": "341-402",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 852,
+    "internalNumber": "AR-23",
+    "plate": "341-412",
+    "stationId": 115,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 853,
+    "internalNumber": "AR-24",
+    "plate": "341-416",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 854,
+    "internalNumber": "AR-25",
+    "plate": "341-415",
+    "stationId": 161,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 855,
+    "internalNumber": "V-101",
+    "plate": "341-369",
+    "stationId": 104,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 862,
+    "internalNumber": "V-128",
+    "plate": "341-383",
+    "stationId": 105,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 864,
+    "internalNumber": "V-131",
+    "plate": "341-372",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 865,
+    "internalNumber": "V-132",
+    "plate": "341-378",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 870,
+    "internalNumber": "T-11",
+    "plate": "341-384",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 871,
+    "internalNumber": "T-12",
+    "plate": "341-385",
+    "stationId": 63,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 872,
+    "internalNumber": "T-13",
+    "plate": "341-386",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 873,
+    "internalNumber": "T-14",
+    "plate": "341-387",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 874,
+    "internalNumber": "T-15",
+    "plate": "341-388",
+    "stationId": 71,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 876,
+    "internalNumber": "M-115",
+    "plate": "341-391",
+    "stationId": 92,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 877,
+    "internalNumber": "M-116",
+    "plate": "341-392",
+    "stationId": 75,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 879,
+    "internalNumber": "B-11",
+    "plate": "341-411",
+    "stationId": 75,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1094,
+    "internalNumber": "B-12",
+    "plate": "341-437",
+    "stationId": 125,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1247,
+    "internalNumber": "V-149",
+    "plate": "341-440",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1364,
+    "internalNumber": "C-01",
+    "plate": "341-443",
+    "stationId": 54,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1365,
+    "internalNumber": "C-02",
+    "plate": "341-444",
+    "stationId": 53,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1366,
+    "internalNumber": "C-03",
+    "plate": "341-445",
+    "stationId": 115,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1367,
+    "internalNumber": "C-04",
+    "plate": "341-446",
+    "stationId": 67,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1368,
+    "internalNumber": "C-05",
+    "plate": "341-447",
+    "stationId": 58,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1369,
+    "internalNumber": "C-07",
+    "plate": "341-449",
+    "stationId": 148,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1371,
+    "internalNumber": "C-09",
+    "plate": "341-451",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1372,
+    "internalNumber": "C-10",
+    "plate": "341-452",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1373,
+    "internalNumber": "C-11",
+    "plate": "341-441",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1374,
+    "internalNumber": "C-12",
+    "plate": "341-442",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1375,
+    "internalNumber": "C-06",
+    "plate": "341-448",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1609,
+    "internalNumber": "V-151",
+    "plate": "341-471",
+    "stationId": 197,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1615,
+    "internalNumber": "V-153",
+    "plate": "341-473",
+    "stationId": 77,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1616,
+    "internalNumber": "V-154",
+    "plate": "341-474",
+    "stationId": 78,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1637,
+    "internalNumber": "V-155",
+    "plate": "341-475",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1638,
+    "internalNumber": "V-156",
+    "plate": "341-476",
+    "stationId": 127,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1639,
+    "internalNumber": "V-157",
+    "plate": "341-477",
+    "stationId": 140,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1640,
+    "internalNumber": "V-158",
+    "plate": "341-466",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1645,
+    "internalNumber": "V-159",
+    "plate": "341-467",
+    "stationId": 71,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1646,
+    "internalNumber": "V-160",
+    "plate": "341-468",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1647,
+    "internalNumber": "V-161",
+    "plate": "341-469",
+    "stationId": 61,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1648,
+    "internalNumber": "V-162",
+    "plate": "341-470",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1649,
+    "internalNumber": "V-163",
+    "plate": "341-461",
+    "stationId": 151,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1650,
+    "internalNumber": "V-164",
+    "plate": "341-462",
+    "stationId": 67,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1651,
+    "internalNumber": "V-165",
+    "plate": "341-463",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1652,
+    "internalNumber": "V-166",
+    "plate": "341-464",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1653,
+    "internalNumber": "V-167",
+    "plate": "341-465",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1654,
+    "internalNumber": "V-168",
+    "plate": "341-453",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1655,
+    "internalNumber": "V-169",
+    "plate": "341-454",
+    "stationId": 126,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1656,
+    "internalNumber": "V-170",
+    "plate": "341-455",
+    "stationId": 152,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1657,
+    "internalNumber": "V-171",
+    "plate": "341-456",
+    "stationId": 100,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1658,
+    "internalNumber": "V-172",
+    "plate": "341-457",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1659,
+    "internalNumber": "V-173",
+    "plate": "341-458",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 1660,
+    "internalNumber": "V-174",
+    "plate": "341-459",
+    "stationId": 104,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 1661,
+    "internalNumber": "V-175",
+    "plate": "341-460",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 2210,
+    "internalNumber": "V-178",
+    "plate": "341-481",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 2211,
+    "internalNumber": "V-179",
+    "plate": "341-480",
+    "stationId": 51,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2230,
+    "internalNumber": "CIS-06",
+    "plate": "341-479",
+    "stationId": 78,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2819,
+    "internalNumber": "CIS-03",
+    "plate": "341-489",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2820,
+    "internalNumber": "CIS-04",
+    "plate": "341-491",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2996,
+    "internalNumber": "ML-01",
+    "plate": "341-485",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2997,
+    "internalNumber": "ML-02",
+    "plate": "341-487",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2998,
+    "internalNumber": "ML-03",
+    "plate": "341-488",
+    "stationId": 53,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 2999,
+    "internalNumber": "ML-04",
+    "plate": "341-486",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3028,
+    "internalNumber": "RIL-01",
+    "plate": "341-492",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3029,
+    "internalNumber": "RIL-02",
+    "plate": "341-497",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3030,
+    "internalNumber": "RIL-03",
+    "plate": "341-495",
+    "stationId": 65,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3031,
+    "internalNumber": "RIL-04",
+    "plate": "341-499",
+    "stationId": 80,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3032,
+    "internalNumber": "RIL-05",
+    "plate": "341-494",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3033,
+    "internalNumber": "RIL-06",
+    "plate": "341-498",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3034,
+    "internalNumber": "RIL-07",
+    "plate": "341-496",
+    "stationId": 77,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3035,
+    "internalNumber": "RIL-08",
+    "plate": "341-493",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3427,
+    "internalNumber": "M-88",
+    "plate": "341-523",
+    "stationId": 88,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3428,
+    "internalNumber": "M-90",
+    "plate": "341-521",
+    "stationId": 63,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3469,
+    "internalNumber": "M-13",
+    "plate": "341-522",
+    "stationId": 65,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3512,
+    "internalNumber": "M-73",
+    "plate": "341-525",
+    "stationId": 94,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3513,
+    "internalNumber": "M-95",
+    "plate": "341-535",
+    "stationId": 59,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3524,
+    "internalNumber": "M-117",
+    "plate": "341-520",
+    "stationId": 85,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3525,
+    "internalNumber": "M-36",
+    "plate": "341-529",
+    "stationId": 79,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 3526,
+    "internalNumber": "M-39",
+    "plate": "341-533",
+    "stationId": 61,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3527,
+    "internalNumber": "M-46",
+    "plate": "341-527",
+    "stationId": 46,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3528,
+    "internalNumber": "M-65",
+    "plate": "341-526",
+    "stationId": 55,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3529,
+    "internalNumber": "M-82",
+    "plate": "341-534",
+    "stationId": 93,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3530,
+    "internalNumber": "M-94",
+    "plate": "341-530",
+    "stationId": 115,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3646,
+    "internalNumber": "M-26",
+    "plate": "341-524",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3709,
+    "internalNumber": "MOT-01",
+    "plate": "341-502",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3710,
+    "internalNumber": "MOT-02",
+    "plate": "341-500",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3711,
+    "internalNumber": "MOT-03",
+    "plate": "341-501",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3712,
+    "internalNumber": "MOT-04",
+    "plate": "341-503",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 3729,
+    "internalNumber": "M-120",
+    "plate": "341-528",
+    "stationId": 58,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3730,
+    "internalNumber": "M-121",
+    "plate": "341-532",
+    "stationId": 80,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 3880,
+    "internalNumber": "MATPEL-01",
+    "plate": "341-531",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4032,
+    "internalNumber": "S-03",
+    "plate": "341-141",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4037,
+    "internalNumber": "ML-05",
+    "plate": "341-509",
+    "stationId": 89,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4038,
+    "internalNumber": "ML-06",
+    "plate": "341-508",
+    "stationId": 162,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4043,
+    "internalNumber": "V-118",
+    "plate": "341-519",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4044,
+    "internalNumber": "V-182",
+    "plate": "341-514",
+    "stationId": 84,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4045,
+    "internalNumber": "V-183",
+    "plate": "341-511",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4047,
+    "internalNumber": "V-65",
+    "plate": "341-536",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4048,
+    "internalNumber": "V-69",
+    "plate": "341-518",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4049,
+    "internalNumber": "V-75",
+    "plate": "341-513",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4050,
+    "internalNumber": "V-83",
+    "plate": "341-516",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4051,
+    "internalNumber": "V-85",
+    "plate": "341-515",
+    "stationId": 89,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4052,
+    "internalNumber": "V-97",
+    "plate": "341-517",
+    "stationId": 83,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4307,
+    "internalNumber": "MI-01",
+    "plate": "341-304",
+    "stationId": 135,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4319,
+    "internalNumber": "CIS-05",
+    "plate": "341-490",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4320,
+    "internalNumber": "CIS-10",
+    "plate": "341-169",
+    "stationId": 172,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4383,
+    "internalNumber": "V-91",
+    "plate": "341-537",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4649,
+    "internalNumber": "RIL-09",
+    "plate": "341-507",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4650,
+    "internalNumber": "RIL-10",
+    "plate": "341-506",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4651,
+    "internalNumber": "RIL-11",
+    "plate": "341-504",
+    "stationId": 183,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4652,
+    "internalNumber": "RIL-12",
+    "plate": "341-505",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4830,
+    "internalNumber": "M-18",
+    "plate": "341-540",
+    "stationId": 87,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4831,
+    "internalNumber": "M-25",
+    "plate": "341-543",
+    "stationId": 126,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 4850,
+    "internalNumber": "M-118",
+    "plate": "341-541",
+    "stationId": 90,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4851,
+    "internalNumber": "M-119",
+    "plate": "341-544",
+    "stationId": 100,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 4852,
+    "internalNumber": "M-93",
+    "plate": "341-542",
+    "stationId": 127,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 5032,
+    "internalNumber": "V-139",
+    "plate": "341-548",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 5033,
+    "internalNumber": "V-185",
+    "plate": "341-551",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 5034,
+    "internalNumber": "V-71",
+    "plate": "341-549",
+    "stationId": 130,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 5147,
+    "internalNumber": "V-82",
+    "plate": "341-550",
+    "stationId": 73,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 5148,
+    "internalNumber": "V-88",
+    "plate": "341-547",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 5232,
+    "internalNumber": "Mot-05",
+    "plate": "341-545",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 5233,
+    "internalNumber": "Mot-06",
+    "plate": "341-546",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7079,
+    "internalNumber": "ML-07",
+    "plate": "341-553",
+    "stationId": 217,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7083,
+    "internalNumber": "RIL-16",
+    "plate": "341-559",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7084,
+    "internalNumber": "RIL-17",
+    "plate": "341-558",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7539,
+    "internalNumber": "E-01",
+    "plate": "L-004331",
+    "stationId": 217,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7572,
+    "internalNumber": "V-105",
+    "plate": "341-25",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7577,
+    "internalNumber": "V-08",
+    "plate": "341-568",
+    "stationId": 105,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7652,
+    "internalNumber": "E-06",
+    "plate": "P-013645",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7653,
+    "internalNumber": "E-07",
+    "plate": "P-013647",
+    "stationId": 97,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7654,
+    "internalNumber": "E-08",
+    "plate": "P-013650",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7655,
+    "internalNumber": "E-09",
+    "plate": "P-013649",
+    "stationId": 85,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7656,
+    "internalNumber": "E-10",
+    "plate": "P-013648",
+    "stationId": 214,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7657,
+    "internalNumber": "E-11",
+    "plate": "P-013646",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7881,
+    "internalNumber": "RIL-19",
+    "plate": "341-577",
+    "stationId": 187,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7882,
+    "internalNumber": "RIL-20",
+    "plate": "341-576",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7952,
+    "internalNumber": "V-188",
+    "plate": "341-580",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7953,
+    "internalNumber": "V-189",
+    "plate": "341-578",
+    "stationId": 97,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 7954,
+    "internalNumber": "V-190",
+    "plate": "341-579",
+    "stationId": 60,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 7956,
+    "internalNumber": "V-192",
+    "plate": "341-583",
+    "stationId": 68,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8196,
+    "internalNumber": "V-12",
+    "plate": "341-436",
+    "stationId": 186,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8199,
+    "internalNumber": "V-146",
+    "plate": "341-186",
+    "stationId": 90,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8200,
+    "internalNumber": "V-15",
+    "plate": "341-427",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8204,
+    "internalNumber": "V-18",
+    "plate": "341-426",
+    "stationId": 214,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8205,
+    "internalNumber": "V-180",
+    "plate": "341-173",
+    "stationId": 50,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8206,
+    "internalNumber": "V-19",
+    "plate": "341-433",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8207,
+    "internalNumber": "V-193",
+    "plate": "341-23",
+    "stationId": 104,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8209,
+    "internalNumber": "V-20",
+    "plate": "341-429",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8211,
+    "internalNumber": "V-22",
+    "plate": "341-434",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8213,
+    "internalNumber": "V-74",
+    "plate": "341-115",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8214,
+    "internalNumber": "V-89",
+    "plate": "341-561",
+    "stationId": 118,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8271,
+    "internalNumber": "E-02",
+    "plate": "P-12212",
+    "stationId": 157,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8326,
+    "internalNumber": "M-01",
+    "plate": "341-593",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8327,
+    "internalNumber": "M-05",
+    "plate": "341-589",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8328,
+    "internalNumber": "M-08",
+    "plate": "341-591",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8329,
+    "internalNumber": "M-12",
+    "plate": "341-590",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8373,
+    "internalNumber": "M-127",
+    "plate": "341-586",
+    "stationId": 122,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8374,
+    "internalNumber": "M-128",
+    "plate": "341-587",
+    "stationId": 48,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8377,
+    "internalNumber": "M-129",
+    "plate": "341-597",
+    "stationId": 42,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8378,
+    "internalNumber": "M-19",
+    "plate": "341-588",
+    "stationId": 45,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 8379,
+    "internalNumber": "M-32",
+    "plate": "341-592",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8380,
+    "internalNumber": "M-34",
+    "plate": "341-598",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8381,
+    "internalNumber": "M-45",
+    "plate": "341-596",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8382,
+    "internalNumber": "M-47",
+    "plate": "341-595",
+    "stationId": 76,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8383,
+    "internalNumber": "M-84",
+    "plate": "341-594",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8389,
+    "internalNumber": "V-195",
+    "plate": "341-599",
+    "stationId": 115,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 8400,
+    "internalNumber": "V-54",
+    "plate": "341-602",
+    "stationId": 69,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8401,
+    "internalNumber": "V-96",
+    "plate": "341-601",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8503,
+    "internalNumber": "M-130",
+    "plate": "341-604",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8504,
+    "internalNumber": "M-131",
+    "plate": "341-605",
+    "stationId": 51,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8505,
+    "internalNumber": "M-132",
+    "plate": "341-607",
+    "stationId": 47,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "EN INCIDENTE"
+  },
+  {
+    "id": 8506,
+    "internalNumber": "M-133",
+    "plate": "341-606",
+    "stationId": 46,
+    "descriptionType": "EMERGENCIA",
+    "class": "Extintora",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8511,
+    "internalNumber": "RL-02",
+    "plate": "341-608",
+    "stationId": 46,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8533,
+    "internalNumber": "F-17",
+    "plate": "341-615",
+    "stationId": 82,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8586,
+    "internalNumber": "RIL-22",
+    "plate": "341-611",
+    "stationId": 64,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8589,
+    "internalNumber": "RIL-25",
+    "plate": "341-614",
+    "stationId": 183,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8744,
+    "internalNumber": "ARAC-02",
+    "plate": "341-227",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8745,
+    "internalNumber": "M-122",
+    "plate": "341-570",
+    "stationId": 60,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8747,
+    "internalNumber": "M-124",
+    "plate": "341-572",
+    "stationId": 66,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8749,
+    "internalNumber": "M-126",
+    "plate": "341-574",
+    "stationId": 181,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8753,
+    "internalNumber": "ARAC-01",
+    "plate": "341-240",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 8904,
+    "internalNumber": "CIS-03A",
+    "plate": "341-422",
+    "stationId": 70,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 8905,
+    "internalNumber": "CIS-06A",
+    "plate": "341-421",
+    "stationId": 78,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10017,
+    "internalNumber": "E-14",
+    "plate": "SIN-032185",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10018,
+    "internalNumber": "E-15",
+    "plate": "SIN-032186",
+    "stationId": 157,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10019,
+    "internalNumber": "E-16",
+    "plate": "SIN-032187",
+    "stationId": 188,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10025,
+    "internalNumber": "CIS-08",
+    "plate": "341-255",
+    "stationId": 172,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10030,
+    "internalNumber": "SO-01",
+    "plate": "341-109",
+    "stationId": 43,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10031,
+    "internalNumber": "CAR-04",
+    "plate": "SIN-026670",
+    "stationId": 179,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10043,
+    "internalNumber": "E-03",
+    "plate": "SIN-004468",
+    "stationId": 101,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10044,
+    "internalNumber": "E-04",
+    "plate": "SIN-004469",
+    "stationId": 152,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10045,
+    "internalNumber": "E-05",
+    "plate": "SIN-025623",
+    "stationId": 99,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10046,
+    "internalNumber": "E-12",
+    "plate": "SIN-026974",
+    "stationId": 188,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10047,
+    "internalNumber": "E-13",
+    "plate": "SIN-026975",
+    "stationId": 188,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10066,
+    "internalNumber": "V-137",
+    "plate": "341-620",
+    "stationId": 214,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10067,
+    "internalNumber": "V-197",
+    "plate": "341-619",
+    "stationId": 80,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10068,
+    "internalNumber": "V-198",
+    "plate": "341-626",
+    "stationId": 81,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10069,
+    "internalNumber": "V-199",
+    "plate": "341-618",
+    "stationId": 94,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10073,
+    "internalNumber": "V-57",
+    "plate": "341-617",
+    "stationId": 62,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10074,
+    "internalNumber": "V-62",
+    "plate": "341-623",
+    "stationId": 93,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10075,
+    "internalNumber": "V-63",
+    "plate": "341-622",
+    "stationId": 54,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10141,
+    "internalNumber": "M-123",
+    "plate": "341-571",
+    "stationId": 111,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10142,
+    "internalNumber": "M-125",
+    "plate": "341-573",
+    "stationId": 96,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10144,
+    "internalNumber": "V-205",
+    "plate": "341-633",
+    "stationId": 48,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10145,
+    "internalNumber": "V-206",
+    "plate": "341-636",
+    "stationId": 56,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10146,
+    "internalNumber": "V-207",
+    "plate": "341-634",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10147,
+    "internalNumber": "V-208",
+    "plate": "341-635",
+    "stationId": 98,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10150,
+    "internalNumber": "AMBULANCIA-03",
+    "plate": "341-631",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10151,
+    "internalNumber": "B-13",
+    "plate": "341-638",
+    "stationId": 172,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10152,
+    "internalNumber": "B-14",
+    "plate": "341-639",
+    "stationId": 92,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10153,
+    "internalNumber": "B-15",
+    "plate": "341-637",
+    "stationId": 106,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10154,
+    "internalNumber": "TA-01",
+    "plate": "PE12-4601",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10155,
+    "internalNumber": "TA-06",
+    "plate": "PE12-4603",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10156,
+    "internalNumber": "TA-07",
+    "plate": "PE12-4604",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10157,
+    "internalNumber": "TA-12",
+    "plate": "PE12-4602",
+    "stationId": 57,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10159,
+    "internalNumber": "Ambulancia-02",
+    "plate": "341-233",
+    "stationId": 44,
+    "descriptionType": "EMERGENCIA",
+    "class": "",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 10165,
+    "internalNumber": "V-212",
+    "plate": "AGV5370",
+    "stationId": 157,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 10167,
+    "internalNumber": "V-214",
+    "plate": "AGV5359",
+    "stationId": 55,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 11165,
+    "internalNumber": "V-215",
+    "plate": "AGV5367",
+    "stationId": 65,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 11167,
+    "internalNumber": "V-217",
+    "plate": "AGV5369",
+    "stationId": 92,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 11171,
+    "internalNumber": "V-221",
+    "plate": "AGV5360",
+    "stationId": 51,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 11174,
+    "internalNumber": "V-224",
+    "plate": "AGV5357",
+    "stationId": 218,
+    "descriptionType": "EMERGENCIA",
+    "class": "Automoviles",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 11177,
+    "internalNumber": "CIS-008",
+    "plate": "AGV8",
+    "stationId": 49,
+    "descriptionType": "EMERGENCIA",
+    "class": "Cabezal",
+    "descriptionOperationalStatus": "FUERA DE SERVICIO"
+  },
+  {
+    "id": 11178,
+    "internalNumber": "CIS-009",
+    "plate": "AGV5",
+    "stationId": 85,
+    "descriptionType": "EMERGENCIA",
+    "class": "Cabezal",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 11179,
+    "internalNumber": "CIS-011",
+    "plate": "AGV7",
+    "stationId": 95,
+    "descriptionType": "EMERGENCIA",
+    "class": "Cabezal",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  },
+  {
+    "id": 11180,
+    "internalNumber": "CIS-012",
+    "plate": "AGV6",
+    "stationId": 158,
+    "descriptionType": "EMERGENCIA",
+    "class": "Cabezal",
+    "descriptionOperationalStatus": "DISPONIBLE"
+  }
+]

@@ -39,4 +39,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 .turbo
 
-.agents
+.agents/*
+!.agents/README.md
+!.agents/setup

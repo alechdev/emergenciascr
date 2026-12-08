@@ -1,4 +1,5 @@
 import { db } from "@bomberoscr/db/index";
+import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -39,4 +40,11 @@ export const listIncidentTypes = createServerFn({ method: "GET" })
       parentCode: type.parentId ? (codeById.get(type.parentId) ?? null) : null,
       level: type.incidentCode.split(".").length
     }));
+  });
+
+export const incidentTypesQueryOptions = () =>
+  queryOptions({
+    queryKey: ["incidents", "types"] as const,
+    queryFn: () => listIncidentTypes(),
+    staleTime: Infinity
   });

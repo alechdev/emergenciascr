@@ -1,5 +1,6 @@
 import { formatStationName } from "@api/lib/spelling/incident-text";
 import { getStationsList } from "@bomberoscr/db/queries/stations";
+import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -31,4 +32,11 @@ export const listFilterStations = createServerFn({ method: "GET" })
       id: station.id,
       displayName: formatStationName(station.name)
     }));
+  });
+
+export const filterStationsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["incidents", "filter-stations"] as const,
+    queryFn: () => listFilterStations(),
+    staleTime: Infinity
   });

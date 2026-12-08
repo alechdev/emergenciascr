@@ -6,9 +6,16 @@ import { routeTree } from "./routeTree.gen";
 
 const liveDemo = import.meta.env.DEV && import.meta.env.VITE_FAKE_LIVE === "1";
 
+const ONE_MINUTE_MS = 60_000;
+
 export const getRouter = () => {
   const queryClient = new QueryClient({
-    defaultOptions: liveDemo ? { queries: { refetchInterval: 15_000 } } : undefined
+    defaultOptions: {
+      queries: {
+        staleTime: ONE_MINUTE_MS,
+        ...(liveDemo ? { refetchInterval: 15_000 } : {})
+      }
+    }
   });
 
   const router = createRouter({

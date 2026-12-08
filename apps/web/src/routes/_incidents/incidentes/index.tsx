@@ -6,9 +6,10 @@ import z from "zod";
 import { IncidentsList } from "@/features/incidents/components/list";
 import { IncidentsMap } from "@/features/incidents/components/map";
 import { IncidentsSearchHeader } from "@/features/incidents/components/search/header";
-import { listFilterStations } from "@/features/incidents/functions/list-filter-stations";
-import { listIncidentTypes } from "@/features/incidents/functions/list-incident-types";
+import { filterStationsQueryOptions } from "@/features/incidents/functions/list-filter-stations";
+import { incidentTypesQueryOptions } from "@/features/incidents/functions/list-incident-types";
 import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
+import { getIncidentsQueryOptions } from "@/features/incidents/lib/query-options";
 import { LogoIcon } from "@/features/shared/layout/logo-icon";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { Separator } from "@/features/shared/ui/separator";
@@ -56,10 +57,13 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
   }),
   ssr: false,
   staleTime: Infinity,
-  loader: async () => {
+  loaderDeps: ({ search }) => search,
+  loader: async ({ context, deps }) => {
+    void context.queryClient.prefetchQuery(getIncidentsQueryOptions(deps));
+
     const [stations, incidentTypes] = await Promise.all([
-      listFilterStations(),
-      listIncidentTypes()
+      context.queryClient.ensureQueryData(filterStationsQueryOptions()),
+      context.queryClient.ensureQueryData(incidentTypesQueryOptions())
     ]);
 
     return { stations, incidentTypes };

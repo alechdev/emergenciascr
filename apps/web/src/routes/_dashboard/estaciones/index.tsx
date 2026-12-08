@@ -76,6 +76,23 @@ export const Route = createFileRoute("/_dashboard/estaciones/")({
   search: {
     middlewares: [stripSearchParams(DEFAULT_SEARCH)]
   },
+  loaderDeps: ({ search }) => search,
+  loader: async ({ context, deps }) => {
+    const operative = statusToOperative(deps.status);
+    const sortTuple = sortToTuple(deps.sort);
+    await Promise.all([
+      context.queryClient.ensureQueryData(stationsOverviewQueryOptions()),
+      context.queryClient.ensureQueryData(
+        stationsListQueryOptions({
+          limit: STATIONS_PER_PAGE,
+          page: deps.page,
+          operative,
+          q: deps.q,
+          sort: sortTuple
+        })
+      )
+    ]);
+  },
   component: Page
 });
 

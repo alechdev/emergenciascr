@@ -4,6 +4,12 @@ import { z } from "zod";
 
 import { LandingHero } from "@/features/homepage/components/landing-hero";
 import { Separator } from "@/features/homepage/components/separator";
+import { dailyResponseTimesQueryOptions } from "@/features/homepage/functions/get-daily-response-times";
+import { highlightedIncidentsQueryOptions } from "@/features/homepage/functions/get-highlighted-incidents";
+import { incidentsByHourQueryOptions } from "@/features/homepage/functions/get-incidents-by-hour";
+import { incidentsByTypeQueryOptions } from "@/features/homepage/functions/get-incidents-by-type";
+import { latestIncidentsQueryOptions } from "@/features/homepage/functions/get-latest-incidents";
+import { yearRecapQueryOptions } from "@/features/homepage/functions/get-year-recap";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { buildHomeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
@@ -72,6 +78,28 @@ export const Route = createFileRoute("/_dashboard/")({
     dailyResponseTimesTimeRange: timeRangeSchema,
     incidentsByHourTimeRange: hourlyIncidentsTimeRangeSchema
   }),
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => {
+    const highlightedTimeRange = deps.highlightedTimeRange ?? DEFAULT_TIME_RANGE;
+    const incidentTypesTimeRange = deps.incidentTypesTimeRange ?? DEFAULT_TIME_RANGE;
+    const dailyResponseTimesTimeRange = deps.dailyResponseTimesTimeRange ?? DEFAULT_TIME_RANGE;
+    const incidentsByHourTimeRange = deps.incidentsByHourTimeRange ?? 24;
+
+    void context.queryClient.prefetchQuery(yearRecapQueryOptions());
+    void context.queryClient.prefetchQuery(
+      dailyResponseTimesQueryOptions({ timeRange: dailyResponseTimesTimeRange })
+    );
+    void context.queryClient.prefetchQuery(
+      incidentsByHourQueryOptions({ timeRange: incidentsByHourTimeRange })
+    );
+    void context.queryClient.prefetchQuery(latestIncidentsQueryOptions());
+    void context.queryClient.prefetchQuery(
+      highlightedIncidentsQueryOptions({ timeRange: highlightedTimeRange })
+    );
+    void context.queryClient.prefetchQuery(
+      incidentsByTypeQueryOptions({ timeRange: incidentTypesTimeRange })
+    );
+  },
   head: () => ({
     meta: [
       { title },

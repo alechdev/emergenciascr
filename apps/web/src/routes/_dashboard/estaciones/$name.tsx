@@ -26,8 +26,13 @@ import {
   StationDetailsVehicles,
   StationDetailsVehiclesSkeleton
 } from "@/features/stations/components/station-details-vehicles";
+import { stationCollaborationsQueryOptions } from "@/features/stations/functions/get-station-collaborations";
+import { stationHeatmapQueryOptions } from "@/features/stations/functions/get-station-heatmap";
+import { stationHighlightedIncidentsQueryOptions } from "@/features/stations/functions/get-station-highlighted-incidents";
 import { getStationPage } from "@/features/stations/functions/get-station-page";
 import { stationProfileQueryOptions } from "@/features/stations/functions/get-station-profile";
+import { stationRecentIncidentsQueryOptions } from "@/features/stations/functions/get-station-recent-incidents";
+import { stationVehiclesQueryOptions } from "@/features/stations/functions/get-station-vehicles";
 import { stationPageToMarkdown } from "@/features/stations/lib/to-markdown";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
 import { buildFireStationJsonLd } from "@/lib/json-ld";
@@ -45,6 +50,18 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
     if (!station) {
       throw notFound();
     }
+
+    void context.queryClient.prefetchQuery(
+      stationHighlightedIncidentsQueryOptions({ name: station.name })
+    );
+    void context.queryClient.prefetchQuery(stationHeatmapQueryOptions({ name: station.name }));
+    void context.queryClient.prefetchQuery(
+      stationRecentIncidentsQueryOptions({ name: station.name })
+    );
+    void context.queryClient.prefetchQuery(
+      stationCollaborationsQueryOptions({ name: station.name })
+    );
+    void context.queryClient.prefetchQuery(stationVehiclesQueryOptions({ name: station.name }));
 
     return {
       station

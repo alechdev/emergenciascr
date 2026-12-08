@@ -1,64 +1,53 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Suspense } from "react";
 
-import { JsonLdScript } from "@/components/seo/json-ld-script";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import {
   StationDetailsCollaborations,
   StationDetailsCollaborationsSkeleton
-} from "@/components/stations/station-details-collaborations";
+} from "@/features/stations/components/station-details-collaborations";
 import {
   StationDetailsHeatmapSection,
   StationDetailsHeatmapSectionSkeleton
-} from "@/components/stations/station-details-heatmap-section";
+} from "@/features/stations/components/station-details-heatmap-section";
 import {
   StationDetailsHighlightedIncidents,
   StationDetailsHighlightedIncidentsSkeleton
-} from "@/components/stations/station-details-highlighted-incidents";
+} from "@/features/stations/components/station-details-highlighted-incidents";
 import {
   StationDetailsProfileHeader,
   StationDetailsProfileHeaderSkeleton
-} from "@/components/stations/station-details-profile-header";
+} from "@/features/stations/components/station-details-profile-header";
 import {
   StationDetailsRecentIncidents,
   StationDetailsRecentIncidentsSkeleton
-} from "@/components/stations/station-details-recent-incidents";
+} from "@/features/stations/components/station-details-recent-incidents";
 import {
   StationDetailsVehicles,
   StationDetailsVehiclesSkeleton
-} from "@/components/stations/station-details-vehicles";
+} from "@/features/stations/components/station-details-vehicles";
+import { getStationPage } from "@/features/stations/functions/get-station-page";
+import { stationProfileQueryOptions } from "@/features/stations/functions/get-station-profile";
+import { stationPageToMarkdown } from "@/features/stations/lib/to-markdown";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
-import { getStationByName } from "@/lib/api";
-import { client } from "@/lib/api/client.gen";
 import { buildFireStationJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-import { getStationPage } from "@/server/stations/get-station-page";
-import { stationPageToMarkdown } from "@/server/stations/to-markdown";
 
 export const Route = createFileRoute("/_dashboard/estaciones/$name")({
   ssr: true,
-  loader: async ({ params }) => {
-    const { name } = params;
-    const decodedName = decodeURIComponent(name);
+  loader: async ({ params, context }) => {
+    const decodedName = decodeURIComponent(params.name);
 
-    const isServer = typeof window === "undefined";
-    const baseUrl = isServer
-      ? process.env.SERVER_INTERNAL_URL
-      : import.meta.env.VITE_SERVER_URL || "/api";
+    const station = await context.queryClient.ensureQueryData(
+      stationProfileQueryOptions({ name: decodedName })
+    );
 
-    client.setConfig({ baseUrl });
-
-    const { data } = await getStationByName({
-      path: {
-        name: decodedName
-      }
-    });
-
-    if (!data?.station) {
+    if (!station) {
       throw notFound();
     }
 
     return {
-      station: data.station
+      station
     };
   },
   server: {

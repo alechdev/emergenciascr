@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
-import { Footer } from "@/components/layout/footer";
+import { Footer } from "@/features/shared/layout/footer";
 
 export const Route = createFileRoute("/_dashboard")({
   component: DashboardLayout

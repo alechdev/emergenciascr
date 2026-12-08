@@ -2,7 +2,6 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 
-import "@/lib/api-config";
 import { routeTree } from "./routeTree.gen";
 
 const liveDemo = import.meta.env.DEV && import.meta.env.VITE_FAKE_LIVE === "1";

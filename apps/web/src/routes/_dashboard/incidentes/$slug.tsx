@@ -10,22 +10,22 @@ import {
   IncidentRecord,
   IncidentStory,
   IncidentStorySkeleton
-} from "@/components/incidents/details/article";
+} from "@/features/incidents/components/details/article";
 import {
   DispatchedStations,
   DispatchedStationsSkeleton
-} from "@/components/incidents/details/dispatched-stations";
+} from "@/features/incidents/components/details/dispatched-stations";
 import {
   VehicleResponseTimes,
   VehicleResponseTimesSkeleton
-} from "@/components/incidents/details/vehicle-response-times";
-import { JsonLdScript } from "@/components/seo/json-ld-script";
+} from "@/features/incidents/components/details/vehicle-response-times";
+import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";
+import { incidentPageToMarkdown } from "@/features/incidents/lib/to-markdown";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
 import { buildIncidentDescription } from "@/lib/incident-description";
 import { buildIncidentJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-import { getIncidentPage } from "@/server/incidents/get-incident-page";
-import { incidentPageToMarkdown } from "@/server/incidents/to-markdown";
 
 const ONE_MINUTE_MS = 60_000;
 

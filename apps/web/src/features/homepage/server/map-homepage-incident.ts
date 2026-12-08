@@ -1,0 +1,125 @@
+import { buildIncidentSlug } from "@api/lib/slug";
+import {
+  formatAddress,
+  formatIncidentDetails,
+  formatStationName,
+  formatTypeLabel,
+  getIncidentHeadline
+} from "@api/lib/spelling/incident-text";
+import { buildMapImageUrl, buildTypeImageUrl } from "@api/lib/url-builder";
+import {
+  getFirstValidCoordinatePair,
+  resolveIncidentCoordinates,
+  toCoordinateNumber
+} from "@api/lib/utils/incidents/coordinates";
+import { getIncidentTitle } from "@api/lib/utils/incidents/formatters";
+
+import type { HighlightedIncidentItem } from "../functions/get-highlighted-incidents";
+import type { LatestIncidentItem } from "../functions/get-latest-incidents";
+import type { getIncidents } from "@bomberoscr/db/queries/incidents";
+
+type IncidentRow = Awaited<ReturnType<typeof getIncidents>>["data"][number];
+
+function toIncidentLocation(incident: IncidentRow) {
+  return {
+    districtName: incident.districtName,
+    cantonName: incident.cantonName,
+    provinceName: incident.provinceName
+  };
+}
+
+function buildIncidentMapImageUrl(incident: IncidentRow): string | null {
+  const fallbackCoordinates = getFirstValidCoordinatePair([
+    {
+      latitude: toCoordinateNumber(incident.responsibleStationLatitude),
+      longitude: toCoordinateNumber(incident.responsibleStationLongitude)
+    }
+  ]);
+  const coordinates = resolveIncidentCoordinates({
+    incidentId: incident.id,
+    latitude: incident.latitude,
+    longitude: incident.longitude,
+    fallbackLatitude: fallbackCoordinates?.latitude,
+    fallbackLongitude: fallbackCoordinates?.longitude
+  });
+
+  if (!coordinates.hasStoredCoordinates) {
+    return null;
+  }
+
+  return buildMapImageUrl(incident.id, coordinates.latitude, coordinates.longitude);
+}
+
+function buildIncidentTypeImageUrl(incident: IncidentRow): string | null {
+  if (incident.specificIncidentTypeCode && incident.specificIncidentType) {
+    return buildTypeImageUrl(incident.specificIncidentTypeCode);
+  }
+
+  if (incident.specificDispatchIncidentCode && incident.specificDispatchIncidentType) {
+    return buildTypeImageUrl(incident.specificDispatchIncidentCode);
+  }
+
+  if (incident.dispatchIncidentCode && incident.dispatchIncidentType) {
+    return buildTypeImageUrl(incident.dispatchIncidentCode);
+  }
+
+  return null;
+}
+
+function buildDispatchTypeName(incident: IncidentRow): string | null {
+  if (!incident.dispatchIncidentCode || !incident.dispatchIncidentType) {
+    return null;
+  }
+
+  return formatTypeLabel(incident.dispatchIncidentType);
+}
+
+export function mapHighlightedIncident(incident: IncidentRow): HighlightedIncidentItem {
+  const rawTitle = getIncidentTitle(
+    incident.importantDetails,
+    incident.specificIncidentType,
+    incident.incidentType,
+    toIncidentLocation(incident)
+  );
+
+  return {
+    id: incident.id,
+    slug: buildIncidentSlug(incident.id, rawTitle, incident.incidentTimestamp),
+    importantDetails: formatIncidentDetails(incident.importantDetails),
+    address: formatAddress(incident.address),
+    incidentTimestamp: incident.incidentTimestamp.toISOString(),
+    mapImageUrl: buildIncidentMapImageUrl(incident),
+    dispatchTypeName: buildDispatchTypeName(incident),
+    dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
+    dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0
+  };
+}
+
+export function mapLatestIncident(incident: IncidentRow): LatestIncidentItem {
+  const location = toIncidentLocation(incident);
+  const rawTitle = getIncidentTitle(
+    incident.importantDetails,
+    incident.specificIncidentType,
+    incident.incidentType,
+    location
+  );
+
+  return {
+    id: incident.id,
+    slug: buildIncidentSlug(incident.id, rawTitle, incident.incidentTimestamp),
+    title: getIncidentHeadline(
+      incident.importantDetails,
+      incident.specificIncidentType,
+      incident.incidentType,
+      location
+    ),
+    address: formatAddress(incident.address),
+    responsibleStationName: incident.responsibleStation
+      ? formatStationName(incident.responsibleStation)
+      : null,
+    incidentTimestamp: incident.incidentTimestamp.toISOString(),
+    dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
+    dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
+    imageUrl: buildIncidentTypeImageUrl(incident)
+  };
+}

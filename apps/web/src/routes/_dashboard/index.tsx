@@ -2,40 +2,42 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy } from "react";
 import { z } from "zod";
 
-import { LandingHero } from "@/components/homepage/landing-hero";
-import { Separator } from "@/components/homepage/separator";
-import { JsonLdScript } from "@/components/seo/json-ld-script";
+import { LandingHero } from "@/features/homepage/components/landing-hero";
+import { Separator } from "@/features/homepage/components/separator";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { buildHomeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-// import { MapCTA } from "@/components/homepage/map-cta";
+// import { MapCTA } from "@/features/homepage/components/map-cta";
 
 const AnnualRecapSection = lazy(async () => {
-  const module = await import("@/components/homepage/annual-recap-section");
+  const module = await import("@/features/homepage/components/annual-recap-section");
   return { default: module.AnnualRecapSection };
 });
 
 const DailyResponseTimesLineChart = lazy(async () => {
-  const module = await import("@/components/homepage/charts/daily-response-times-line-chart");
+  const module =
+    await import("@/features/homepage/components/charts/daily-response-times-line-chart");
   return { default: module.DailyResponseTimesLineChart };
 });
 
 const RecentIncidentsHoursBarChart = lazy(async () => {
-  const module = await import("@/components/homepage/charts/recent-incidents-hours-bar-chart");
+  const module =
+    await import("@/features/homepage/components/charts/recent-incidents-hours-bar-chart");
   return { default: module.RecentIncidentsHoursBarChart };
 });
 
 const HighlightedIncidents = lazy(async () => {
-  const module = await import("@/components/homepage/highlighted-incidents");
+  const module = await import("@/features/homepage/components/highlighted-incidents");
   return { default: module.HighlightedIncidents };
 });
 
 const LatestIncidents = lazy(async () => {
-  const module = await import("@/components/homepage/latest-incidents");
+  const module = await import("@/features/homepage/components/latest-incidents");
   return { default: module.LatestIncidents };
 });
 
 const IncidentTypesChart = lazy(async () => {
-  const module = await import("@/components/homepage/incident-types-chart");
+  const module = await import("@/features/homepage/components/incident-types-chart");
   return { default: module.IncidentTypesChart };
 });
 

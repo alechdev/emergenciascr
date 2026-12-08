@@ -10,7 +10,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { useEffect, useMemo, useState } from "react";
 
-import { Header } from "@/components/layout/header";
+import { Header } from "@/features/shared/layout/header";
 import { STATIC_OG_IMAGE_URL } from "@/lib/site";
 import { getStoredTheme, storeTheme, ThemeContext, type Theme } from "@/lib/theme";
 

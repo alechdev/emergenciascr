@@ -13,24 +13,28 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
-import { JsonLdScript } from "@/components/seo/json-ld-script";
-import { StationCard, StationCardSkeleton } from "@/components/stations/station-card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
+import { Button } from "@/features/shared/ui/button";
+import { Input } from "@/features/shared/ui/input";
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue
-} from "@/components/ui/select";
-import { StatCard, StatCardSkeleton } from "@/components/ui/stat-card";
-import { getSystemOverviewOptions, listStationsOptions } from "@/lib/api/@tanstack/react-query.gen";
+} from "@/features/shared/ui/select";
+import { StatCard, StatCardSkeleton } from "@/features/shared/ui/stat-card";
+import { StationCard, StationCardSkeleton } from "@/features/stations/components/station-card";
+import { stationsOverviewQueryOptions } from "@/features/stations/functions/get-stations-overview";
+import { stationsListQueryOptions } from "@/features/stations/functions/list-stations";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 import { formatMinutesToHMS } from "@/lib/utils";
 
-import type { ListStationsResponse } from "@/lib/api/types.gen";
+import type {
+  StationListItem,
+  StationsListSort
+} from "@/features/stations/functions/list-stations";
 
 const title = "Estaciones de Bomberos de Costa Rica | Emergencias CR";
 const description =
@@ -75,9 +79,9 @@ export const Route = createFileRoute("/_dashboard/estaciones/")({
   component: Page
 });
 
-function statusToOperative(status: "all" | "operative" | "non-operative"): string | undefined {
-  if (status === "operative") return "true";
-  if (status === "non-operative") return "false";
+function statusToOperative(status: "all" | "operative" | "non-operative"): boolean | undefined {
+  if (status === "operative") return true;
+  if (status === "non-operative") return false;
   return undefined;
 }
 
@@ -94,10 +98,9 @@ const SORT_OPTIONS = [
   { value: "key-desc", label: "Código (Z-A)" }
 ] as const;
 
-function sortToTuple(sort: "name-asc" | "name-desc" | "key-asc" | "key-desc"): [string, string] {
-  const [field, direction] = sort.split("-") as [string, string];
-  const apiField = field === "key" ? "stationKey" : field;
-  return [apiField, direction];
+function sortToTuple(sort: "name-asc" | "name-desc" | "key-asc" | "key-desc"): StationsListSort {
+  const [field, direction] = sort.split("-") as ["name" | "key", "asc" | "desc"];
+  return [field === "key" ? "stationKey" : "name", direction];
 }
 
 function Page() {
@@ -107,15 +110,19 @@ function Page() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { data: systemOverview, isPending: isSystemOverviewPending } = useQuery({
-    ...getSystemOverviewOptions(),
+    ...stationsOverviewQueryOptions(),
     placeholderData: keepPreviousData
   });
 
   const operative = statusToOperative(status);
   const sortTuple = sortToTuple(sort);
   const { data, isPending, isFetching, isPlaceholderData } = useQuery({
-    ...listStationsOptions({
-      query: { limit: STATIONS_PER_PAGE, page, operative, q, sort: sortTuple }
+    ...stationsListQueryOptions({
+      limit: STATIONS_PER_PAGE,
+      page,
+      operative,
+      q,
+      sort: sortTuple
     }),
     placeholderData: keepPreviousData
   });
@@ -341,7 +348,7 @@ function Page() {
   );
 }
 
-function StationsList({ stations }: { stations: ListStationsResponse["data"] }) {
+function StationsList({ stations }: { stations: StationListItem[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <AnimatePresence mode="popLayout">

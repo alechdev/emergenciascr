@@ -1,0 +1,97 @@
+import { buildIncidentSlug } from "@api/lib/slug";
+import {
+  formatAddress,
+  formatStationName,
+  formatTypeLabel,
+  getIncidentHeadline
+} from "@api/lib/spelling/incident-text";
+import { buildTypeImageUrl } from "@api/lib/url-builder";
+import {
+  getFirstValidCoordinatePair,
+  resolveIncidentCoordinates,
+  toCoordinateNumber
+} from "@api/lib/utils/incidents/coordinates";
+import { getIncidentTitle } from "@api/lib/utils/incidents/formatters";
+
+import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
+import type { getIncidents } from "@bomberoscr/db/queries/incidents";
+
+type IncidentRow = Awaited<ReturnType<typeof getIncidents>>["data"][number];
+
+function buildIncidentType(code: string | null, name: string | null | undefined) {
+  if (!code || !name) return null;
+  return {
+    name: formatTypeLabel(name),
+    imageUrl: buildTypeImageUrl(code)
+  };
+}
+
+export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
+  const location = {
+    districtName: incident.districtName,
+    cantonName: incident.cantonName,
+    provinceName: incident.provinceName
+  };
+  const rawTitle = getIncidentTitle(
+    incident.importantDetails,
+    incident.specificIncidentType,
+    incident.incidentType,
+    location
+  );
+
+  const fallbackCoordinates = getFirstValidCoordinatePair([
+    {
+      latitude: toCoordinateNumber(incident.responsibleStationLatitude),
+      longitude: toCoordinateNumber(incident.responsibleStationLongitude)
+    }
+  ]);
+
+  const coordinates = resolveIncidentCoordinates({
+    incidentId: incident.id,
+    latitude: incident.latitude,
+    longitude: incident.longitude,
+    fallbackLatitude: fallbackCoordinates?.latitude,
+    fallbackLongitude: fallbackCoordinates?.longitude
+  });
+
+  const specificActualType = buildIncidentType(
+    incident.specificIncidentTypeCode,
+    incident.specificIncidentType
+  );
+  const specificDispatchType = buildIncidentType(
+    incident.specificDispatchIncidentCode,
+    incident.specificDispatchIncidentType
+  );
+  const dispatchType = buildIncidentType(
+    incident.dispatchIncidentCode,
+    incident.dispatchIncidentType
+  );
+
+  return {
+    id: incident.id,
+    slug: buildIncidentSlug(incident.id, rawTitle, incident.incidentTimestamp),
+    title: getIncidentHeadline(
+      incident.importantDetails,
+      incident.specificIncidentType,
+      incident.incidentType,
+      location
+    ),
+    address: formatAddress(incident.address),
+    responsibleStationName: incident.responsibleStation
+      ? formatStationName(incident.responsibleStation)
+      : null,
+    incidentTimestamp: incident.incidentTimestamp.toISOString(),
+    dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
+    dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
+    imageUrl:
+      specificActualType?.imageUrl ??
+      specificDispatchType?.imageUrl ??
+      dispatchType?.imageUrl ??
+      null,
+    isOpen: incident.isOpen,
+    latitude: coordinates.latitude,
+    longitude: coordinates.longitude,
+    isTemporaryCoordinates: coordinates.isTemporaryCoordinates,
+    typeLabel: specificActualType?.name ?? specificDispatchType?.name ?? "Tipo no disponible"
+  };
+}

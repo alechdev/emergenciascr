@@ -3,12 +3,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import z from "zod";
 
-import { IncidentsList } from "@/components/incidents/list";
-import { IncidentsMap } from "@/components/incidents/map";
-import { IncidentsSearchHeader } from "@/components/incidents/search/header";
-import { LogoIcon } from "@/components/layout/logo-icon";
-import { JsonLdScript } from "@/components/seo/json-ld-script";
-import { Separator } from "@/components/ui/separator";
+import { IncidentsList } from "@/features/incidents/components/list";
+import { IncidentsMap } from "@/features/incidents/components/map";
+import { IncidentsSearchHeader } from "@/features/incidents/components/search/header";
+import { listFilterStations } from "@/features/incidents/functions/list-filter-stations";
+import { listIncidentTypes } from "@/features/incidents/functions/list-incident-types";
+import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
+import { LogoIcon } from "@/features/shared/layout/logo-icon";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
+import { Separator } from "@/features/shared/ui/separator";
 import {
   Sheet,
   SheetHeader,
@@ -16,10 +19,8 @@ import {
   SheetPopup,
   SheetTitle,
   SheetTrigger
-} from "@/components/ui/sheet";
+} from "@/features/shared/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { listIncidentTypes, listStations } from "@/lib/api";
-import { client } from "@/lib/api/client.gen";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -40,10 +41,7 @@ const isoDateTimeSearchParam = z.iso.datetime({ offset: true }).optional().catch
 export const Route = createFileRoute("/_incidents/incidentes/")({
   validateSearch: z.object({
     view: z.enum(["map", "list"]).optional().catch("list"),
-    sort: z
-      .enum(["newest", "oldest", "most-dispatched", "least-dispatched"])
-      .optional()
-      .catch("newest"),
+    sort: incidentsSortSchema.optional().catch("newest"),
     q: z.string().optional().catch(undefined),
     start: isoDateTimeSearchParam,
     end: isoDateTimeSearchParam,
@@ -59,28 +57,12 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
   ssr: false,
   staleTime: Infinity,
   loader: async () => {
-    const isServer = typeof window === "undefined";
-    const baseUrl = isServer
-      ? process.env.SERVER_INTERNAL_URL
-      : import.meta.env.VITE_SERVER_URL || "/api";
-
-    client.setConfig({ baseUrl });
-
-    const [{ data: stationsData }, { data: incidentTypesData }] = await Promise.all([
-      listStations({
-        query: {
-          limit: 100,
-          operative: "true",
-          sort: ["name", "asc"]
-        }
-      }),
+    const [stations, incidentTypes] = await Promise.all([
+      listFilterStations(),
       listIncidentTypes()
     ]);
 
-    return {
-      stations: stationsData?.data ?? [],
-      incidentTypes: incidentTypesData?.items ?? []
-    };
+    return { stations, incidentTypes };
   },
   head: () => {
     const incidentsUrl = `${SITE_URL}/incidentes`;

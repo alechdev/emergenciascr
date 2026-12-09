@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { incidentTypes } from "@bomberoscr/db/schema";
+import { db } from "@emergenciascr/db/index";
+import { incidentTypes } from "@emergenciascr/db/schema";
 import { and, asc, isNull, ne } from "drizzle-orm";
 
 export type IncidentTypeBasic = {

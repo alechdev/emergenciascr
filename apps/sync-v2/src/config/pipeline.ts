@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { createReferenceResolver } from "@bomberoscr/sync-domain/pipeline";
+import { db } from "@emergenciascr/db/index";
+import { createReferenceResolver } from "@emergenciascr/sync-domain/pipeline";
 
 import { sigae } from "@/config/sigae";
 

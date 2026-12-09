@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { stations } from "@bomberoscr/db/schema";
+import { db } from "@emergenciascr/db/index";
+import { stations } from "@emergenciascr/db/schema";
 import { asc, eq } from "drizzle-orm";
 
 export async function getStations(all: boolean) {

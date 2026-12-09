@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { pollSummary } from "@/lib/poll-summary";
 
-import type { SyncIncidentOutcome } from "@bomberoscr/sync-domain/pipeline";
-import type { SyncState } from "@bomberoscr/sync-domain/types";
+import type { SyncIncidentOutcome } from "@emergenciascr/sync-domain/pipeline";
+import type { SyncState } from "@emergenciascr/sync-domain/types";
 
 const polledAt = new Date("2026-10-11T02:30:00.000Z");
 

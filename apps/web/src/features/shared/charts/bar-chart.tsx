@@ -1,6 +1,6 @@
 "use client";
 
-import { formatCostaRicaDate } from "@bomberoscr/lib/costa-rica-time";
+import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
 import { localPoint } from "@visx/event";
 import { ParentSize } from "@visx/responsive";
 import { scaleBand, scaleLinear } from "@visx/scale";

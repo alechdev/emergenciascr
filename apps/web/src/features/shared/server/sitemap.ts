@@ -2,8 +2,8 @@ import {
   getSitemapIncidentMonths,
   getSitemapIncidentsByMonth,
   getSitemapStations
-} from "@bomberoscr/db/queries/sitemap";
-import { buildIncidentSlugFromPartial } from "@bomberoscr/lib/slug";
+} from "@emergenciascr/db/queries/sitemap";
+import { buildIncidentSlugFromPartial } from "@emergenciascr/lib/slug";
 
 import { SITE_URL } from "@/lib/site";
 

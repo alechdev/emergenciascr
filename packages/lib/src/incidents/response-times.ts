@@ -5,7 +5,7 @@ import {
   toIsoStringOrNull
 } from "./formatters";
 
-/** The sync phase of a tracked incident. Mirrors `IncidentSyncPhase` in `@bomberoscr/db/schema`,
+/** The sync phase of a tracked incident. Mirrors `IncidentSyncPhase` in `@emergenciascr/db/schema`,
  * which this package cannot import because the schema depends on it. */
 type IncidentSyncPhase = "active" | "settling" | "done" | "deleted" | "failed";
 

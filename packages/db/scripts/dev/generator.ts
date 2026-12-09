@@ -1,4 +1,4 @@
-import { getCostaRicaYear } from "@bomberoscr/lib/costa-rica-time";
+import { getCostaRicaYear } from "@emergenciascr/lib/costa-rica-time";
 
 import {
   chance,

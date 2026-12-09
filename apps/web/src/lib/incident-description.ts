@@ -1,4 +1,4 @@
-import { formatCostaRicaDate } from "@bomberoscr/lib/costa-rica-time";
+import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
 
 type DescribedIncident = {
   incidentTimestamp: string;

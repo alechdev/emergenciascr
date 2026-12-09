@@ -1,5 +1,5 @@
 import type { DispatchedStationRow } from "../types";
-import type { DispatchedStation } from "@bomberoscr/sigae/client";
+import type { DispatchedStation } from "@emergenciascr/sigae/client";
 
 const RESPONSIBLE_SERVICE = "RESPONSABLE";
 

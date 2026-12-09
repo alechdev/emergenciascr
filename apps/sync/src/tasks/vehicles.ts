@@ -1,8 +1,8 @@
-import db from "@bomberoscr/db/db";
-import { type vehiclesInsertSchema, vehicles as vehiclesTable } from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
-import logger from "@bomberoscr/lib/logger";
-import { getAllVehicles, getVehicleDetails } from "@bomberoscr/sigae/api";
+import db from "@emergenciascr/db/db";
+import { type vehiclesInsertSchema, vehicles as vehiclesTable } from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
+import logger from "@emergenciascr/lib/logger";
+import { getAllVehicles, getVehicleDetails } from "@emergenciascr/sigae/api";
 import * as Sentry from "@sentry/node";
 
 import type { z } from "zod";

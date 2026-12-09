@@ -13,7 +13,7 @@ import {
   startOfCostaRicaHour,
   startOfCostaRicaMonth,
   startOfCostaRicaYear
-} from "@bomberoscr/lib/costa-rica-time";
+} from "@emergenciascr/lib/costa-rica-time";
 import { describe, expect, it } from "vitest";
 
 import { buildIncidentDescription } from "@/lib/incident-description";

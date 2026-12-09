@@ -1,4 +1,4 @@
-import { getIncidents } from "@bomberoscr/db/queries/incidents";
+import { getIncidents } from "@emergenciascr/db/queries/incidents";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

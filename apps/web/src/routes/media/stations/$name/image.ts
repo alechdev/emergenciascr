@@ -1,4 +1,4 @@
-import { getStationIdByName } from "@bomberoscr/db/queries/stations";
+import { getStationIdByName } from "@emergenciascr/db/queries/stations";
 import { createFileRoute } from "@tanstack/react-router";
 
 import {

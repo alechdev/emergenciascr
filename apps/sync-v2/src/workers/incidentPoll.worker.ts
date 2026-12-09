@@ -6,7 +6,7 @@ import { infraRetryDelayMs, nextPollFor } from "@/lib/schedule";
 import { type IncidentPollJobData, incidentPollQueue } from "@/queues/incidentPoll.queue";
 import { type PollDeps, pollIncident } from "@/services/incidentPoll.service";
 
-import type { IncidentSyncPhase } from "@bomberoscr/sync-domain/types";
+import type { IncidentSyncPhase } from "@emergenciascr/sync-domain/types";
 
 export interface IncidentPollResult {
   incidentId: number;

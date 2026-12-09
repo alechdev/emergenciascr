@@ -130,8 +130,8 @@ describe.skipIf(!INTEGRATION)("poll telemetry", () => {
   it("traces each poll, counts it without incident IDs and logs no SIGAE data", async () => {
     const { createIncidentPollWorker } = await import("@/workers/incidentPoll.worker");
     const { createPollScheduler } = await import("@/queues/incidentPoll.queue");
-    const { loadSyncState, trackNewIncidents } = await import("@bomberoscr/sync-domain/persist");
-    const { createReferenceResolver } = await import("@bomberoscr/sync-domain/pipeline");
+    const { loadSyncState, trackNewIncidents } = await import("@emergenciascr/sync-domain/persist");
+    const { createReferenceResolver } = await import("@emergenciascr/sync-domain/pipeline");
 
     const clock = fakeClock(new Date(Math.floor(Date.now() / 1000) * 1000));
     const sigae = scriptedSigae();

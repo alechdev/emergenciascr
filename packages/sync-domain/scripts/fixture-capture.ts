@@ -1,5 +1,5 @@
-import { asc, eq } from "@bomberoscr/db/operators";
-import { sigaeSnapshots } from "@bomberoscr/db/schema";
+import { asc, eq } from "@emergenciascr/db/operators";
+import { sigaeSnapshots } from "@emergenciascr/db/schema";
 /**
  * Turns an incident's `sigae_snapshots` history into fixture polls (`NNN.json`, see
  * `test/fixture-runner.ts`). Used by `capture-fixture.ts`; kept apart so tests can run it
@@ -12,7 +12,7 @@ import { type Allowlist, SNAPSHOT_ALLOWLISTS, redactSnapshot } from "../src/reda
 import { SIGAE_INCIDENT_ENDPOINTS } from "../src/types";
 
 import type { JsonValue, SigaeIncidentEndpoint } from "../src/types";
-import type { Database } from "@bomberoscr/db/client";
+import type { Database } from "@emergenciascr/db/client";
 
 export interface SnapshotRow {
   endpoint: SigaeIncidentEndpoint;

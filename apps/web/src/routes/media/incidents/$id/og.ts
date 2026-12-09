@@ -1,4 +1,4 @@
-import { getIncidentOgImageData } from "@bomberoscr/db/queries/incidents";
+import { getIncidentOgImageData } from "@emergenciascr/db/queries/incidents";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { generateOgImage } from "@/features/incidents/server/og-image";

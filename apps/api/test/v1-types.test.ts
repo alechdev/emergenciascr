@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   findMany: vi.fn()
 }));
 
-vi.mock("@bomberoscr/db/index", () => ({
+vi.mock("@emergenciascr/db/index", () => ({
   db: {
     query: {
       incidentTypes: {

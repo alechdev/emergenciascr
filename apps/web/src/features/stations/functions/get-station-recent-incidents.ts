@@ -1,5 +1,5 @@
-import { getIncidents } from "@bomberoscr/db/queries/incidents";
-import { getStationIdByName } from "@bomberoscr/db/queries/stations";
+import { getIncidents } from "@emergenciascr/db/queries/incidents";
+import { getStationIdByName } from "@emergenciascr/db/queries/stations";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 

@@ -1,4 +1,4 @@
-import { eq, sql } from "@bomberoscr/db/operators";
+import { eq, sql } from "@emergenciascr/db/operators";
 import {
   dispatchedStations,
   dispatchedVehicles,
@@ -6,7 +6,7 @@ import {
   incidents,
   stations,
   vehicles
-} from "@bomberoscr/db/schema";
+} from "@emergenciascr/db/schema";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { loadSyncState, saveSyncState } from "../../src/persist/incident-state";
@@ -40,7 +40,7 @@ import {
   sigaeFixtureBody
 } from "./harness";
 
-import type { StationDetails } from "@bomberoscr/sigae/client";
+import type { StationDetails } from "@emergenciascr/sigae/client";
 
 const MINUTE = 60_000;
 

@@ -3,8 +3,8 @@ import {
   formatCostaRicaDate,
   getCostaRicaDateParts,
   getCostaRicaYear
-} from "@bomberoscr/lib/costa-rica-time";
-import { isKnownDate } from "@bomberoscr/lib/missing-date";
+} from "@emergenciascr/lib/costa-rica-time";
+import { isKnownDate } from "@emergenciascr/lib/missing-date";
 import { Link } from "@tanstack/react-router";
 
 import { RelativeTime } from "@/features/shared/ui/relative-time";

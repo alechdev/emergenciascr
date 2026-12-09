@@ -1,4 +1,4 @@
-import { isKnownDate } from "@bomberoscr/lib/missing-date";
+import { isKnownDate } from "@emergenciascr/lib/missing-date";
 
 const LOCALE = "es-CR";
 

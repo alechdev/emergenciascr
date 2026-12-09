@@ -1,6 +1,6 @@
-import { and, between, db, desc, inArray, or, sql } from "@bomberoscr/db/index";
-import { dispatchedStations, incidents } from "@bomberoscr/db/schema";
-import { endOfCostaRicaDay, startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
+import { and, between, db, desc, inArray, or, sql } from "@emergenciascr/db/index";
+import { dispatchedStations, incidents } from "@emergenciascr/db/schema";
+import { endOfCostaRicaDay, startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
 import { type SQL, ilike } from "drizzle-orm";
 
 export type SearchBounds = {

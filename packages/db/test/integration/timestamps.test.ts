@@ -1,4 +1,4 @@
-import { isMissingDate } from "@bomberoscr/lib/missing-date";
+import { isMissingDate } from "@emergenciascr/lib/missing-date";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createDatabase } from "../../src/client";

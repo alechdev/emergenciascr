@@ -1,14 +1,14 @@
-import { getIncidentById } from "@bomberoscr/db/queries/incidents";
+import { getIncidentById } from "@emergenciascr/db/queries/incidents";
 import {
   getFirstValidCoordinatePair,
   resolveIncidentCoordinates,
   toCoordinateNumber
-} from "@bomberoscr/lib/incidents/coordinates";
-import { getIncidentTitle, toIsoStringOrNull } from "@bomberoscr/lib/incidents/formatters";
-import { buildIncidentResponseTimes } from "@bomberoscr/lib/incidents/response-times";
-import { buildDispatchedStationsSummary } from "@bomberoscr/lib/incidents/stations";
-import { buildTimelineEvents } from "@bomberoscr/lib/incidents/timeline";
-import { buildIncidentSlug } from "@bomberoscr/lib/slug";
+} from "@emergenciascr/lib/incidents/coordinates";
+import { getIncidentTitle, toIsoStringOrNull } from "@emergenciascr/lib/incidents/formatters";
+import { buildIncidentResponseTimes } from "@emergenciascr/lib/incidents/response-times";
+import { buildDispatchedStationsSummary } from "@emergenciascr/lib/incidents/stations";
+import { buildTimelineEvents } from "@emergenciascr/lib/incidents/timeline";
+import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 import {
   formatAddress,
   formatCantonName,
@@ -17,7 +17,7 @@ import {
   formatStationName,
   formatTypeName,
   getIncidentHeadline
-} from "@bomberoscr/lib/spelling/incident-text";
+} from "@emergenciascr/lib/spelling/incident-text";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

@@ -1,4 +1,4 @@
-import { redactQueryMessage } from "@bomberoscr/sync-domain/pipeline";
+import { redactQueryMessage } from "@emergenciascr/sync-domain/pipeline";
 
 /** An error raised by the sync itself. Always pass the underlying error as `cause`. */
 export class SyncError extends Error {

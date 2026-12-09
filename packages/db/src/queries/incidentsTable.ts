@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { incidents } from "@bomberoscr/db/schema";
+import { db } from "@emergenciascr/db/index";
+import { incidents } from "@emergenciascr/db/schema";
 import { desc } from "drizzle-orm";
 
 export async function getIncidentsForTable({ limit }: { limit: number }) {

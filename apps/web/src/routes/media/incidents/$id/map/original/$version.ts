@@ -1,5 +1,9 @@
-import { getIncidentCoordinatesById } from "@bomberoscr/db/queries/incidents";
-import { buildMapVersion, getS3Key, hasMapCoordinates } from "@bomberoscr/lib/incidents/map-utils";
+import { getIncidentCoordinatesById } from "@emergenciascr/db/queries/incidents";
+import {
+  buildMapVersion,
+  getS3Key,
+  hasMapCoordinates
+} from "@emergenciascr/lib/incidents/map-utils";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { buildMapboxUrl } from "@/features/incidents/server/map-utils";

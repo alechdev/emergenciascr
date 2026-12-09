@@ -1,7 +1,7 @@
 import {
   getIncidentRobotsContent,
   isIncidentIndexable
-} from "@bomberoscr/lib/incident-indexability";
+} from "@emergenciascr/lib/incident-indexability";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import {

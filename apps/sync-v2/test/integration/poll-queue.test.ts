@@ -52,9 +52,9 @@ describe.skipIf(!INTEGRATION)("incident polls through the real queue", () => {
   let closeRedis: () => Promise<void>;
   let createWorker: typeof import("@/workers/incidentPoll.worker").createIncidentPollWorker;
   let createScheduler: typeof import("@/queues/incidentPoll.queue").createPollScheduler;
-  let loadSyncState: typeof import("@bomberoscr/sync-domain/persist").loadSyncState;
-  let trackNewIncidents: typeof import("@bomberoscr/sync-domain/persist").trackNewIncidents;
-  let createReferenceResolver: typeof import("@bomberoscr/sync-domain/pipeline").createReferenceResolver;
+  let loadSyncState: typeof import("@emergenciascr/sync-domain/persist").loadSyncState;
+  let trackNewIncidents: typeof import("@emergenciascr/sync-domain/persist").trackNewIncidents;
+  let createReferenceResolver: typeof import("@emergenciascr/sync-domain/pipeline").createReferenceResolver;
 
   beforeAll(async () => {
     db = await openTestDatabase();
@@ -63,8 +63,8 @@ describe.skipIf(!INTEGRATION)("incident polls through the real queue", () => {
     queue = queues.incidentPollQueue as Queue;
     createScheduler = queues.createPollScheduler;
     createWorker = (await import("@/workers/incidentPoll.worker")).createIncidentPollWorker;
-    ({ loadSyncState, trackNewIncidents } = await import("@bomberoscr/sync-domain/persist"));
-    ({ createReferenceResolver } = await import("@bomberoscr/sync-domain/pipeline"));
+    ({ loadSyncState, trackNewIncidents } = await import("@emergenciascr/sync-domain/persist"));
+    ({ createReferenceResolver } = await import("@emergenciascr/sync-domain/pipeline"));
   });
   afterAll(async () => {
     await worker?.close();

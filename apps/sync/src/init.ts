@@ -1,6 +1,6 @@
-import db from "@bomberoscr/db/db";
-import { districts, incidentTypes, stations, vehicleDisponibility } from "@bomberoscr/db/schema";
-import logger from "@bomberoscr/lib/logger";
+import db from "@emergenciascr/db/db";
+import { districts, incidentTypes, stations, vehicleDisponibility } from "@emergenciascr/db/schema";
+import logger from "@emergenciascr/lib/logger";
 import * as Sentry from "@sentry/node";
 
 import { syncDistricts } from "@/tasks/districts";

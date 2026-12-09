@@ -1,5 +1,5 @@
-import { and, count, inArray } from "@bomberoscr/db/operators";
-import { INCIDENT_SYNC_PHASES, incidentSyncState } from "@bomberoscr/db/schema";
+import { and, count, inArray } from "@emergenciascr/db/operators";
+import { INCIDENT_SYNC_PHASES, incidentSyncState } from "@emergenciascr/db/schema";
 
 import type { IncidentSyncPhase } from "../types";
 import type { Executor } from "./executor";

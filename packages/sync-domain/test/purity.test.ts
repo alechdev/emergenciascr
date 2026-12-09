@@ -9,13 +9,13 @@ const CORE_FILES = ["types.ts"];
 
 /** Packages the core may load at runtime. None of them touch the database, Redis or env. */
 const RUNTIME_IMPORTS = new Set([
-  "@bomberoscr/lib/missing-date",
-  "@bomberoscr/sigae/dates",
+  "@emergenciascr/lib/missing-date",
+  "@emergenciascr/sigae/dates",
   "neverthrow",
   "node:crypto"
 ]);
 /** Packages the core may only import types from. */
-const TYPE_IMPORTS = new Set(["@bomberoscr/sigae/client"]);
+const TYPE_IMPORTS = new Set(["@emergenciascr/sigae/client"]);
 
 function coreFiles(): string[] {
   const files = CORE_FILES.map((file) => join(SRC, file));
@@ -51,7 +51,7 @@ describe("the pure core", () => {
     const source = [
       'import { a } from "./a";',
       'import type { B } from "b";',
-      'import "@bomberoscr/db/index";',
+      'import "@emergenciascr/db/index";',
       "import 'side-effect';",
       'export * from "./c";'
     ].join("\n");
@@ -59,7 +59,7 @@ describe("the pure core", () => {
       { typeOnly: false, specifier: "./a" },
       { typeOnly: true, specifier: "b" },
       { typeOnly: false, specifier: "./c" },
-      { typeOnly: false, specifier: "@bomberoscr/db/index" },
+      { typeOnly: false, specifier: "@emergenciascr/db/index" },
       { typeOnly: false, specifier: "side-effect" }
     ]);
   });

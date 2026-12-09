@@ -1,4 +1,4 @@
-import { migrateDatabase } from "@bomberoscr/db/migrate";
+import { migrateDatabase } from "@emergenciascr/db/migrate";
 import { config } from "dotenv";
 import { expand } from "dotenv-expand";
 

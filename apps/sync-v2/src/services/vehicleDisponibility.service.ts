@@ -1,6 +1,6 @@
-import { db } from "@bomberoscr/db/index";
-import { vehicleDisponibility as vehicleDisponibilityTable } from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
+import { db } from "@emergenciascr/db/index";
+import { vehicleDisponibility as vehicleDisponibilityTable } from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
 import { ResultAsync, okAsync } from "neverthrow";
 
 import { sigae } from "@/config/sigae";

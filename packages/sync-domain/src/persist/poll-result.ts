@@ -1,12 +1,12 @@
-import { and, eq, notInArray } from "@bomberoscr/db/operators";
+import { and, eq, notInArray } from "@emergenciascr/db/operators";
 import {
   dispatchedStations,
   dispatchedVehicles,
   incidentChanges,
   incidents,
   syncAnomalies
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetColumns } from "@bomberoscr/db/utils";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetColumns } from "@emergenciascr/db/utils";
 
 import { saveSyncState } from "./incident-state";
 import { insertInferredIncidentTypes } from "./references";
@@ -14,7 +14,7 @@ import { insertInferredIncidentTypes } from "./references";
 import type { NewIncidentType } from "../normalize/incident-types";
 import type { Anomaly, Change, IncidentState, SyncState } from "../types";
 import type { Executor } from "./executor";
-import type { Database, Transaction } from "@bomberoscr/db/client";
+import type { Database, Transaction } from "@emergenciascr/db/client";
 
 export interface PollWrite {
   incidentId: number;

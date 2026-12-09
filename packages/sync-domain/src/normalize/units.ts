@@ -1,7 +1,7 @@
 import { normalizeDate, type PlaceholderIssue } from "./dates";
 
 import type { DispatchedVehicleRow } from "../types";
-import type { DispatchedUnit } from "@bomberoscr/sigae/client";
+import type { DispatchedUnit } from "@emergenciascr/sigae/client";
 
 /** The `Unidad` SIGAE reports for a station attending on foot, without a vehicle. */
 export const ON_FOOT_UNIT = "ATENCION A PIE";

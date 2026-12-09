@@ -1,5 +1,5 @@
-import { asc, eq, sql } from "@bomberoscr/db/operators";
-import { vehicleStationHistory, vehicles } from "@bomberoscr/db/schema";
+import { asc, eq, sql } from "@emergenciascr/db/operators";
+import { vehicleStationHistory, vehicles } from "@emergenciascr/db/schema";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { upsertVehicleDetails } from "../../src/persist/references";
@@ -15,7 +15,7 @@ import {
   sigaeFixtureBody
 } from "./harness";
 
-import type { VehicleDetails } from "@bomberoscr/sigae/client";
+import type { VehicleDetails } from "@emergenciascr/sigae/client";
 
 const HOUR = 60 * 60 * 1000;
 const T0 = new Date("2026-10-16T12:00:00.000Z");

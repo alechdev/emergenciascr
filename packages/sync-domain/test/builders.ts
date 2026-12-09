@@ -1,5 +1,5 @@
 /** Synthetic SIGAE bodies and states for tests. Only allowlisted fields, no real data. */
-import { decodeBody } from "@bomberoscr/sigae/client";
+import { decodeBody } from "@emergenciascr/sigae/client";
 import { err, ok } from "neverthrow";
 
 import { normalizePoll } from "../src/normalize/index";

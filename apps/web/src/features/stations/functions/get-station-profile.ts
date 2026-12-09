@@ -1,5 +1,5 @@
-import { getStationByName } from "@bomberoscr/db/queries/stations";
-import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
+import { getStationByName } from "@emergenciascr/db/queries/stations";
+import { formatAddress, formatStationName } from "@emergenciascr/lib/spelling/incident-text";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 

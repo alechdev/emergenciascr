@@ -10,17 +10,17 @@ const mocks = vi.hoisted(() => ({
   findManyIncidentTypes: vi.fn()
 }));
 
-vi.mock("@bomberoscr/db/queries/incidents", () => ({
+vi.mock("@emergenciascr/db/queries/incidents", () => ({
   getIncidents: mocks.getIncidents,
   getIncidentById: mocks.getIncidentById
 }));
 
-vi.mock("@bomberoscr/db/queries/stations", () => ({
+vi.mock("@emergenciascr/db/queries/stations", () => ({
   getStationsList: mocks.getStationsList,
   getStationByName: mocks.getStationByName
 }));
 
-vi.mock("@bomberoscr/db/index", () => ({
+vi.mock("@emergenciascr/db/index", () => ({
   db: {
     query: {
       incidentTypes: {

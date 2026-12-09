@@ -9,7 +9,7 @@ import {
   trace
 } from "@opentelemetry/api";
 
-const INSTRUMENTATION_NAME = "@bomberoscr/sigae";
+const INSTRUMENTATION_NAME = "@emergenciascr/sigae";
 
 export interface ClientTelemetry {
   tracer: Tracer;

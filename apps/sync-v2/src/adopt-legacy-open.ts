@@ -5,7 +5,7 @@
  * database and SIGAE, not Redis. Adopted incidents that are still open get their scheduled
  * polls from the service's next hourly queue resume.
  */
-import { closeDb, db } from "@bomberoscr/db/index";
+import { closeDb, db } from "@emergenciascr/db/index";
 
 import { referenceResolver } from "@/config/pipeline";
 import { sigae } from "@/config/sigae";

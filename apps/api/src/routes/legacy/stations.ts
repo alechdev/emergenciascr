@@ -1,5 +1,5 @@
-import { getStationByName, getStationsList } from "@bomberoscr/db/queries/stations";
-import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
+import { getStationByName, getStationsList } from "@emergenciascr/db/queries/stations";
+import { formatAddress, formatStationName } from "@emergenciascr/lib/spelling/incident-text";
 
 import { numberFromQueryValue, problemResponse } from "../../core/http";
 import { defineRoute } from "../../core/route";

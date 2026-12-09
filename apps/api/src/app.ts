@@ -23,7 +23,7 @@ export const app = createApiApp({
       endpoint: env.OTEL_EXPORTER_OTLP_ENDPOINT
     },
     docs: {
-      title: "Bomberos CR API",
+      title: "Emergencias CR API",
       description:
         "Public API for incidents, stations and incident types from Bomberos de Costa Rica.",
       version: "1.0.0",

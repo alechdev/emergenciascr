@@ -36,7 +36,7 @@ COPY packages/db/src ./packages/db/src
 COPY packages/db/drizzle ./packages/db/drizzle
 COPY apps/migrate/src ./apps/migrate/src
 
-RUN bun --cwd apps/migrate -e 'import "@bomberoscr/db/migrate"; console.log("migrate deps ok")'
+RUN bun --cwd apps/migrate -e 'import "@emergenciascr/db/migrate"; console.log("migrate deps ok")'
 
 WORKDIR /app/apps/migrate
 

@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { upsertIncidentTypes } from "@bomberoscr/sync-domain/persist";
+import { db } from "@emergenciascr/db/index";
+import { upsertIncidentTypes } from "@emergenciascr/sync-domain/persist";
 import { ResultAsync } from "neverthrow";
 
 import { sigae } from "@/config/sigae";

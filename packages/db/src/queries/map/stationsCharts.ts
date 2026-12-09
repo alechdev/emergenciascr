@@ -1,6 +1,6 @@
-import { db } from "@bomberoscr/db/index";
-import { dispatchedStations, incidentTypes, incidents, stations } from "@bomberoscr/db/schema";
-import { getCostaRicaDateKey, startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
+import { db } from "@emergenciascr/db/index";
+import { dispatchedStations, incidentTypes, incidents, stations } from "@emergenciascr/db/schema";
+import { getCostaRicaDateKey, startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
 import { and, between, eq, inArray, isNull, not, sql } from "drizzle-orm";
 
 import { costaRicaDayKey, costaRicaHourOfDay } from "../costa-rica-time";

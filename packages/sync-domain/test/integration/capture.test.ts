@@ -1,5 +1,5 @@
-import { createDatabase } from "@bomberoscr/db/client";
-import { sql } from "@bomberoscr/db/operators";
+import { createDatabase } from "@emergenciascr/db/client";
+import { sql } from "@emergenciascr/db/operators";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

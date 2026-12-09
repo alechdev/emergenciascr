@@ -1,4 +1,4 @@
-import { startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
+import { startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
 import { parseArgs } from "node:util";
 
 import { createDatabase, type Database } from "../../src/client";

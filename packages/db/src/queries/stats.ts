@@ -1,4 +1,4 @@
-import { type Database, db, count, eq, or, sql } from "@bomberoscr/db/index";
+import { type Database, db, count, eq, or, sql } from "@emergenciascr/db/index";
 import {
   dispatchedStations,
   dispatchedVehicles,
@@ -6,7 +6,7 @@ import {
   incidents,
   stations,
   vehicles
-} from "@bomberoscr/db/schema";
+} from "@emergenciascr/db/schema";
 import {
   endOfCostaRicaDay,
   formatCostaRicaDate,
@@ -15,7 +15,7 @@ import {
   startOfCostaRicaDay,
   startOfCostaRicaHour,
   startOfCostaRicaYear
-} from "@bomberoscr/lib/costa-rica-time";
+} from "@emergenciascr/lib/costa-rica-time";
 import { and, desc, gte, lt } from "drizzle-orm";
 
 import {

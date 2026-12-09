@@ -1,12 +1,12 @@
-import { eq, sql } from "@bomberoscr/db/operators";
+import { eq, sql } from "@emergenciascr/db/operators";
 import {
   dispatchedStations,
   dispatchedVehicles,
   incidentSyncState,
   incidents,
   syncAnomalies
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetColumns } from "@bomberoscr/db/utils";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetColumns } from "@emergenciascr/db/utils";
 
 import type {
   Anomaly,
@@ -18,7 +18,7 @@ import type {
   SyncState
 } from "../types";
 import type { Executor } from "./executor";
-import type { Transaction } from "@bomberoscr/db/client";
+import type { Transaction } from "@emergenciascr/db/client";
 
 /** What the database holds for an incident, or `null` when it isn't stored. */
 export async function loadIncidentState(

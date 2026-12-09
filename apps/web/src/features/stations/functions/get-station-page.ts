@@ -1,11 +1,11 @@
-import { getIncidents } from "@bomberoscr/db/queries/incidents";
+import { getIncidents } from "@emergenciascr/db/queries/incidents";
 import {
   getStationByName,
   getStationCollaborations,
   getStationIncidentsPerDay,
   getStationVehiclesWithStats
-} from "@bomberoscr/db/queries/stations";
-import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
+} from "@emergenciascr/db/queries/stations";
+import { formatAddress, formatStationName } from "@emergenciascr/lib/spelling/incident-text";
 import { createServerFn } from "@tanstack/react-start";
 
 import { buildStationImageUrl } from "@/features/shared/server/media-url";

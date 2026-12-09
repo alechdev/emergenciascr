@@ -1,4 +1,4 @@
-import { createSigaeClient } from "@bomberoscr/sigae/client";
+import { createSigaeClient } from "@emergenciascr/sigae/client";
 
 import env from "@/config/env";
 

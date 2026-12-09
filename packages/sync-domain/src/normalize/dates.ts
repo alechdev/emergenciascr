@@ -1,4 +1,4 @@
-import { parseSigaeDate } from "@bomberoscr/sigae/dates";
+import { parseSigaeDate } from "@emergenciascr/sigae/dates";
 
 import type { ChangeEntity } from "../types";
 

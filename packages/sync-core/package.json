@@ -1,5 +1,5 @@
 {
-  "name": "@bomberoscr/sync-core",
+  "name": "@emergenciascr/sync-core",
   "exports": {
     "./upsert-incident": "./src/upsert-incident.ts",
     "./transform": "./src/transform.ts"
@@ -8,16 +8,16 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@bomberoscr/db": "workspace:*",
-    "@bomberoscr/lib": "workspace:*",
-    "@bomberoscr/sigae": "workspace:*",
+    "@emergenciascr/db": "workspace:*",
+    "@emergenciascr/lib": "workspace:*",
+    "@emergenciascr/sigae": "workspace:*",
     "dotenv": "^16.6.1",
     "dotenv-expand": "^12.0.2",
     "drizzle-orm": "^0.41.0",
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "typescript": "^5.8.3"
   }
 }

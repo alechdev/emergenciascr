@@ -8,12 +8,12 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@bomberoscr/db": "workspace:*",
+    "@emergenciascr/db": "workspace:*",
     "dotenv": "^17.2.0",
     "dotenv-expand": "^12.0.2"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "@types/node": "^20.19.1",
     "@typescript/native-preview": "^7.0.0-dev.20260127.1"
   }

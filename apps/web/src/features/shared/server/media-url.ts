@@ -1,4 +1,4 @@
-import { buildMapVersion } from "@bomberoscr/lib/incidents/map-utils";
+import { buildMapVersion } from "@emergenciascr/lib/incidents/map-utils";
 
 import { SITE_URL } from "@/lib/site";
 

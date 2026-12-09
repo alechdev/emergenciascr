@@ -3,14 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { encodeIncidentCursor, decodeIncidentCursor } from "../src/lib/cursor";
 import { createTestApp } from "./helpers";
 
-import type { IncidentV1Detail, IncidentV1ListItem } from "@bomberoscr/db/queries/incidents-v1";
+import type { IncidentV1Detail, IncidentV1ListItem } from "@emergenciascr/db/queries/incidents-v1";
 
 const mocks = vi.hoisted(() => ({
   getIncidentsV1: vi.fn(),
   getIncidentByIdV1: vi.fn()
 }));
 
-vi.mock("@bomberoscr/db/queries/incidents-v1", () => ({
+vi.mock("@emergenciascr/db/queries/incidents-v1", () => ({
   getIncidentsV1: mocks.getIncidentsV1,
   getIncidentByIdV1: mocks.getIncidentByIdV1
 }));

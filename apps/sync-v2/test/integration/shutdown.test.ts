@@ -29,7 +29,7 @@ import {
   unit
 } from "./harness";
 
-import type { SigaeEndpoint } from "@bomberoscr/sigae/client";
+import type { SigaeEndpoint } from "@emergenciascr/sigae/client";
 import type Redis from "ioredis";
 
 const MINUTE = 60_000;
@@ -98,7 +98,7 @@ describe.skipIf(!INTEGRATION)("graceful shutdown", () => {
     await redis.flushdb();
     await resetDatabase(db);
     await seedReferences(db);
-    const { trackNewIncidents, loadSyncState } = await import("@bomberoscr/sync-domain/persist");
+    const { trackNewIncidents, loadSyncState } = await import("@emergenciascr/sync-domain/persist");
     await trackNewIncidents(db, [{ incidentId: INCIDENT_ID, firstSeenAt: new Date() }]);
     // What the legacy sync left in Redis: boot removes it.
     const { Queue } = await import("bullmq");

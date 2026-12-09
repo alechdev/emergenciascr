@@ -5,7 +5,7 @@ import {
   getCostaRicaCalendarToday,
   getCostaRicaDateKey,
   startOfCostaRicaDay
-} from "@bomberoscr/lib/costa-rica-time";
+} from "@emergenciascr/lib/costa-rica-time";
 import { subDays } from "date-fns";
 
 export const DEFAULT_INCIDENTS_RANGE_DAYS = 7;

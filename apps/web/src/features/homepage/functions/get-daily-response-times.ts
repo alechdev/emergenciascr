@@ -1,5 +1,5 @@
-import { getDailyResponseTimes as getDailyResponseTimesStats } from "@bomberoscr/db/queries/stats";
-import { startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
+import { getDailyResponseTimes as getDailyResponseTimesStats } from "@emergenciascr/db/queries/stats";
+import { startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

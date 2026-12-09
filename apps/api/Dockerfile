@@ -16,7 +16,7 @@ WORKDIR /app
 
 COPY --from=manifests /manifests ./
 
-RUN bun install --frozen-lockfile --production --ignore-scripts --filter @bomberoscr/api
+RUN bun install --frozen-lockfile --production --ignore-scripts --filter @emergenciascr/api
 
 FROM oven/bun:1.4.5-alpine AS runner
 
@@ -39,7 +39,7 @@ COPY apps/api/src ./apps/api/src
 
 WORKDIR /app/apps/api
 
-RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@bomberoscr/db/queries/incidents", "@opentelemetry/api", "@opentelemetry/sdk-trace-base", "@opentelemetry/exporter-trace-otlp-http", "@opentelemetry/sdk-metrics", "@opentelemetry/exporter-metrics-otlp-http", "@opentelemetry/resources", "@opentelemetry/semantic-conventions", "zod"]) await import(name); console.log("api deps ok")' \
+RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@emergenciascr/db/queries/incidents", "@opentelemetry/api", "@opentelemetry/sdk-trace-base", "@opentelemetry/exporter-trace-otlp-http", "@opentelemetry/sdk-metrics", "@opentelemetry/exporter-metrics-otlp-http", "@opentelemetry/resources", "@opentelemetry/semantic-conventions", "zod"]) await import(name); console.log("api deps ok")' \
   && test ! -e .env
 
 USER bun

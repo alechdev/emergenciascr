@@ -1,5 +1,5 @@
 {
-  "name": "@bomberoscr/sync-domain",
+  "name": "@emergenciascr/sync-domain",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -21,14 +21,14 @@
     "capture-fixture": "bun scripts/capture-fixture.ts"
   },
   "dependencies": {
-    "@bomberoscr/db": "workspace:*",
-    "@bomberoscr/lib": "workspace:*",
-    "@bomberoscr/sigae": "workspace:*",
+    "@emergenciascr/db": "workspace:*",
+    "@emergenciascr/lib": "workspace:*",
+    "@emergenciascr/sigae": "workspace:*",
     "neverthrow": "^8.2.0",
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "@types/node": "^20.19.1",
     "@typescript/native-preview": "^7.0.0-dev.20260127.1",
     "vitest": "4.0.18"

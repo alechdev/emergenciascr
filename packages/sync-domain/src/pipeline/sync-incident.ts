@@ -24,8 +24,8 @@ import type {
   SyncState
 } from "../types";
 import type { ReferenceResolution, ReferenceResolver } from "./references";
-import type { Database } from "@bomberoscr/db/client";
-import type { SigaeCallOptions, SigaeClient } from "@bomberoscr/sigae/client";
+import type { Database } from "@emergenciascr/db/client";
+import type { SigaeCallOptions, SigaeClient } from "@emergenciascr/sigae/client";
 
 /** The SIGAE calls one poll makes. */
 export type IncidentSigae = Pick<

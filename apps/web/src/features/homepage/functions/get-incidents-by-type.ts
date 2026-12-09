@@ -1,4 +1,4 @@
-import { getIncidentsByType as getIncidentsByTypeStats } from "@bomberoscr/db/queries/stats";
+import { getIncidentsByType as getIncidentsByTypeStats } from "@emergenciascr/db/queries/stats";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

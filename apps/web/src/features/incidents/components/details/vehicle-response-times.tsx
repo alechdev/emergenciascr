@@ -1,5 +1,5 @@
-import { formatCostaRicaDate } from "@bomberoscr/lib/costa-rica-time";
-import { isKnownDate } from "@bomberoscr/lib/missing-date";
+import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
+import { isKnownDate } from "@emergenciascr/lib/missing-date";
 import { ChartBarHorizontalIcon, TableIcon } from "@phosphor-icons/react";
 import { Bar, BarChart, XAxis, YAxis } from "recharts";
 

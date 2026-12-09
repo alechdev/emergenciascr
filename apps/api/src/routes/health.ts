@@ -1,4 +1,4 @@
-import { db, sql } from "@bomberoscr/db/index";
+import { db, sql } from "@emergenciascr/db/index";
 
 import { defineRoute } from "../core/route";
 import { healthResponse } from "../schemas/health";

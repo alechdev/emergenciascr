@@ -1,6 +1,6 @@
 "use client";
 
-import { formatCostaRicaDate } from "@bomberoscr/lib/costa-rica-time";
+import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
 import { motion, useSpring } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";

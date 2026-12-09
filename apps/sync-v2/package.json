@@ -15,9 +15,9 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@bomberoscr/db": "workspace:*",
-    "@bomberoscr/sigae": "workspace:*",
-    "@bomberoscr/sync-domain": "workspace:*",
+    "@emergenciascr/db": "workspace:*",
+    "@emergenciascr/sigae": "workspace:*",
+    "@emergenciascr/sync-domain": "workspace:*",
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/exporter-logs-otlp-http": "^0.205.0",
     "@opentelemetry/exporter-metrics-otlp-http": "^0.205.0",
@@ -35,7 +35,7 @@
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "@types/node": "^20.19.1",
     "@typescript/native-preview": "^7.0.0-dev.20260127.1",
     "@vitest/ui": "^3.2.4",

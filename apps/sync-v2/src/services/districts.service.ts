@@ -1,6 +1,6 @@
-import { db } from "@bomberoscr/db/index";
-import { cantons, districts, provinces } from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
+import { db } from "@emergenciascr/db/index";
+import { cantons, districts, provinces } from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
 import { ResultAsync } from "neverthrow";
 
 import { sigae } from "@/config/sigae";

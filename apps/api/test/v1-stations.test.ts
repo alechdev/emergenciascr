@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   getStationById: vi.fn()
 }));
 
-vi.mock("@bomberoscr/db/queries/stations", () => ({
+vi.mock("@emergenciascr/db/queries/stations", () => ({
   getStationsList: mocks.getStationsList,
   getStationById: mocks.getStationById
 }));

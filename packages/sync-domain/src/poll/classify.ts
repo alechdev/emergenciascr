@@ -8,7 +8,7 @@ import type {
   IncidentReport,
   SigaeEndpointTypes,
   SigaeResponse
-} from "@bomberoscr/sigae/client";
+} from "@emergenciascr/sigae/client";
 import type { Result } from "neverthrow";
 
 /** Why a request produced no SIGAE answer (a `SigaeError` fits). */

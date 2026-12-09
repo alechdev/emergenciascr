@@ -1,4 +1,4 @@
-import { getCostaRicaCalendarToday } from "@bomberoscr/lib/costa-rica-time";
+import { getCostaRicaCalendarToday } from "@emergenciascr/lib/costa-rica-time";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import {
   endOfMonth,

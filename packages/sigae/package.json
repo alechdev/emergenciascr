@@ -1,5 +1,5 @@
 {
-  "name": "@bomberoscr/sigae",
+  "name": "@emergenciascr/sigae",
   "type": "module",
   "exports": {
     "./types": "./src/types.ts",
@@ -25,7 +25,7 @@
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "@opentelemetry/sdk-metrics": "^2.1.0",
     "@opentelemetry/sdk-trace-base": "^2.1.0",
     "@types/node": "^20.19.1",

@@ -4,7 +4,7 @@ import {
   type IncidentV1Cursor,
   type IncidentV1SortDirection,
   type IncidentV1SortField
-} from "@bomberoscr/db/queries/incidents-v1";
+} from "@emergenciascr/db/queries/incidents-v1";
 
 import { buildCacheControlHeader, problemResponse } from "../../core/http";
 import { defineRoute } from "../../core/route";

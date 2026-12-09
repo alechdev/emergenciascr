@@ -1,4 +1,4 @@
-import { formatTypeLabel } from "@bomberoscr/lib/spelling/incident-text";
+import { formatTypeLabel } from "@emergenciascr/lib/spelling/incident-text";
 
 import { buildCacheControlHeader } from "../../core/http";
 import { defineRoute } from "../../core/route";

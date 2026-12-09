@@ -1,4 +1,4 @@
-import { getStationIdByName, getStationIncidentsPerDay } from "@bomberoscr/db/queries/stations";
+import { getStationIdByName, getStationIncidentsPerDay } from "@emergenciascr/db/queries/stations";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

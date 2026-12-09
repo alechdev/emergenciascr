@@ -1,5 +1,5 @@
-import { db } from "@bomberoscr/db/index";
-import { upsertListedStation, upsertStationDetails } from "@bomberoscr/sync-domain/persist";
+import { db } from "@emergenciascr/db/index";
+import { upsertListedStation, upsertStationDetails } from "@emergenciascr/sync-domain/persist";
 import { ResultAsync, okAsync } from "neverthrow";
 
 import { sigae } from "@/config/sigae";

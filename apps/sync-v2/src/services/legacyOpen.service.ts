@@ -1,12 +1,12 @@
-import { and, asc, eq, isNull } from "@bomberoscr/db/operators";
-import { incidentSyncState, incidents } from "@bomberoscr/db/schema";
-import { LIFECYCLE } from "@bomberoscr/sync-domain/lifecycle";
+import { and, asc, eq, isNull } from "@emergenciascr/db/operators";
+import { incidentSyncState, incidents } from "@emergenciascr/db/schema";
+import { LIFECYCLE } from "@emergenciascr/sync-domain/lifecycle";
 import {
   type SyncIncidentDeps,
   type SyncIncidentOutcome,
   describeError,
   syncIncident
-} from "@bomberoscr/sync-domain/pipeline";
+} from "@emergenciascr/sync-domain/pipeline";
 
 const DEFAULT_CONCURRENCY = 4;
 

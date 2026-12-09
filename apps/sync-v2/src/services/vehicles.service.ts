@@ -1,13 +1,13 @@
-import { db } from "@bomberoscr/db/index";
-import { upsertVehicleDetails } from "@bomberoscr/sync-domain/persist";
+import { db } from "@emergenciascr/db/index";
+import { upsertVehicleDetails } from "@emergenciascr/sync-domain/persist";
 import { ResultAsync } from "neverthrow";
 
 import { sigae } from "@/config/sigae";
 import { SyncError } from "@/lib/errors";
 import { expectOk } from "@/lib/sigae";
 
-import type { Database } from "@bomberoscr/db/client";
-import type { SigaeClient } from "@bomberoscr/sigae/client";
+import type { Database } from "@emergenciascr/db/client";
+import type { SigaeClient } from "@emergenciascr/sigae/client";
 
 export interface VehicleJobData {
   id: number;

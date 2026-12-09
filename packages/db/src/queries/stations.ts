@@ -1,13 +1,13 @@
-import { type Database, db } from "@bomberoscr/db/index";
+import { type Database, db } from "@emergenciascr/db/index";
 import {
   dispatchedStations,
   dispatchedVehicles,
   incidents,
   stations,
   vehicles
-} from "@bomberoscr/db/schema";
-import { startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
-import { DEFAULT_TIME_RANGE } from "@bomberoscr/lib/time-range";
+} from "@emergenciascr/db/schema";
+import { startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
+import { DEFAULT_TIME_RANGE } from "@emergenciascr/lib/time-range";
 import { and, asc, between, count, desc, eq, gte, ilike, lte, ne, or, sql } from "drizzle-orm";
 
 import { costaRicaDayKey } from "./costa-rica-time";

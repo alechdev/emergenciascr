@@ -1,4 +1,4 @@
-import { createDatabase } from "@bomberoscr/db/client";
+import { createDatabase } from "@emergenciascr/db/client";
 /**
  * Exports a real incident's history from `sigae_snapshots` into a fixture scenario (spec
  * section 12, "Fixtures"):

@@ -1,4 +1,4 @@
-import { getStationById, getStationsList } from "@bomberoscr/db/queries/stations";
+import { getStationById, getStationsList } from "@emergenciascr/db/queries/stations";
 
 import { buildCacheControlHeader, problemResponse } from "../../core/http";
 import { defineRoute } from "../../core/route";

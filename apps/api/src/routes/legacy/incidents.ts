@@ -1,15 +1,15 @@
-import { getIncidentById, getIncidents } from "@bomberoscr/db/queries/incidents";
+import { getIncidentById, getIncidents } from "@emergenciascr/db/queries/incidents";
 import {
   getFirstValidCoordinatePair,
   resolveIncidentCoordinates,
   toCoordinateNumber
-} from "@bomberoscr/lib/incidents/coordinates";
+} from "@emergenciascr/lib/incidents/coordinates";
 import {
   getDispatchedVehicleLabel,
   getIncidentTitle,
   toIsoStringOrNull
-} from "@bomberoscr/lib/incidents/formatters";
-import { buildIncidentSlug } from "@bomberoscr/lib/slug";
+} from "@emergenciascr/lib/incidents/formatters";
+import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 import {
   formatAddress,
   formatCantonName,
@@ -18,7 +18,7 @@ import {
   formatStationName,
   formatTypeLabel,
   getIncidentHeadline
-} from "@bomberoscr/lib/spelling/incident-text";
+} from "@emergenciascr/lib/spelling/incident-text";
 
 import { buildCacheControlHeader, numberFromQueryValue, problemResponse } from "../../core/http";
 import { defineRoute } from "../../core/route";

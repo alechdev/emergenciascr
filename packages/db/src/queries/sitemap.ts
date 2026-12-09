@@ -1,16 +1,16 @@
-import { type Database, db } from "@bomberoscr/db/index";
+import { type Database, db } from "@emergenciascr/db/index";
 import {
   dispatchedStations,
   dispatchedVehicles,
   incidents,
   incidentTypes,
   stations
-} from "@bomberoscr/db/schema";
-import { startOfCostaRicaMonth } from "@bomberoscr/lib/costa-rica-time";
+} from "@emergenciascr/db/schema";
+import { startOfCostaRicaMonth } from "@emergenciascr/lib/costa-rica-time";
 import {
   INCIDENT_INDEX_MAX_AGE_DAYS,
   INCIDENT_INDEX_MIN_HEAT
-} from "@bomberoscr/lib/incident-indexability";
+} from "@emergenciascr/lib/incident-indexability";
 import { and, desc, eq, gte, lt, max, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 

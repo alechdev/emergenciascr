@@ -63,20 +63,20 @@ describe.skipIf(!INTEGRATION)("adopting the legacy sync's open incidents", () =>
   let db: TestDatabase;
   let modules: {
     adopt: typeof import("@/services/legacyOpen.service");
-    pipeline: typeof import("@bomberoscr/sync-domain/pipeline");
-    persist: typeof import("@bomberoscr/sync-domain/persist");
-    schema: typeof import("@bomberoscr/db/schema");
-    operators: typeof import("@bomberoscr/db/operators");
+    pipeline: typeof import("@emergenciascr/sync-domain/pipeline");
+    persist: typeof import("@emergenciascr/sync-domain/persist");
+    schema: typeof import("@emergenciascr/db/schema");
+    operators: typeof import("@emergenciascr/db/operators");
   };
 
   beforeAll(async () => {
     db = await openTestDatabase();
     modules = {
       adopt: await import("@/services/legacyOpen.service"),
-      pipeline: await import("@bomberoscr/sync-domain/pipeline"),
-      persist: await import("@bomberoscr/sync-domain/persist"),
-      schema: await import("@bomberoscr/db/schema"),
-      operators: await import("@bomberoscr/db/operators")
+      pipeline: await import("@emergenciascr/sync-domain/pipeline"),
+      persist: await import("@emergenciascr/sync-domain/persist"),
+      schema: await import("@emergenciascr/db/schema"),
+      operators: await import("@emergenciascr/db/operators")
     };
   });
   afterAll(async () => {

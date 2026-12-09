@@ -1,7 +1,7 @@
 import { normalizeIncidentTypeCode, type NormalizedIncident } from "./incident";
 
 import type { Anomaly } from "../types";
-import type { IncidentDetails } from "@bomberoscr/sigae/client";
+import type { IncidentDetails } from "@emergenciascr/sigae/client";
 
 /** Each incident type column with the detail fields SIGAE sends its code and name in. */
 const INCIDENT_TYPE_FIELDS = [

@@ -1,11 +1,11 @@
-import db from "@bomberoscr/db/db";
+import db from "@emergenciascr/db/db";
 import {
   type vehicleDisponibilityInsertSchema,
   vehicleDisponibility as vehicleDisponibilityTable
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
-import logger from "@bomberoscr/lib/logger";
-import { getVehicleDisponibilityStates } from "@bomberoscr/sigae/api";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
+import logger from "@emergenciascr/lib/logger";
+import { getVehicleDisponibilityStates } from "@emergenciascr/sigae/api";
 import * as Sentry from "@sentry/node";
 
 import type { z } from "zod";

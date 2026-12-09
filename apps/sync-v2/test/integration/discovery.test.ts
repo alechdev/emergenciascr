@@ -1,4 +1,4 @@
-import { formatSigaeRequestDate } from "@bomberoscr/sigae/client";
+import { formatSigaeRequestDate } from "@emergenciascr/sigae/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import {
@@ -13,7 +13,7 @@ import {
   sigaeTime
 } from "./harness";
 
-import type { SyncState } from "@bomberoscr/sync-domain/types";
+import type { SyncState } from "@emergenciascr/sync-domain/types";
 import type { Queue, Worker } from "bullmq";
 import type Redis from "ioredis";
 
@@ -47,7 +47,7 @@ describe.skipIf(!INTEGRATION)("discovery, gap fill and resume", () => {
     discovery: typeof import("@/services/incidentDiscovery.service");
     worker: typeof import("@/workers/incidentDiscovery.worker");
     jobs: typeof import("@/lib/jobs");
-    persist: typeof import("@bomberoscr/sync-domain/persist");
+    persist: typeof import("@emergenciascr/sync-domain/persist");
     schedule: typeof import("@/lib/schedule");
   };
 
@@ -60,7 +60,7 @@ describe.skipIf(!INTEGRATION)("discovery, gap fill and resume", () => {
       discovery: await import("@/services/incidentDiscovery.service"),
       worker: await import("@/workers/incidentDiscovery.worker"),
       jobs: await import("@/lib/jobs"),
-      persist: await import("@bomberoscr/sync-domain/persist"),
+      persist: await import("@emergenciascr/sync-domain/persist"),
       schedule: await import("@/lib/schedule")
     };
     pollQueue = modules.poll.incidentPollQueue as Queue;

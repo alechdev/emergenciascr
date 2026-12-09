@@ -1,5 +1,5 @@
-import { asc, eq, inArray, sql } from "@bomberoscr/db/operators";
-import { incidentTypes, incidents } from "@bomberoscr/db/schema";
+import { asc, eq, inArray, sql } from "@emergenciascr/db/operators";
+import { incidentTypes, incidents } from "@emergenciascr/db/schema";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -20,7 +20,7 @@ import {
   sigaeFixtureBody
 } from "./harness";
 
-import type { IncidentType } from "@bomberoscr/sigae/client";
+import type { IncidentType } from "@emergenciascr/sigae/client";
 
 const MINUTE = 60_000;
 

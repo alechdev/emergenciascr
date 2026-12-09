@@ -1,10 +1,10 @@
-import { formatCostaRicaDate } from "@bomberoscr/lib/costa-rica-time";
+import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "takumi-js/response";
 
 import type { IncidentStatistics } from "@/features/incidents/server/statistics";
-import type { DetailedIncident } from "@bomberoscr/db/queries/incidents";
+import type { DetailedIncident } from "@emergenciascr/db/queries/incidents";
 
 const size = { width: 1200, height: 630 } as const;
 

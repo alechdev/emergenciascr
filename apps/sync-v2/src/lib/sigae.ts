@@ -2,7 +2,7 @@ import { type ResultAsync, errAsync, okAsync } from "neverthrow";
 
 import { SyncError } from "@/lib/errors";
 
-import type { SigaeError, SigaeResponse } from "@bomberoscr/sigae/client";
+import type { SigaeError, SigaeResponse } from "@emergenciascr/sigae/client";
 
 /** Only a `00` answer counts; anything else is an error naming what was asked for. */
 export function expectOk<T>(

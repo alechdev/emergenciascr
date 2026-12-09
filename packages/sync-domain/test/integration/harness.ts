@@ -7,9 +7,9 @@
  * `.env`; it must be on loopback, have `test` in its name, and be empty or marked by the
  * harness (see `guards.ts`), so the suites can't touch a real database.
  */
-import { createDatabase, type Database } from "@bomberoscr/db/client";
-import { migrateDatabase } from "@bomberoscr/db/migrate";
-import { asc, eq, sql } from "@bomberoscr/db/operators";
+import { createDatabase, type Database } from "@emergenciascr/db/client";
+import { migrateDatabase } from "@emergenciascr/db/migrate";
+import { asc, eq, sql } from "@emergenciascr/db/operators";
 import {
   cantons,
   districts,
@@ -20,8 +20,8 @@ import {
   stations,
   syncAnomalies,
   vehicles
-} from "@bomberoscr/db/schema";
-import { createSigaeClient, type SigaeEndpoint } from "@bomberoscr/sigae/client";
+} from "@emergenciascr/db/schema";
+import { createSigaeClient, type SigaeEndpoint } from "@emergenciascr/sigae/client";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

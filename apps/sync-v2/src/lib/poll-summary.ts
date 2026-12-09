@@ -1,4 +1,4 @@
-import type { SyncIncidentOutcome } from "@bomberoscr/sync-domain/pipeline";
+import type { SyncIncidentOutcome } from "@emergenciascr/sync-domain/pipeline";
 
 export interface PollSummary {
   level: "info" | "warn";

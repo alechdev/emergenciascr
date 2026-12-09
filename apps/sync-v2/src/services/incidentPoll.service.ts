@@ -3,7 +3,7 @@ import {
   type SyncIncidentOutcome,
   describeError,
   syncIncident
-} from "@bomberoscr/sync-domain/pipeline";
+} from "@emergenciascr/sync-domain/pipeline";
 import { type Span, SpanStatusCode, type Tracer, trace } from "@opentelemetry/api";
 
 import logger from "@/lib/logger";

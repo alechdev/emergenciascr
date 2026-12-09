@@ -1,5 +1,5 @@
-import { getIncidentCoordinatesById } from "@bomberoscr/db/queries/incidents";
-import { buildMapVersion, hasMapCoordinates } from "@bomberoscr/lib/incidents/map-utils";
+import { getIncidentCoordinatesById } from "@emergenciascr/db/queries/incidents";
+import { buildMapVersion, hasMapCoordinates } from "@emergenciascr/lib/incidents/map-utils";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { buildImgproxyUrl, buildOriginalSourceUrl } from "@/features/incidents/server/map-utils";

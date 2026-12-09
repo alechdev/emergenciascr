@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   execute: vi.fn()
 }));
 
-vi.mock("@bomberoscr/db/index", () => ({
+vi.mock("@emergenciascr/db/index", () => ({
   db: { execute: mocks.execute },
   sql: vi.fn(() => "select 1")
 }));

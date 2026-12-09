@@ -1,4 +1,4 @@
-import { type Database, db } from "@bomberoscr/db/index";
+import { type Database, db } from "@emergenciascr/db/index";
 import {
   cantons,
   dispatchedStations,
@@ -8,7 +8,7 @@ import {
   incidentTypes,
   provinces,
   stations as stationsTable
-} from "@bomberoscr/db/schema";
+} from "@emergenciascr/db/schema";
 import { type SQL, and, between, eq, gte, ilike, inArray, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 

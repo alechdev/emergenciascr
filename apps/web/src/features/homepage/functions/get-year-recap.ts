@@ -1,5 +1,5 @@
-import { getYearRecap as getYearRecapStats } from "@bomberoscr/db/queries/stats";
-import { getCostaRicaYear } from "@bomberoscr/lib/costa-rica-time";
+import { getYearRecap as getYearRecapStats } from "@emergenciascr/db/queries/stats";
+import { getCostaRicaYear } from "@emergenciascr/lib/costa-rica-time";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";

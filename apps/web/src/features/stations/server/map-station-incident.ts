@@ -2,21 +2,21 @@ import {
   getFirstValidCoordinatePair,
   resolveIncidentCoordinates,
   toCoordinateNumber
-} from "@bomberoscr/lib/incidents/coordinates";
-import { getIncidentTitle } from "@bomberoscr/lib/incidents/formatters";
-import { hasMapCoordinates } from "@bomberoscr/lib/incidents/map-utils";
-import { buildIncidentSlug } from "@bomberoscr/lib/slug";
+} from "@emergenciascr/lib/incidents/coordinates";
+import { getIncidentTitle } from "@emergenciascr/lib/incidents/formatters";
+import { hasMapCoordinates } from "@emergenciascr/lib/incidents/map-utils";
+import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 import {
   formatAddress,
   formatIncidentDetails,
   getIncidentHeadline
-} from "@bomberoscr/lib/spelling/incident-text";
+} from "@emergenciascr/lib/spelling/incident-text";
 
 import { buildMapImageUrl } from "@/features/shared/server/media-url";
 
 import type { StationPageIncident } from "../functions/get-station-page";
 import type { StationIncident } from "../lib/types";
-import type { getIncidents } from "@bomberoscr/db/queries/incidents";
+import type { getIncidents } from "@emergenciascr/db/queries/incidents";
 
 type IncidentRow = Awaited<ReturnType<typeof getIncidents>>["data"][number];
 

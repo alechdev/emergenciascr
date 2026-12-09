@@ -1,5 +1,5 @@
-import { asc, db, eq } from "@bomberoscr/db/index";
-import { stations } from "@bomberoscr/db/schema";
+import { asc, db, eq } from "@emergenciascr/db/index";
+import { stations } from "@emergenciascr/db/schema";
 
 export type OperativeStationBasic = {
   id: number;

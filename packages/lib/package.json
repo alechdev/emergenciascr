@@ -1,5 +1,5 @@
 {
-  "name": "@bomberoscr/lib",
+  "name": "@emergenciascr/lib",
   "version": "0.0.0",
   "type": "module",
   "exports": {
@@ -29,7 +29,7 @@
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@bomberoscr/typescript-config": "workspace:*",
+    "@emergenciascr/typescript-config": "workspace:*",
     "@typescript/native-preview": "^7.0.0-dev.20260127.1",
     "vitest": "4.0.18"
   }

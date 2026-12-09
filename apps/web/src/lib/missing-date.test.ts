@@ -1,4 +1,4 @@
-import { isKnownDate, isMissingDate } from "@bomberoscr/lib/missing-date";
+import { isKnownDate, isMissingDate } from "@emergenciascr/lib/missing-date";
 import { afterEach, describe, expect, it } from "vitest";
 
 const originalTz = process.env.TZ;

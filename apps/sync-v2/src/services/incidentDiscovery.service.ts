@@ -2,7 +2,7 @@ import {
   type ScheduledIncident,
   listPolledIncidents,
   trackNewIncidents
-} from "@bomberoscr/sync-domain/persist";
+} from "@emergenciascr/sync-domain/persist";
 
 import { SyncError } from "@/lib/errors";
 import { discoveryDelay, incidentsDiscovered } from "@/lib/metrics";
@@ -15,8 +15,8 @@ import {
 import { expectOk } from "@/lib/sigae";
 
 import type { PollScheduler } from "@/queues/incidentPoll.queue";
-import type { Database } from "@bomberoscr/db/client";
-import type { IncidentListItem, SigaeClient } from "@bomberoscr/sigae/client";
+import type { Database } from "@emergenciascr/db/client";
+import type { IncidentListItem, SigaeClient } from "@emergenciascr/sigae/client";
 
 const LATEST_INCIDENTS = 50;
 

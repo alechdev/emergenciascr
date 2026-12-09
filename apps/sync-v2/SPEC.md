@@ -153,9 +153,9 @@ Module layout in `packages/sync-domain`, testable without Redis or a database. I
 - Endpoints are resolved with `new URL(path, baseUrl)`, which silently drops the last path segment when the base URL has no trailing slash.
 - Mixed argument styles (`getLatestIncidentsListApp(fetcher, n)` vs `({ fetcher, id })`), and callers cast results (`as unknown as ObtenerEstacionesAtiendeIncidente`).
 - Date formatting is left to callers. `ObtenerListaEmergenciasApp` accepts `YYYY-MM-DD` and `MM/DD/YYYY` (range inclusive on both ends), but silently reads `DD/MM/YYYY` as month/day and returns the wrong dates.
-- `sync-domain` mixes the client with DB persistence, so anything that needs the client also pulls in `@bomberoscr/db`.
+- `sync-domain` mixes the client with DB persistence, so anything that needs the client also pulls in `@emergenciascr/db`.
 
-**Target.** One standalone client in `packages/sigae`, with no dependency on the database, env or sync logic. It ships as new entry points (`@bomberoscr/sigae/client` and friends) next to the old v1 files, which stay untouched until promotion. The client and type copies in `sync-domain` are removed; sync-v2 and the web admin use the new client.
+**Target.** One standalone client in `packages/sigae`, with no dependency on the database, env or sync logic. It ships as new entry points (`@emergenciascr/sigae/client` and friends) next to the old v1 files, which stay untouched until promotion. The client and type copies in `sync-domain` are removed; sync-v2 and the web admin use the new client.
 
 **Who owns what.**
 

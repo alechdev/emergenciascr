@@ -4,7 +4,7 @@
  * convert to Costa Rica wall-clock time first. Durations and `EXTRACT(epoch ...)` don't depend
  * on the session and stay on the instants.
  */
-import { COSTA_RICA_TIME_ZONE } from "@bomberoscr/lib/costa-rica-time";
+import { COSTA_RICA_TIME_ZONE } from "@emergenciascr/lib/costa-rica-time";
 import { type SQL, type SQLWrapper, sql } from "drizzle-orm";
 
 // Inlined rather than a bind parameter: a bucket appears in SELECT and GROUP BY, and Postgres

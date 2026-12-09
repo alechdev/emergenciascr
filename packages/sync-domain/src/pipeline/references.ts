@@ -9,7 +9,7 @@ import { describeError } from "./errors";
 
 import type { Executor } from "../persist/executor";
 import type { ReferenceIds } from "../reconcile/references";
-import type { SigaeClient, SigaeResponse } from "@bomberoscr/sigae/client";
+import type { SigaeClient, SigaeResponse } from "@emergenciascr/sigae/client";
 import type { Result } from "neverthrow";
 
 const MINUTE_MS = 60_000;

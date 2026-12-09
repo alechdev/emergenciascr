@@ -1,5 +1,5 @@
 /**
- * Runs before every integration test file. The queries import `@bomberoscr/db/index`, which
+ * Runs before every integration test file. The queries import `@emergenciascr/db/index`, which
  * builds a pool from `DRIZZLE_POSTGRES_URL` (and this package's `.env`), so that is pointed at
  * an unreachable loopback port first: the tests pass the throwaway database in, and nothing may
  * reach the configured one. dotenv never overrides a variable that is already set.

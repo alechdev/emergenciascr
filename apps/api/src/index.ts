@@ -1,8 +1,8 @@
 import { env } from "./env";
 
-// Loaded after env: @bomberoscr/db validates DRIZZLE_POSTGRES_URL at import time.
+// Loaded after env: @emergenciascr/db validates DRIZZLE_POSTGRES_URL at import time.
 const { app } = await import("./app");
-const { closeDb } = await import("@bomberoscr/db/index");
+const { closeDb } = await import("@emergenciascr/db/index");
 
 const SHUTDOWN_TIMEOUT_MS = 30_000;
 

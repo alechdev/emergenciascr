@@ -1,8 +1,8 @@
-import db from "@bomberoscr/db/db";
-import { cantons, districts, provinces } from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
-import logger from "@bomberoscr/lib/logger";
-import { getCantonsList, getDistrictsList, getProvincesList } from "@bomberoscr/sigae/api";
+import db from "@emergenciascr/db/db";
+import { cantons, districts, provinces } from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
+import logger from "@emergenciascr/lib/logger";
+import { getCantonsList, getDistrictsList, getProvincesList } from "@emergenciascr/sigae/api";
 import * as Sentry from "@sentry/node";
 
 export async function syncDistricts() {

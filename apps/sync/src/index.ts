@@ -1,4 +1,4 @@
-import logger from "@bomberoscr/lib/logger";
+import logger from "@emergenciascr/lib/logger";
 import * as Sentry from "@sentry/node";
 import * as cron from "node-cron";
 

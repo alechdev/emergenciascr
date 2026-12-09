@@ -18,7 +18,7 @@ RUN bun run --filter web build
 
 # Minimal workspace manifests for the runtime image (web + the workspace packages it imports).
 # Strip devDependencies so bun does not require build-only workspace packages
-# like @bomberoscr/typescript-config during the production install.
+# like @emergenciascr/typescript-config during the production install.
 RUN apk add --no-cache jq && \
   printf '%s\n' \
   '{' \

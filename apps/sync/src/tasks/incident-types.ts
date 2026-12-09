@@ -1,14 +1,14 @@
-import db from "@bomberoscr/db/db";
+import db from "@emergenciascr/db/db";
 import {
   type incidentTypesInsertSchema,
   incidentTypes as incidentTypesTable
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
-import logger from "@bomberoscr/lib/logger";
-import { getIncidentTypes } from "@bomberoscr/sigae/api";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
+import logger from "@emergenciascr/lib/logger";
+import { getIncidentTypes } from "@emergenciascr/sigae/api";
 import * as Sentry from "@sentry/node";
 
-import type { ItemObtenerTiposIncidente } from "@bomberoscr/sigae/types";
+import type { ItemObtenerTiposIncidente } from "@emergenciascr/sigae/types";
 import type { z } from "zod";
 
 type IncidentType = z.infer<typeof incidentTypesInsertSchema>;

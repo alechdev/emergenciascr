@@ -1,5 +1,5 @@
-import { areCoordinatesValid } from "@bomberoscr/lib/areCoordinatesValid";
-import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
+import { areCoordinatesValid } from "@emergenciascr/lib/areCoordinatesValid";
+import { formatAddress, formatStationName } from "@emergenciascr/lib/spelling/incident-text";
 
 import type { Station } from "../schemas/v1/stations";
 

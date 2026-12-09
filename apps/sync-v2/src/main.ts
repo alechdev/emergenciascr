@@ -1,5 +1,5 @@
-import { closeDb, db, sql } from "@bomberoscr/db/index";
-import { countIncidentsByPhase } from "@bomberoscr/sync-domain/persist";
+import { closeDb, db, sql } from "@emergenciascr/db/index";
+import { countIncidentsByPhase } from "@emergenciascr/sync-domain/persist";
 
 import env from "@/config/env";
 import { referenceResolver } from "@/config/pipeline";

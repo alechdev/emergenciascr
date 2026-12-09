@@ -1,6 +1,6 @@
-import { type Database, db } from "@bomberoscr/db/index";
-import { incidents } from "@bomberoscr/db/schema";
-import { getCostaRicaYear, startOfCostaRicaYear } from "@bomberoscr/lib/costa-rica-time";
+import { type Database, db } from "@emergenciascr/db/index";
+import { incidents } from "@emergenciascr/db/schema";
+import { getCostaRicaYear, startOfCostaRicaYear } from "@emergenciascr/lib/costa-rica-time";
 import { and, eq, gte, lt, sql } from "drizzle-orm";
 
 interface IncidentForStats {

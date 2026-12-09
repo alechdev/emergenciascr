@@ -1,5 +1,5 @@
-import { desc, eq } from "@bomberoscr/db/operators";
-import { sigaeSnapshots } from "@bomberoscr/db/schema";
+import { desc, eq } from "@emergenciascr/db/operators";
+import { sigaeSnapshots } from "@emergenciascr/db/schema";
 
 import type { RedactedPayload } from "../redact/index";
 import type { SigaeIncidentEndpoint } from "../types";

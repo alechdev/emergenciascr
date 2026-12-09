@@ -1,5 +1,5 @@
-import { resolveIncidentCoordinates } from "@bomberoscr/lib/incidents/coordinates";
-import { toIsoStringOrNull } from "@bomberoscr/lib/incidents/formatters";
+import { resolveIncidentCoordinates } from "@emergenciascr/lib/incidents/coordinates";
+import { toIsoStringOrNull } from "@emergenciascr/lib/incidents/formatters";
 import {
   formatAddress,
   formatCantonName,
@@ -9,7 +9,7 @@ import {
   formatStationName,
   formatTypeLabel,
   getIncidentHeadline
-} from "@bomberoscr/lib/spelling/incident-text";
+} from "@emergenciascr/lib/spelling/incident-text";
 
 import type {
   DispatchedStation,
@@ -22,7 +22,7 @@ import type {
   IncidentV1DispatchedVehicle,
   IncidentV1ListItem,
   IncidentV1Type
-} from "@bomberoscr/db/queries/incidents-v1";
+} from "@emergenciascr/db/queries/incidents-v1";
 
 function toTypeRef(type: IncidentV1Type | null): { code: string; name: string } | null {
   if (!type) return null;

@@ -1,4 +1,4 @@
-import { formatCostaRicaDate, startOfCostaRicaDay } from "@bomberoscr/lib/costa-rica-time";
+import { formatCostaRicaDate, startOfCostaRicaDay } from "@emergenciascr/lib/costa-rica-time";
 import { WarningIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";

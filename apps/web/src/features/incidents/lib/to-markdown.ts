@@ -2,8 +2,8 @@ import {
   formatCostaRicaDate,
   getCostaRicaYear,
   isSameCostaRicaDay
-} from "@bomberoscr/lib/costa-rica-time";
-import { isKnownDate } from "@bomberoscr/lib/missing-date";
+} from "@emergenciascr/lib/costa-rica-time";
+import { isKnownDate } from "@emergenciascr/lib/missing-date";
 
 import { SITE_URL } from "@/lib/site";
 

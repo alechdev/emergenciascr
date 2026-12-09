@@ -1,12 +1,12 @@
-import { db } from "@bomberoscr/db/index";
+import { db } from "@emergenciascr/db/index";
 import {
   dispatchedVehicles as dispatchedVehiclesTable,
   type incidentsInsertSchema,
   incidents as incidentsTable
-} from "@bomberoscr/db/schema";
-import logger from "@bomberoscr/lib/logger";
-import { getLatestIncidentsListApp } from "@bomberoscr/sigae/api";
-import { upsertIncident } from "@bomberoscr/sync-core/upsert-incident";
+} from "@emergenciascr/db/schema";
+import logger from "@emergenciascr/lib/logger";
+import { getLatestIncidentsListApp } from "@emergenciascr/sigae/api";
+import { upsertIncident } from "@emergenciascr/sync-core/upsert-incident";
 import * as Sentry from "@sentry/node";
 import { and, between, eq, or } from "drizzle-orm";
 

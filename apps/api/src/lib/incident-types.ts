@@ -1,4 +1,4 @@
-import { db } from "@bomberoscr/db/index";
+import { db } from "@emergenciascr/db/index";
 
 export type IncidentTypeEntry = {
   code: string;

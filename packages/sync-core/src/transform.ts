@@ -1,10 +1,10 @@
-import db from "@bomberoscr/db/db";
+import db from "@emergenciascr/db/db";
 import {
   type dispatchedStationsInsertSchema,
   type dispatchedVehiclesInsertSchema,
   type incidentsInsertSchema,
   incidents as incidentsTable
-} from "@bomberoscr/db/schema";
+} from "@emergenciascr/db/schema";
 import { eq } from "drizzle-orm";
 
 import type {
@@ -12,7 +12,7 @@ import type {
   ItemObtenerUnidadesDespachadasIncidente,
   ObtenerBoletaIncidente,
   ObtenerDetalleEmergencias
-} from "@bomberoscr/sigae/types";
+} from "@emergenciascr/sigae/types";
 import type z from "zod";
 
 export function rawToDispatchedStations({

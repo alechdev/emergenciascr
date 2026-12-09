@@ -1,4 +1,4 @@
-import { type SQL, desc, eq, inArray, lt, sql } from "@bomberoscr/db/operators";
+import { type SQL, desc, eq, inArray, lt, sql } from "@emergenciascr/db/operators";
 import {
   cantons,
   districts,
@@ -7,8 +7,8 @@ import {
   stations,
   vehicleStationHistory,
   vehicles
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
 
 import {
   type NewIncidentType,
@@ -27,7 +27,7 @@ import type {
   IncidentType as SigaeIncidentType,
   StationDetails,
   VehicleDetails
-} from "@bomberoscr/sigae/client";
+} from "@emergenciascr/sigae/client";
 
 export interface KnownReferenceRows extends KnownReferences {
   /** The referenced incident type codes that exist, and those of their ancestors. */

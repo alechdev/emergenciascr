@@ -1,18 +1,18 @@
-import { db } from "@bomberoscr/db/index";
+import { db } from "@emergenciascr/db/index";
 import {
   dispatchedStations as dispatchedStationsTable,
   dispatchedVehicles as dispatchedVehiclesTable,
   incidents as incidentsTable
-} from "@bomberoscr/db/schema";
-import { conflictUpdateSetAllColumns } from "@bomberoscr/db/utils";
-import compareTwoStrings from "@bomberoscr/lib/compare-two-strings";
-import logger from "@bomberoscr/lib/logger";
+} from "@emergenciascr/db/schema";
+import { conflictUpdateSetAllColumns } from "@emergenciascr/db/utils";
+import compareTwoStrings from "@emergenciascr/lib/compare-two-strings";
+import logger from "@emergenciascr/lib/logger";
 import {
   getIncidentDetails,
   getIncidentReport,
   getStationsAttendingIncident,
   getVehiclesDispatchedToIncident
-} from "@bomberoscr/sigae/api";
+} from "@emergenciascr/sigae/api";
 import { eq } from "drizzle-orm";
 
 import { rawToDispatchedStations, rawToDispatchedVehicles, rawToIncident } from "./transform";

@@ -1,4 +1,4 @@
-import { getCostaRicaCalendarToday } from "@bomberoscr/lib/costa-rica-time";
+import { getCostaRicaCalendarToday } from "@emergenciascr/lib/costa-rica-time";
 import { eachDayOfInterval, format, startOfWeek, subYears } from "date-fns";
 import { es } from "date-fns/locale";
 import * as React from "react";

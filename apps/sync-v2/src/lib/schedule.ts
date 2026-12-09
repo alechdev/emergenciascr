@@ -1,6 +1,6 @@
-import { incidentTimestamp } from "@bomberoscr/sync-domain/normalize";
+import { incidentTimestamp } from "@emergenciascr/sync-domain/normalize";
 
-import type { IncidentListItem } from "@bomberoscr/sigae/client";
+import type { IncidentListItem } from "@emergenciascr/sigae/client";
 
 const HOUR_MS = 60 * 60 * 1000;
 

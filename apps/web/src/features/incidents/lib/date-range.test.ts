@@ -1,4 +1,4 @@
-import { calendarDateFromKey, getCalendarDateKey } from "@bomberoscr/lib/costa-rica-time";
+import { calendarDateFromKey, getCalendarDateKey } from "@emergenciascr/lib/costa-rica-time";
 import { describe, expect, it } from "vitest";
 
 import {

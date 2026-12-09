@@ -19,7 +19,7 @@ import {
   type OpenApiConfig,
   type OpenApiDocument
 } from "./openapi";
-import { createOtel } from "./otel";
+import { createOtel, type OtelOptions } from "./otel";
 import {
   createMemoryRateLimitStore,
   createRateLimitMiddleware,
@@ -28,6 +28,7 @@ import {
 } from "./rate-limit";
 
 import type { RouteContext, RouteDefinition } from "./route";
+import type { Tracer } from "@opentelemetry/api";
 
 const DOCUMENT_PATH = "/api/doc";
 const REFERENCE_PATH = "/api/reference";
@@ -43,10 +44,7 @@ export type ApiAppConfig = {
     bypassPaths?: string[];
     onStoreError?: (error: unknown) => void;
   };
-  otel: {
-    serviceName: string;
-    endpoint?: string;
-  };
+  otel: OtelOptions;
   docs: OpenApiConfig;
   logger?: RequestLogSink;
 };
@@ -56,6 +54,7 @@ export type ApiApp = {
   listen: (options?: { port?: number; hostname?: string }) => ReturnType<typeof Bun.serve>;
   routes: readonly RouteDefinition[];
   getOpenApiDocument: () => OpenApiDocument;
+  telemetry: { tracer: Tracer | null };
   close: () => Promise<void>;
 };
 
@@ -152,6 +151,7 @@ export function createApiApp(options: {
     windowSeconds: config.rateLimit.windowSeconds,
     prefix: config.rateLimit.prefix,
     bypassPaths: config.rateLimit.bypassPaths,
+    tracer: otel.tracer ?? undefined,
     onStoreError:
       config.rateLimit.onStoreError ??
       ((error) => {
@@ -164,7 +164,7 @@ export function createApiApp(options: {
         );
       })
   });
-  const compression = createCompressionMiddleware();
+  const compression = createCompressionMiddleware({ tracer: otel.tracer ?? undefined });
 
   const pipeline: Middleware[] = [otel.middleware, log, cors, rateLimit, compression];
 
@@ -200,7 +200,11 @@ export function createApiApp(options: {
       });
     }
 
-    context.route = { path: matched.route.path, method: matched.route.method };
+    context.route = {
+      path: matched.route.path,
+      method: matched.route.method,
+      hidden: matched.route.hidden
+    };
 
     let params: Record<string, unknown> = matched.params;
 
@@ -322,6 +326,7 @@ export function createApiApp(options: {
       }),
     routes,
     getOpenApiDocument: () => document,
+    telemetry: { tracer: otel.tracer },
     close: async () => {
       await otel.shutdown();
       await rateLimitStore.close?.();

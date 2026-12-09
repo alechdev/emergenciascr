@@ -7,8 +7,10 @@ export type ApiContext = {
   url: URL;
   requestId: string;
   clientIp: string;
-  route?: { path: string; method: HttpMethod };
+  route?: { path: string; method: HttpMethod; hidden?: boolean };
   rateLimitRemaining?: number;
+  traceId?: string;
+  spanId?: string;
   error?: unknown;
 };
 

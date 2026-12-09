@@ -39,7 +39,7 @@ COPY apps/api/src ./apps/api/src
 
 WORKDIR /app/apps/api
 
-RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@emergenciascr/db/queries/incidents", "@opentelemetry/api", "@opentelemetry/sdk-trace-base", "@opentelemetry/exporter-trace-otlp-http", "@opentelemetry/sdk-metrics", "@opentelemetry/exporter-metrics-otlp-http", "@opentelemetry/resources", "@opentelemetry/semantic-conventions", "zod"]) await import(name); console.log("api deps ok")' \
+RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@emergenciascr/db/queries/incidents", "@opentelemetry/api", "@opentelemetry/context-async-hooks", "@opentelemetry/core", "@opentelemetry/sdk-trace-base", "@opentelemetry/exporter-trace-otlp-http", "@opentelemetry/sdk-metrics", "@opentelemetry/exporter-metrics-otlp-http", "@opentelemetry/resources", "@opentelemetry/semantic-conventions/incubating", "zod"]) await import(name); console.log("api deps ok")' \
   && test ! -e .env
 
 USER bun

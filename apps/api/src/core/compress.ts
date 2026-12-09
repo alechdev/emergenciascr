@@ -1,6 +1,8 @@
+import { SpanKind, type Tracer } from "@opentelemetry/api";
 import { brotliCompressSync, gzipSync, constants as zlibConstants } from "node:zlib";
 
 import { appendVary, type Middleware } from "./http";
+import { endSpan } from "./otel";
 
 export type CompressionEncoding = "br" | "gzip";
 
@@ -90,6 +92,7 @@ function compressBody(
 export function createCompressionMiddleware(
   options: {
     thresholdBytes?: number;
+    tracer?: Tracer;
   } = {}
 ): Middleware {
   const thresholdBytes = options.thresholdBytes ?? DEFAULT_THRESHOLD_BYTES;
@@ -122,7 +125,23 @@ export function createCompressionMiddleware(
       });
     }
 
-    const compressed = compressBody(body, requestedEncoding);
+    const span = options.tracer?.startSpan("http.compress", { kind: SpanKind.INTERNAL });
+    let compressed: Uint8Array<ArrayBuffer>;
+
+    try {
+      compressed = compressBody(body, requestedEncoding);
+    } catch (error) {
+      if (span) endSpan(span, error);
+      throw error;
+    }
+
+    span?.setAttributes({
+      "http.compression.encoding": requestedEncoding,
+      "http.compression.raw_bytes": body.byteLength,
+      "http.compression.encoded_bytes": compressed.byteLength
+    });
+    span?.end();
+
     const headers = new Headers(response.headers);
 
     headers.set("Content-Encoding", requestedEncoding);

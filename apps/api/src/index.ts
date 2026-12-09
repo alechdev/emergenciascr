@@ -1,8 +1,16 @@
+import { instrumentPgPool, type QueryablePool } from "./core/otel";
 import { env } from "./env";
+
+import type { Database } from "@emergenciascr/db/index";
 
 // Loaded after env: @emergenciascr/db validates DRIZZLE_POSTGRES_URL at import time.
 const { app } = await import("./app");
-const { closeDb } = await import("@emergenciascr/db/index");
+const { db, closeDb } = await import("@emergenciascr/db/index");
+
+if (app.telemetry.tracer) {
+  const pool = (db as Database & { $client: QueryablePool }).$client;
+  instrumentPgPool(pool, app.telemetry.tracer);
+}
 
 const SHUTDOWN_TIMEOUT_MS = 30_000;
 

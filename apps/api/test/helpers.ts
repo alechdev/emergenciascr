@@ -13,7 +13,7 @@ export function createTestApp(
       port: 0,
       corsOrigin: "*",
       rateLimit: { limit: 100, windowSeconds: 60, ...overrides.rateLimit },
-      otel: { serviceName: "api-test" },
+      otel: { serviceName: "api-test", environment: "test" },
       docs: {
         title: "API test",
         description: "API test",

@@ -3,6 +3,8 @@ import { errorPayload, problemResponse, withHeaders, type Middleware } from "./h
 export type RequestLogEntry = {
   timestamp: string;
   requestId: string;
+  traceId: string | null;
+  spanId: string | null;
   method: string;
   path: string;
   status: number;
@@ -40,6 +42,8 @@ export function createLogMiddleware(options: { sink?: RequestLogSink } = {}): Mi
     sink({
       timestamp: new Date().toISOString(),
       requestId: context.requestId,
+      traceId: context.traceId ?? null,
+      spanId: context.spanId ?? null,
       method: context.request.method,
       path: context.url.pathname,
       status: response.status,

@@ -1,4 +1,7 @@
+import { context as otelContext, SpanKind, trace, type Tracer } from "@opentelemetry/api";
+
 import { normalizePath, problemResponse, withHeaders, type Middleware } from "./http";
+import { endSpan } from "./otel";
 
 export type RateLimitResult = {
   count: number;
@@ -6,6 +9,7 @@ export type RateLimitResult = {
 };
 
 export interface RateLimitStore {
+  readonly backend?: "redis" | "memory";
   hit(key: string, windowMs: number, now: number): Promise<RateLimitResult>;
   close?(): void | Promise<void>;
 }
@@ -18,6 +22,7 @@ export type RateLimitOptions = {
   bypassPaths?: string[];
   onStoreError?: (error: unknown) => void;
   now?: () => number;
+  tracer?: Tracer;
 };
 
 export const DEFAULT_RATE_LIMIT_BYPASS_PATHS = ["/api/health", "/api/doc", "/api/reference"];
@@ -43,6 +48,7 @@ export function createMemoryRateLimitStore(options: { maxKeys?: number } = {}): 
   const maxKeys = options.maxKeys ?? 10_000;
 
   return {
+    backend: "memory",
     hit(key, windowMs, now) {
       const windowStart = Math.floor(now / windowMs) * windowMs;
       const resetAt = windowStart + windowMs;
@@ -95,6 +101,7 @@ export function createRedisRateLimitStore(options: { url: string }): RateLimitSt
   }
 
   return {
+    backend: "redis",
     async hit(key, windowMs, now) {
       const client = await getClient();
       const windowStart = Math.floor(now / windowMs) * windowMs;
@@ -133,12 +140,24 @@ export function createRateLimitMiddleware(options: RateLimitOptions): Middleware
     const clientIp = getClientIp(context.request);
     const key = `${prefix}${clientIp}`;
     const currentTime = now();
+    const span = options.tracer?.startSpan("rate-limit.check", {
+      kind: SpanKind.CLIENT,
+      attributes: {
+        "db.system": options.store.backend ?? "memory",
+        "rate_limit.limit": options.limit
+      }
+    });
 
     let result: RateLimitResult;
 
     try {
-      result = await options.store.hit(key, windowMs, currentTime);
+      result = span
+        ? await otelContext.with(trace.setSpan(otelContext.active(), span), () =>
+            options.store.hit(key, windowMs, currentTime)
+          )
+        : await options.store.hit(key, windowMs, currentTime);
     } catch (error) {
+      if (span) endSpan(span, error);
       options.onStoreError?.(error);
       return next();
     }
@@ -152,6 +171,14 @@ export function createRateLimitMiddleware(options: RateLimitOptions): Middleware
     };
 
     context.rateLimitRemaining = remaining;
+
+    if (span) {
+      span.setAttributes({
+        "rate_limit.allowed": result.count <= options.limit,
+        "rate_limit.remaining": remaining
+      });
+      span.end();
+    }
 
     if (result.count > options.limit) {
       return problemResponse(context, {

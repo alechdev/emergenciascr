@@ -20,6 +20,7 @@ export const app = createApiApp({
     },
     otel: {
       serviceName: env.OTEL_SERVICE_NAME,
+      environment: env.NODE_ENV,
       endpoint: env.OTEL_EXPORTER_OTLP_ENDPOINT
     },
     docs: {

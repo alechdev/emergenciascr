@@ -152,6 +152,7 @@ export function traceWebRequest<T extends { response: Response }>(
   return httpTelemetry().traceHttpRequest(request, {
     route,
     attributes,
+    metricAttributes: { "web.kind": kind },
     handle: next,
     getResponse: (result) => result.response
   });

@@ -92,7 +92,7 @@ export function createOtel(options: OtelOptions): OtelRuntime {
       if (url.search.length > 1) attributes["url.query"] = url.search.slice(1);
 
       return http.traceHttpRequest(request, {
-        route: url.pathname,
+        route: "/*",
         attributes,
         handle: async () => {
           const activeSpan = trace.getActiveSpan();
@@ -107,11 +107,12 @@ export function createOtel(options: OtelOptions): OtelRuntime {
           return next();
         },
         finalize(span, response) {
-          const route = requestContext.route?.path ?? url.pathname;
+          const route = requestContext.route?.path ?? "/*";
+
+          span.setAttribute("http.route", route);
 
           if (requestContext.route) {
             span.updateName(`${request.method} ${requestContext.route.path}`);
-            span.setAttribute("http.route", requestContext.route.path);
           }
 
           const version = apiVersionFor(requestContext);

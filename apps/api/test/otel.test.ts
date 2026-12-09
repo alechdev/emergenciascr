@@ -95,15 +95,16 @@ describe("otel http tracing", () => {
     expect(span.resource.attributes["deployment.environment.name"]).toBe("test");
   });
 
-  it("falls back to the request path for unmatched routes", async () => {
+  it("buckets unmatched routes under /* while preserving url.path", async () => {
     const { app, exporter } = setup();
 
     await app.fetch(new Request("http://localhost/api/v1/missing/9"));
 
     const span = serverSpan(exporter.getFinishedSpans());
 
-    expect(span.name).toBe("GET /api/v1/missing/9");
-    expect(span.attributes["http.route"]).toBeUndefined();
+    expect(span.name).toBe("GET /*");
+    expect(span.attributes["http.route"]).toBe("/*");
+    expect(span.attributes["url.path"]).toBe("/api/v1/missing/9");
     expect(span.attributes["http.response.status_code"]).toBe(404);
   });
 

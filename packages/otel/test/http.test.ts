@@ -173,4 +173,54 @@ describe("traceHttpRequest", () => {
     expect(span?.name).toBe("GET /api/v1/echo/:id");
     expect(span?.attributes["http.route"]).toBe("/api/v1/echo/:id");
   });
+
+  it("includes metricAttributes on duration histogram records", async () => {
+    const recorded: Array<Record<string, unknown>> = [];
+    const exporter = new InMemorySpanExporter();
+    const tracerProvider = new BasicTracerProvider({
+      spanProcessors: [new SimpleSpanProcessor(exporter)]
+    });
+    const fakeMeter = {
+      createHistogram: () => ({
+        record: (_value: number, attrs?: Record<string, unknown>) => {
+          if (attrs) recorded.push(attrs);
+        }
+      }),
+      createUpDownCounter: () => ({
+        add: () => {}
+      })
+    };
+    const telemetry = createHttpTelemetry(
+      tracerProvider.getTracer("otel-test"),
+      fakeMeter as unknown as Parameters<typeof createHttpTelemetry>[1]
+    );
+
+    await telemetry.traceHttpRequest(new Request("http://localhost/"), {
+      route: "/",
+      metricAttributes: { "web.kind": "page" },
+      handle: () => Promise.resolve(new Response("ok"))
+    });
+
+    await expect(
+      telemetry.traceHttpRequest(new Request("http://localhost/boom"), {
+        route: "/boom",
+        metricAttributes: { "web.kind": "media" },
+        handle: () => Promise.reject(new Error("fail"))
+      })
+    ).rejects.toThrow("fail");
+
+    expect(recorded).toEqual([
+      {
+        "web.kind": "page",
+        "http.request.method": "GET",
+        "http.route": "/",
+        "http.response.status_code": 200
+      },
+      {
+        "web.kind": "media",
+        "http.request.method": "GET",
+        "http.route": "/boom"
+      }
+    ]);
+  });
 });

@@ -17,6 +17,7 @@ import { REQUEST_DURATION_BUCKETS, recordSpanError } from "./span";
 export type HttpRequestTraceOptions<T> = {
   route: string;
   attributes?: Attributes;
+  metricAttributes?: Attributes;
   handle: () => Promise<T>;
   getResponse?: (result: T) => Response;
   finalize?: (span: Span, response: Response) => string | undefined;
@@ -134,6 +135,7 @@ export function createHttpTelemetry(tracer: Tracer, meter: Meter): HttpTelemetry
         const route = options.finalize?.(span, response) ?? options.route;
 
         requestDuration.record((performance.now() - startedAt) / 1000, {
+          ...options.metricAttributes,
           "http.request.method": method,
           "http.route": route,
           "http.response.status_code": response.status
@@ -143,6 +145,7 @@ export function createHttpTelemetry(tracer: Tracer, meter: Meter): HttpTelemetry
       } catch (error) {
         recordSpanError(span, error);
         requestDuration.record((performance.now() - startedAt) / 1000, {
+          ...options.metricAttributes,
           "http.request.method": method,
           "http.route": options.route
         });

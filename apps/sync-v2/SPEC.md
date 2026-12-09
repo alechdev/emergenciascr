@@ -60,7 +60,7 @@ Status: implemented on the `sync-v2` branch and checked by a local run (section 
 1. **Placeholder dates are stored as real dates.** Vehicle time columns are `notNull` and get `0001-01-01`. The web filters this three different ways (`=== 1`, `=== 1970`, `> 1970`).
 2. **Blind overwrite** of every column; no history.
 3. **Removed units are never removed.**
-4. **`modifiedAt` is set to `now()` on every upsert**, but the web timeline uses it as the "Incidente cerrado" time (`apps/web/api/lib/utils/incidents/timeline.ts`).
+4. **`modifiedAt` is set to `now()` on every upsert**, but the web timeline uses it as the "Incidente cerrado" time (`packages/lib/src/incidents/timeline.ts`).
 5. **Parsing depends on process `TZ`** (section 3.4).
 6. **Responsible station falls back to `0`**, which is not a valid station ID.
 7. **Unknown incident type codes silently become `NULL`.**
@@ -500,7 +500,7 @@ Built and tested against a local migrated database and the local run's data.
 2. Timeline closing event uses `closedAt ?? modifiedAt`.
 3. One shared "missing date" helper replacing the three current placeholder checks.
 4. Show `vehicleInternalNumber` when `vehicle` is null.
-5. "En camino" (`isEnRoute` in `api/lib/utils/incidents/response-times.ts`) is currently true for any unit that left the scene without a base-return time. That is about 20% of units, forever. Only show it while the incident is being tracked (its `incident_sync_state` phase is `active` or `settling`, so a return time can still arrive) and the departure was less than 2 hours ago; otherwise show the return time as unknown.
+5. "En camino" (`isEnRoute` in `packages/lib/src/incidents/response-times.ts`) is currently true for any unit that left the scene without a base-return time. That is about 20% of units, forever. Only show it while the incident is being tracked (its `incident_sync_state` phase is `active` or `settling`, so a return time can still arrive) and the departure was less than 2 hours ago; otherwise show the return time as unknown.
 6. Costa Rica time everywhere, whatever the server's or visitor's timezone (section 3.4):
    - One shared date-formatting module with `timeZone: "America/Costa_Rica"`, used by server and client code. It replaces bare `toLocaleString` / `toLocaleTimeString` / `Intl.DateTimeFormat` calls (incident article, timeline, response times, relative time, charts, OG image, markdown pages, meta descriptions). Server and client then render the same text, so hydration can't disagree. Day, month and year boundaries computed in JS come from the same module, through the zone's rules rather than a fixed `-06:00` (Costa Rica had DST in 1979–1980 and 1991–1992).
    - Slugs use the Costa Rica date. Old slugs keep working through the existing 301 to the canonical slug.

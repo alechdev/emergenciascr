@@ -16,14 +16,20 @@ import { Route as SitemapIncidentsDotxmlRouteImport } from './routes/sitemap-inc
 import { Route as SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport } from './routes/sitemap-incidents-{$yearMonth}[.]xml'
 import { Route as IncidentsRouteImport } from './routes/_incidents'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
-import { Route as ApiIndexRouteImport } from './routes/api/index'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
-import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as MediaOgRouteImport } from './routes/media/og'
 import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
 import { Route as IncidentsIncidentesIndexRouteImport } from './routes/_incidents/incidentes/index'
 import { Route as DashboardEstacionesIndexRouteImport } from './routes/_dashboard/estaciones/index'
 import { Route as DashboardIncidentesSlugRouteImport } from './routes/_dashboard/incidentes/$slug'
 import { Route as DashboardEstacionesNameRouteImport } from './routes/_dashboard/estaciones/$name'
+import { Route as MediaTypesCodeImageRouteImport } from './routes/media/types/$code/image'
+import { Route as MediaStationsNameImageRouteImport } from './routes/media/stations/$name/image'
+import { Route as MediaIncidentsIdOgRouteImport } from './routes/media/incidents/$id/og'
+import { Route as MediaIncidentsIdMapRouteImport } from './routes/media/incidents/$id/map'
+import { Route as MediaTypesCodeImageOriginalRouteImport } from './routes/media/types/$code/image/original'
+import { Route as MediaStationsNameImageOriginalRouteImport } from './routes/media/stations/$name/image/original'
+import { Route as MediaIncidentsIdMapOriginalVersionRouteImport } from './routes/media/incidents/$id/map/original/$version'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -59,19 +65,14 @@ const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiIndexRoute = ApiIndexRouteImport.update({
-  id: '/api/',
-  path: '/api/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const ApiSplatRoute = ApiSplatRouteImport.update({
-  id: '/api/$',
-  path: '/api/$',
+const MediaOgRoute = MediaOgRouteImport.update({
+  id: '/media/og',
+  path: '/media/og',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
@@ -101,6 +102,44 @@ const DashboardEstacionesNameRoute = DashboardEstacionesNameRouteImport.update({
   path: '/estaciones/$name',
   getParentRoute: () => DashboardRoute,
 } as any)
+const MediaTypesCodeImageRoute = MediaTypesCodeImageRouteImport.update({
+  id: '/media/types/$code/image',
+  path: '/media/types/$code/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaStationsNameImageRoute = MediaStationsNameImageRouteImport.update({
+  id: '/media/stations/$name/image',
+  path: '/media/stations/$name/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaIncidentsIdOgRoute = MediaIncidentsIdOgRouteImport.update({
+  id: '/media/incidents/$id/og',
+  path: '/media/incidents/$id/og',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaIncidentsIdMapRoute = MediaIncidentsIdMapRouteImport.update({
+  id: '/media/incidents/$id/map',
+  path: '/media/incidents/$id/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaTypesCodeImageOriginalRoute =
+  MediaTypesCodeImageOriginalRouteImport.update({
+    id: '/original',
+    path: '/original',
+    getParentRoute: () => MediaTypesCodeImageRoute,
+  } as any)
+const MediaStationsNameImageOriginalRoute =
+  MediaStationsNameImageOriginalRouteImport.update({
+    id: '/original',
+    path: '/original',
+    getParentRoute: () => MediaStationsNameImageRoute,
+  } as any)
+const MediaIncidentsIdMapOriginalVersionRoute =
+  MediaIncidentsIdMapOriginalVersionRouteImport.update({
+    id: '/original/$version',
+    path: '/original/$version',
+    getParentRoute: () => MediaIncidentsIdMapRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
@@ -110,12 +149,18 @@ export interface FileRoutesByFullPath {
   '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
-  '/api/$': typeof ApiSplatRoute
-  '/api/': typeof ApiIndexRoute
+  '/media/og': typeof MediaOgRoute
   '/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/estaciones/': typeof DashboardEstacionesIndexRoute
   '/incidentes/': typeof IncidentsIncidentesIndexRoute
+  '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
+  '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
+  '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
+  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
+  '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
+  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
+  '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof DashboardIndexRoute
@@ -125,12 +170,18 @@ export interface FileRoutesByTo {
   '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
-  '/api/$': typeof ApiSplatRoute
-  '/api': typeof ApiIndexRoute
+  '/media/og': typeof MediaOgRoute
   '/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/estaciones': typeof DashboardEstacionesIndexRoute
   '/incidentes': typeof IncidentsIncidentesIndexRoute
+  '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
+  '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
+  '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
+  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
+  '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
+  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
+  '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,13 +193,19 @@ export interface FileRoutesById {
   '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
-  '/api/$': typeof ApiSplatRoute
+  '/media/og': typeof MediaOgRoute
   '/_dashboard/': typeof DashboardIndexRoute
-  '/api/': typeof ApiIndexRoute
   '/_dashboard/estaciones/$name': typeof DashboardEstacionesNameRoute
   '/_dashboard/incidentes/$slug': typeof DashboardIncidentesSlugRoute
   '/_dashboard/estaciones/': typeof DashboardEstacionesIndexRoute
   '/_incidents/incidentes/': typeof IncidentsIncidentesIndexRoute
+  '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
+  '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
+  '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
+  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
+  '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
+  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
+  '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,12 +217,18 @@ export interface FileRouteTypes {
     | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
-    | '/api/$'
-    | '/api/'
+    | '/media/og'
     | '/estaciones/$name'
     | '/incidentes/$slug'
     | '/estaciones/'
     | '/incidentes/'
+    | '/media/incidents/$id/map'
+    | '/media/incidents/$id/og'
+    | '/media/stations/$name/image'
+    | '/media/types/$code/image'
+    | '/media/stations/$name/image/original'
+    | '/media/types/$code/image/original'
+    | '/media/incidents/$id/map/original/$version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -175,12 +238,18 @@ export interface FileRouteTypes {
     | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
-    | '/api/$'
-    | '/api'
+    | '/media/og'
     | '/estaciones/$name'
     | '/incidentes/$slug'
     | '/estaciones'
     | '/incidentes'
+    | '/media/incidents/$id/map'
+    | '/media/incidents/$id/og'
+    | '/media/stations/$name/image'
+    | '/media/types/$code/image'
+    | '/media/stations/$name/image/original'
+    | '/media/types/$code/image/original'
+    | '/media/incidents/$id/map/original/$version'
   id:
     | '__root__'
     | '/_dashboard'
@@ -191,13 +260,19 @@ export interface FileRouteTypes {
     | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
-    | '/api/$'
+    | '/media/og'
     | '/_dashboard/'
-    | '/api/'
     | '/_dashboard/estaciones/$name'
     | '/_dashboard/incidentes/$slug'
     | '/_dashboard/estaciones/'
     | '/_incidents/incidentes/'
+    | '/media/incidents/$id/map'
+    | '/media/incidents/$id/og'
+    | '/media/stations/$name/image'
+    | '/media/types/$code/image'
+    | '/media/stations/$name/image/original'
+    | '/media/types/$code/image/original'
+    | '/media/incidents/$id/map/original/$version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -209,8 +284,11 @@ export interface RootRouteChildren {
   SitemapStationsDotxmlRoute: typeof SitemapStationsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
-  ApiSplatRoute: typeof ApiSplatRoute
-  ApiIndexRoute: typeof ApiIndexRoute
+  MediaOgRoute: typeof MediaOgRoute
+  MediaIncidentsIdMapRoute: typeof MediaIncidentsIdMapRouteWithChildren
+  MediaIncidentsIdOgRoute: typeof MediaIncidentsIdOgRoute
+  MediaStationsNameImageRoute: typeof MediaStationsNameImageRouteWithChildren
+  MediaTypesCodeImageRoute: typeof MediaTypesCodeImageRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -264,13 +342,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/': {
-      id: '/api/'
-      path: '/api'
-      fullPath: '/api/'
-      preLoaderRoute: typeof ApiIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_dashboard/': {
       id: '/_dashboard/'
       path: '/'
@@ -278,11 +349,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/api/$': {
-      id: '/api/$'
-      path: '/api/$'
-      fullPath: '/api/$'
-      preLoaderRoute: typeof ApiSplatRouteImport
+    '/media/og': {
+      id: '/media/og'
+      path: '/media/og'
+      fullPath: '/media/og'
+      preLoaderRoute: typeof MediaOgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/api-catalog': {
@@ -320,6 +391,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEstacionesNameRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/media/types/$code/image': {
+      id: '/media/types/$code/image'
+      path: '/media/types/$code/image'
+      fullPath: '/media/types/$code/image'
+      preLoaderRoute: typeof MediaTypesCodeImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/stations/$name/image': {
+      id: '/media/stations/$name/image'
+      path: '/media/stations/$name/image'
+      fullPath: '/media/stations/$name/image'
+      preLoaderRoute: typeof MediaStationsNameImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/incidents/$id/og': {
+      id: '/media/incidents/$id/og'
+      path: '/media/incidents/$id/og'
+      fullPath: '/media/incidents/$id/og'
+      preLoaderRoute: typeof MediaIncidentsIdOgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/incidents/$id/map': {
+      id: '/media/incidents/$id/map'
+      path: '/media/incidents/$id/map'
+      fullPath: '/media/incidents/$id/map'
+      preLoaderRoute: typeof MediaIncidentsIdMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/types/$code/image/original': {
+      id: '/media/types/$code/image/original'
+      path: '/original'
+      fullPath: '/media/types/$code/image/original'
+      preLoaderRoute: typeof MediaTypesCodeImageOriginalRouteImport
+      parentRoute: typeof MediaTypesCodeImageRoute
+    }
+    '/media/stations/$name/image/original': {
+      id: '/media/stations/$name/image/original'
+      path: '/original'
+      fullPath: '/media/stations/$name/image/original'
+      preLoaderRoute: typeof MediaStationsNameImageOriginalRouteImport
+      parentRoute: typeof MediaStationsNameImageRoute
+    }
+    '/media/incidents/$id/map/original/$version': {
+      id: '/media/incidents/$id/map/original/$version'
+      path: '/original/$version'
+      fullPath: '/media/incidents/$id/map/original/$version'
+      preLoaderRoute: typeof MediaIncidentsIdMapOriginalVersionRouteImport
+      parentRoute: typeof MediaIncidentsIdMapRoute
+    }
   }
 }
 
@@ -353,6 +473,43 @@ const IncidentsRouteWithChildren = IncidentsRoute._addFileChildren(
   IncidentsRouteChildren,
 )
 
+interface MediaIncidentsIdMapRouteChildren {
+  MediaIncidentsIdMapOriginalVersionRoute: typeof MediaIncidentsIdMapOriginalVersionRoute
+}
+
+const MediaIncidentsIdMapRouteChildren: MediaIncidentsIdMapRouteChildren = {
+  MediaIncidentsIdMapOriginalVersionRoute:
+    MediaIncidentsIdMapOriginalVersionRoute,
+}
+
+const MediaIncidentsIdMapRouteWithChildren =
+  MediaIncidentsIdMapRoute._addFileChildren(MediaIncidentsIdMapRouteChildren)
+
+interface MediaStationsNameImageRouteChildren {
+  MediaStationsNameImageOriginalRoute: typeof MediaStationsNameImageOriginalRoute
+}
+
+const MediaStationsNameImageRouteChildren: MediaStationsNameImageRouteChildren =
+  {
+    MediaStationsNameImageOriginalRoute: MediaStationsNameImageOriginalRoute,
+  }
+
+const MediaStationsNameImageRouteWithChildren =
+  MediaStationsNameImageRoute._addFileChildren(
+    MediaStationsNameImageRouteChildren,
+  )
+
+interface MediaTypesCodeImageRouteChildren {
+  MediaTypesCodeImageOriginalRoute: typeof MediaTypesCodeImageOriginalRoute
+}
+
+const MediaTypesCodeImageRouteChildren: MediaTypesCodeImageRouteChildren = {
+  MediaTypesCodeImageOriginalRoute: MediaTypesCodeImageOriginalRoute,
+}
+
+const MediaTypesCodeImageRouteWithChildren =
+  MediaTypesCodeImageRoute._addFileChildren(MediaTypesCodeImageRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   IncidentsRoute: IncidentsRouteWithChildren,
@@ -363,8 +520,11 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapStationsDotxmlRoute: SitemapStationsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
-  ApiSplatRoute: ApiSplatRoute,
-  ApiIndexRoute: ApiIndexRoute,
+  MediaOgRoute: MediaOgRoute,
+  MediaIncidentsIdMapRoute: MediaIncidentsIdMapRouteWithChildren,
+  MediaIncidentsIdOgRoute: MediaIncidentsIdOgRoute,
+  MediaStationsNameImageRoute: MediaStationsNameImageRouteWithChildren,
+  MediaTypesCodeImageRoute: MediaTypesCodeImageRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

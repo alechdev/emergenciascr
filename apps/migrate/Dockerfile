@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.0-alpine AS manifests
+FROM oven/bun:1.4.5-alpine AS manifests
 
 WORKDIR /src
 
@@ -10,7 +10,7 @@ RUN mkdir /manifests \
   && cp package.json bun.lock /manifests/ \
   && find apps packages -mindepth 2 -maxdepth 2 -name package.json -exec cp --parents {} /manifests/ \;
 
-FROM oven/bun:1.4.0-alpine AS deps
+FROM oven/bun:1.4.5-alpine AS deps
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ COPY --from=manifests /manifests ./
 
 RUN bun install --frozen-lockfile --production --ignore-scripts --filter migrate
 
-FROM oven/bun:1.4.0-alpine AS runner
+FROM oven/bun:1.4.5-alpine AS runner
 
 WORKDIR /app
 

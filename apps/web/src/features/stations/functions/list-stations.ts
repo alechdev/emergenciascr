@@ -1,6 +1,5 @@
-import { formatAddress, formatStationName } from "@api/lib/spelling/incident-text";
-import { buildStationImageUrl } from "@api/lib/url-builder";
 import { getStationsList } from "@bomberoscr/db/queries/stations";
+import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -9,6 +8,7 @@ import {
   ONE_MINUTE_SECONDS,
   setServerFnCacheControl
 } from "@/features/shared/server/cache-control";
+import { buildStationImageUrl } from "@/features/shared/server/media-url";
 
 export const stationsListSortFieldSchema = z.enum(["name", "stationKey"]);
 export const stationsListSortDirectionSchema = z.enum(["asc", "desc"]);

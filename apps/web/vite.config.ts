@@ -16,7 +16,6 @@ const config = defineConfig(({ mode }) => {
     base: env.VITE_BASE ?? "/",
     resolve: {
       alias: {
-        "@api": path.resolve(rootDir, "api"),
         "@": path.resolve(rootDir, "src")
       }
     },
@@ -37,8 +36,8 @@ const config = defineConfig(({ mode }) => {
       allowedHosts: true
     },
     ssr: {
-      // Keep Hono + native deps out of Vite's browser optimize pass when SSR-loading /api.
-      external: ["@takumi-rs/core", "pg", "pino", "pino-pretty"]
+      // Keep the native image renderer and Postgres driver out of Vite's browser optimize pass.
+      external: ["@takumi-rs/core", "pg"]
     }
   };
 });

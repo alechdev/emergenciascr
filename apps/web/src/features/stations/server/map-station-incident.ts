@@ -1,17 +1,18 @@
-import { buildIncidentSlug } from "@api/lib/slug";
-import {
-  formatAddress,
-  formatIncidentDetails,
-  getIncidentHeadline
-} from "@api/lib/spelling/incident-text";
-import { buildMapImageUrl } from "@api/lib/url-builder";
 import {
   getFirstValidCoordinatePair,
   resolveIncidentCoordinates,
   toCoordinateNumber
-} from "@api/lib/utils/incidents/coordinates";
-import { getIncidentTitle } from "@api/lib/utils/incidents/formatters";
-import { hasMapCoordinates } from "@api/lib/utils/incidents/map-utils";
+} from "@bomberoscr/lib/incidents/coordinates";
+import { getIncidentTitle } from "@bomberoscr/lib/incidents/formatters";
+import { hasMapCoordinates } from "@bomberoscr/lib/incidents/map-utils";
+import { buildIncidentSlug } from "@bomberoscr/lib/slug";
+import {
+  formatAddress,
+  formatIncidentDetails,
+  getIncidentHeadline
+} from "@bomberoscr/lib/spelling/incident-text";
+
+import { buildMapImageUrl } from "@/features/shared/server/media-url";
 
 import type { StationPageIncident } from "../functions/get-station-page";
 import type { StationIncident } from "../lib/types";

@@ -1,5 +1,3 @@
-import { formatAddress, formatStationName } from "@api/lib/spelling/incident-text";
-import { buildStationImageUrl } from "@api/lib/url-builder";
 import { getIncidents } from "@bomberoscr/db/queries/incidents";
 import {
   getStationByName,
@@ -7,8 +5,10 @@ import {
   getStationIncidentsPerDay,
   getStationVehiclesWithStats
 } from "@bomberoscr/db/queries/stations";
+import { formatAddress, formatStationName } from "@bomberoscr/lib/spelling/incident-text";
 import { createServerFn } from "@tanstack/react-start";
 
+import { buildStationImageUrl } from "@/features/shared/server/media-url";
 import { stationNameInputSchema } from "@/features/stations/lib/types";
 import { mapStationPageIncident } from "@/features/stations/server/map-station-incident";
 

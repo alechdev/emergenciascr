@@ -16,12 +16,19 @@ import type { SQL } from "drizzle-orm";
 
 type StationFilters = {
   q?: string | null;
+  key?: string | null;
   operative?: boolean | null;
   bounds?: {
     north: number;
     south: number;
     east: number;
     west: number;
+  } | null;
+  bbox?: {
+    west: number;
+    south: number;
+    east: number;
+    north: number;
   } | null;
 };
 
@@ -47,6 +54,11 @@ function buildStationWhereClause(filters: StationFilters) {
     conditions.push(eq(stations.isOperative, filters.operative));
   }
 
+  const key = filters.key?.trim();
+  if (key) {
+    conditions.push(eq(sql`lower(${stations.stationKey})`, key.toLowerCase()));
+  }
+
   const searchTerm = filters.q?.trim();
   if (searchTerm) {
     const searchCondition = or(
@@ -58,12 +70,13 @@ function buildStationWhereClause(filters: StationFilters) {
     }
   }
 
-  if (filters.bounds) {
+  const bounds = filters.bounds ?? filters.bbox;
+  if (bounds) {
     const boundsCondition = and(
-      gte(stations.latitude, String(filters.bounds.south)),
-      lte(stations.latitude, String(filters.bounds.north)),
-      gte(stations.longitude, String(filters.bounds.west)),
-      lte(stations.longitude, String(filters.bounds.east))
+      gte(stations.latitude, String(bounds.south)),
+      lte(stations.latitude, String(bounds.north)),
+      gte(stations.longitude, String(bounds.west)),
+      lte(stations.longitude, String(bounds.east))
     );
     if (boundsCondition) {
       conditions.push(boundsCondition);
@@ -79,6 +92,7 @@ export type StationsListParams = {
   page: number;
   sort: string[];
   q?: string | null;
+  key?: string | null;
   operative?: boolean | null;
   bounds?: {
     north: number;
@@ -86,12 +100,18 @@ export type StationsListParams = {
     east: number;
     west: number;
   } | null;
+  bbox?: {
+    west: number;
+    south: number;
+    east: number;
+    north: number;
+  } | null;
 };
 
 export async function getStationsList(params: StationsListParams) {
-  const { limit, page, sort, q, operative, bounds } = params;
+  const { limit, page, sort, q, key, operative, bounds, bbox } = params;
   const offset = (page - 1) * limit;
-  const whereClause = buildStationWhereClause({ q, operative, bounds });
+  const whereClause = buildStationWhereClause({ q, key, operative, bounds, bbox });
 
   const [rows, countRows] = await Promise.all([
     (() => {
@@ -186,6 +206,14 @@ export async function getStationByName({ name }: { name: string }) {
   return (
     (await db.query.stations.findFirst({
       where: eq(sql`UPPER(TRIM(${stations.name}))`, normalizedName)
+    })) ?? null
+  );
+}
+
+export async function getStationById({ id }: { id: number }, database: Database = db) {
+  return (
+    (await database.query.stations.findFirst({
+      where: eq(stations.id, id)
     })) ?? null
   );
 }

@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
   bigint,
@@ -36,19 +36,23 @@ export const stationsRelations = relations(stations, ({ many }) => ({
   dispatchedVehicles: many(dispatchedVehicles)
 }));
 
-export const vehicles = pgTable("vehicles", {
-  id: integer().primaryKey(),
-  // Not unique: SIGAE moves internal numbers between vehicles, and the stored row of the old
-  // holder keeps its number until the next reference sync (or forever, if it was retired).
-  internalNumber: text().notNull(),
-  plate: text().notNull(),
-  stationId: integer()
-    .notNull()
-    .references(() => stations.id),
-  descriptionType: text().notNull(),
-  class: text().notNull(),
-  descriptionOperationalStatus: text().notNull()
-});
+export const vehicles = pgTable(
+  "vehicles",
+  {
+    id: integer().primaryKey(),
+    // Not unique: SIGAE moves internal numbers between vehicles, and the stored row of the old
+    // holder keeps its number until the next reference sync (or forever, if it was retired).
+    internalNumber: text().notNull(),
+    plate: text().notNull(),
+    stationId: integer()
+      .notNull()
+      .references(() => stations.id),
+    descriptionType: text().notNull(),
+    class: text().notNull(),
+    descriptionOperationalStatus: text().notNull()
+  },
+  (table) => [index("vehicles_station_id_idx").on(table.stationId)]
+);
 
 /**
  * Where each vehicle was assigned and in what operational state, over time (spec section
@@ -81,36 +85,51 @@ export const vehicleDisponibility = pgTable("vehicle_disponibility", {
   description: text().notNull()
 });
 
-export const dispatchedVehicles = pgTable("dispatched_vehicles", {
-  id: integer().primaryKey(),
-  vehicleId: integer().references(() => vehicles.id),
-  incidentId: integer()
-    .notNull()
-    .references(() => incidents.id),
-  stationId: integer()
-    .notNull()
-    .references(() => stations.id),
-  /** Unit label from SIGAE, kept for units whose `vehicleId` is unknown. */
-  vehicleInternalNumber: text(),
-  /** `NULL` when SIGAE has no time yet (its `0001-01-01T00:00:00` placeholder). */
-  dispatchedTime: timestamptz(),
-  arrivalTime: timestamptz(),
-  departureTime: timestamptz(),
-  baseReturnTime: timestamptz(),
-  attentionOnFoot: boolean().default(false)
-});
+export const dispatchedVehicles = pgTable(
+  "dispatched_vehicles",
+  {
+    id: integer().primaryKey(),
+    vehicleId: integer().references(() => vehicles.id),
+    incidentId: integer()
+      .notNull()
+      .references(() => incidents.id),
+    stationId: integer()
+      .notNull()
+      .references(() => stations.id),
+    /** Unit label from SIGAE, kept for units whose `vehicleId` is unknown. */
+    vehicleInternalNumber: text(),
+    /** `NULL` when SIGAE has no time yet (its `0001-01-01T00:00:00` placeholder). */
+    dispatchedTime: timestamptz(),
+    arrivalTime: timestamptz(),
+    departureTime: timestamptz(),
+    baseReturnTime: timestamptz(),
+    attentionOnFoot: boolean().default(false)
+  },
+  (table) => [
+    index("dispatched_vehicles_incident_id_idx").on(table.incidentId),
+    index("dispatched_vehicles_station_id_idx").on(table.stationId),
+    index("dispatched_vehicles_vehicle_id_idx").on(table.vehicleId)
+  ]
+);
 
-export const dispatchedStations = pgTable("dispatched_stations", {
-  id: integer().primaryKey(),
-  stationId: integer()
-    .notNull()
-    .references(() => stations.id),
-  incidentId: integer()
-    .notNull()
-    .references(() => incidents.id),
-  serviceTypeId: integer(),
-  attentionOnFoot: boolean().notNull()
-});
+export const dispatchedStations = pgTable(
+  "dispatched_stations",
+  {
+    id: integer().primaryKey(),
+    stationId: integer()
+      .notNull()
+      .references(() => stations.id),
+    incidentId: integer()
+      .notNull()
+      .references(() => incidents.id),
+    serviceTypeId: integer(),
+    attentionOnFoot: boolean().notNull()
+  },
+  (table) => [
+    index("dispatched_stations_incident_id_idx").on(table.incidentId),
+    index("dispatched_stations_station_id_idx").on(table.stationId)
+  ]
+);
 
 export const incidentTypes = pgTable("incident_types", {
   id: integer("id").primaryKey(),
@@ -154,7 +173,11 @@ export const incidents = pgTable(
     modifiedAt: timestamptz().notNull().defaultNow()
   },
   (table) => [
-    index("incidents_latitude_idx").on(table.latitude),
+    index("incidents_incident_timestamp_idx").on(table.incidentTimestamp),
+    index("incidents_open_idx")
+      .on(table.isOpen)
+      .where(sql`${table.isOpen} = true`),
+    index("incidents_responsible_station_idx").on(table.responsibleStation),
     index("incidents_longitude_idx").on(table.longitude),
     index("incidents_latitude_longitude_idx").on(table.latitude, table.longitude)
   ]

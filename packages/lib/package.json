@@ -10,10 +10,19 @@
     "./incidents-search": "./src/incidents-search.ts",
     "./incident-indexability": "./src/incident-indexability.ts",
     "./missing-date": "./src/missing-date.ts",
-    "./costa-rica-time": "./src/costa-rica-time.ts"
+    "./costa-rica-time": "./src/costa-rica-time.ts",
+    "./slug": "./src/slug.ts",
+    "./spelling/incident-text": "./src/spelling/incident-text.ts",
+    "./incidents/coordinates": "./src/incidents/coordinates.ts",
+    "./incidents/formatters": "./src/incidents/formatters.ts",
+    "./incidents/map-utils": "./src/incidents/map-utils.ts",
+    "./incidents/response-times": "./src/incidents/response-times.ts",
+    "./incidents/stations": "./src/incidents/stations.ts",
+    "./incidents/timeline": "./src/incidents/timeline.ts"
   },
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "vitest run"
   },
   "dependencies": {
     "winston": "^3.17.0",
@@ -21,6 +30,7 @@
   },
   "devDependencies": {
     "@bomberoscr/typescript-config": "workspace:*",
-    "@typescript/native-preview": "^7.0.0-dev.20260127.1"
+    "@typescript/native-preview": "^7.0.0-dev.20260127.1",
+    "vitest": "4.0.18"
   }
 }

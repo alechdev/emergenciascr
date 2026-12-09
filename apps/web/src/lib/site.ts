@@ -8,4 +8,4 @@ export const SITE_URL = normalizeBaseUrl(import.meta.env.VITE_SITE_URL || DEFAUL
 
 export const SERVER_URL = normalizeBaseUrl(import.meta.env.VITE_SERVER_URL || `${SITE_URL}/api`);
 
-export const STATIC_OG_IMAGE_URL = `${SERVER_URL}/og`;
+export const STATIC_OG_IMAGE_URL = `${SITE_URL}/media/og`;

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const SHARED_MODULE = "packages/lib/src/costa-rica-time.ts";
-const SOURCE_DIRS = ["apps/web/src", "apps/web/api", "packages/db/src", "packages/lib/src"];
+const SOURCE_DIRS = ["apps/web/src", "apps/api/src", "packages/db/src", "packages/lib/src"];
 
 // These format in the runtime's zone unless given one; everything goes through the shared module.
 const ZONE_DEPENDENT_FORMATTING = /\.toLocale(?:Date|Time)String\(|\bIntl\.DateTimeFormat\(/;

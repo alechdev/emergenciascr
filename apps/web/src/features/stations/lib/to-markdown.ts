@@ -113,7 +113,7 @@ export function stationPageToMarkdown(page: StationPageData): string {
   const links = [
     `- Página: ${url}`,
     `- JSON: ${SITE_URL}/api/stations/${encodeURIComponent(station.name)}`,
-    `- Imagen: ${station.imageUrl}`,
+    `- Imagen: ${SITE_URL}${station.imageUrl}`,
     `- Incidentes de esta estación: ${SITE_URL}/incidentes?stations=${station.id}`
   ];
 

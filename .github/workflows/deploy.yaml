@@ -1,16 +1,20 @@
 name: Deploy
 
 # Builds the images and deploys them to the server. A push to main deploys an app when its
-# version changes (apps/web/package.json, apps/sync-v2/package.json); a manual run deploys the
-# apps it selects. Every deploy also builds the migrate image, which the server's deploy hooks
-# run before starting the new release: a failed migration stops the deploy. This run only sees
-# that failure when the hooks wait for the deploy script and answer with its status
-# (`include-command-output-in-response` and `-on-error` in the server's hooks.yaml).
+# version changes (apps/web/package.json, apps/api/package.json, apps/sync-v2/package.json); a
+# manual run deploys the apps it selects. Every deploy also builds the migrate image, which the
+# server's deploy hooks run before starting the new release: a failed migration stops the
+# deploy. This run only sees that failure when the hooks wait for the deploy script and answer
+# with its status (`include-command-output-in-response` and `-on-error` in the server's hooks.yaml).
 on:
   workflow_dispatch:
     inputs:
       web:
         description: Deploy the web app
+        type: boolean
+        default: false
+      api:
+        description: Deploy the api
         type: boolean
         default: false
       sync_v2:
@@ -21,6 +25,7 @@ on:
     branches: ["main"]
     paths:
       - "apps/web/package.json"
+      - "apps/api/package.json"
       - "apps/sync-v2/package.json"
 
 permissions:
@@ -32,6 +37,8 @@ jobs:
     outputs:
       web: ${{ steps.pick.outputs.web }}
       web_version: ${{ steps.pick.outputs.web_version }}
+      api: ${{ steps.pick.outputs.api }}
+      api_version: ${{ steps.pick.outputs.api_version }}
       sync_v2: ${{ steps.pick.outputs.sync_v2 }}
       sync_v2_version: ${{ steps.pick.outputs.sync_v2_version }}
     steps:
@@ -43,9 +50,11 @@ jobs:
           REF: ${{ github.ref }}
           BEFORE: ${{ github.event.before }}
           INPUT_WEB: ${{ inputs.web }}
+          INPUT_API: ${{ inputs.api }}
           INPUT_SYNC_V2: ${{ inputs.sync_v2 }}
         run: |
           echo "web_version=$(jq -r .version apps/web/package.json)" >> "$GITHUB_OUTPUT"
+          echo "api_version=$(jq -r .version apps/api/package.json)" >> "$GITHUB_OUTPUT"
           echo "sync_v2_version=$(jq -r .version apps/sync-v2/package.json)" >> "$GITHUB_OUTPUT"
           if [ "$EVENT" = "workflow_dispatch" ]; then
             # The server deploys the "latest" tags, which only main may move.
@@ -53,19 +62,21 @@ jobs:
               echo "::error::Deploys only run from main, not $REF."
               exit 1
             fi
-            if [ "$INPUT_WEB" != "true" ] && [ "$INPUT_SYNC_V2" != "true" ]; then
+            if [ "$INPUT_WEB" != "true" ] && [ "$INPUT_API" != "true" ] && [ "$INPUT_SYNC_V2" != "true" ]; then
               echo "::error::Select at least one app to deploy."
               exit 1
             fi
             echo "web=$INPUT_WEB" >> "$GITHUB_OUTPUT"
+            echo "api=$INPUT_API" >> "$GITHUB_OUTPUT"
             echo "sync_v2=$INPUT_SYNC_V2" >> "$GITHUB_OUTPUT"
           else
             .github/scripts/version-changed.sh web apps/web/package.json "$BEFORE"
+            .github/scripts/version-changed.sh api apps/api/package.json "$BEFORE"
             .github/scripts/version-changed.sh sync_v2 apps/sync-v2/package.json "$BEFORE"
           fi
   deploy:
     needs: changes
-    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.sync_v2 == 'true'
+    if: needs.changes.outputs.web == 'true' || needs.changes.outputs.api == 'true' || needs.changes.outputs.sync_v2 == 'true'
     # One deploy at a time: the server pulls mutable "latest" tags, so an older run finishing
     # last would deploy older code or older migrations. Scoped to this job so a run that
     # deploys nothing can't displace a pending deploy. GitHub keeps one pending job per group:
@@ -81,10 +92,12 @@ jobs:
       id-token: write
     env:
       DEPLOY_WEB: ${{ needs.changes.outputs.web }}
+      DEPLOY_API: ${{ needs.changes.outputs.api }}
       DEPLOY_SYNC_V2: ${{ needs.changes.outputs.sync_v2 }}
       # v1's image is emergenciascr/sync; sync-v2 gets its own so v1's stays for a rollback.
       MIGRATE_IMAGE: emergenciascr/migrate
       FRONTEND_IMAGE: emergenciascr/frontend
+      API_IMAGE: emergenciascr/api
       SYNC_V2_IMAGE: emergenciascr/sync-v2
     steps:
       - uses: actions/checkout@v4
@@ -160,6 +173,27 @@ jobs:
           tags: ${{ steps.web-meta.outputs.tags }}
           labels: ${{ steps.web-meta.outputs.labels }}
 
+      - name: Extract api image metadata
+        id: api-meta
+        if: env.DEPLOY_API == 'true'
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.REGISTRY }}/${{ env.API_IMAGE }}
+          tags: |
+            type=raw,value=latest
+            type=raw,value=${{ needs.changes.outputs.api_version }}
+            type=sha
+      - name: Build and push the api image
+        if: env.DEPLOY_API == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./apps/api/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.api-meta.outputs.tags }}
+          labels: ${{ steps.api-meta.outputs.labels }}
+
       - name: Extract sync-v2 image metadata
         id: sync-v2-meta
         if: env.DEPLOY_SYNC_V2 == 'true'
@@ -190,6 +224,13 @@ jobs:
         run: |
           curl --fail-with-body -sS --max-time 900 -X POST \
             "$DEPLOY_WEBHOOK_BASE_URL/hooks/emergenciascr-frontend"
+      - name: Deploy api
+        if: env.DEPLOY_API == 'true'
+        env:
+          DEPLOY_WEBHOOK_BASE_URL: ${{ secrets.DEPLOY_WEBHOOK_BASE_URL }}
+        run: |
+          curl --fail-with-body -sS --max-time 900 -X POST \
+            "$DEPLOY_WEBHOOK_BASE_URL/hooks/emergenciascr-api"
       - name: Deploy sync-v2
         if: env.DEPLOY_SYNC_V2 == 'true'
         env:

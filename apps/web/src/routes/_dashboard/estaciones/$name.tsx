@@ -146,7 +146,7 @@ function EstacionDetailPage() {
     email: station.email,
     latitude: station.latitude,
     longitude: station.longitude,
-    imageUrl: station.imageUrl,
+    imageUrl: `${SITE_URL}${station.imageUrl}`,
     isOperative: station.isOperative
   });
 

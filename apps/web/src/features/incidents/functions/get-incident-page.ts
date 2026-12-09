@@ -1,4 +1,14 @@
-import { buildIncidentSlug } from "@api/lib/slug";
+import { getIncidentById } from "@bomberoscr/db/queries/incidents";
+import {
+  getFirstValidCoordinatePair,
+  resolveIncidentCoordinates,
+  toCoordinateNumber
+} from "@bomberoscr/lib/incidents/coordinates";
+import { getIncidentTitle, toIsoStringOrNull } from "@bomberoscr/lib/incidents/formatters";
+import { buildIncidentResponseTimes } from "@bomberoscr/lib/incidents/response-times";
+import { buildDispatchedStationsSummary } from "@bomberoscr/lib/incidents/stations";
+import { buildTimelineEvents } from "@bomberoscr/lib/incidents/timeline";
+import { buildIncidentSlug } from "@bomberoscr/lib/slug";
 import {
   formatAddress,
   formatCantonName,
@@ -7,21 +17,12 @@ import {
   formatStationName,
   formatTypeName,
   getIncidentHeadline
-} from "@api/lib/spelling/incident-text";
-import { buildMapImageUrl, buildStationImageUrl } from "@api/lib/url-builder";
-import {
-  getFirstValidCoordinatePair,
-  resolveIncidentCoordinates,
-  toCoordinateNumber
-} from "@api/lib/utils/incidents/coordinates";
-import { getIncidentTitle, toIsoStringOrNull } from "@api/lib/utils/incidents/formatters";
-import { buildIncidentResponseTimes } from "@api/lib/utils/incidents/response-times";
-import { buildDispatchedStationsSummary } from "@api/lib/utils/incidents/stations";
-import { getIncidentStatistics } from "@api/lib/utils/incidents/statistics";
-import { buildTimelineEvents } from "@api/lib/utils/incidents/timeline";
-import { getIncidentById } from "@bomberoscr/db/queries/incidents";
+} from "@bomberoscr/lib/spelling/incident-text";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+
+import { getIncidentStatistics } from "@/features/incidents/server/statistics";
+import { buildMapImageUrl, buildStationImageUrl } from "@/features/shared/server/media-url";
 
 type IncidentPageTypeNames = {
   dispatchTypeName: string | null;

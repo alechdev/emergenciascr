@@ -1,9 +1,8 @@
-import { formatStationName } from "@api/lib/spelling/incident-text";
-import { buildStationImageUrl } from "@api/lib/url-builder";
 import {
   getStationCollaborations as getStationCollaborationsData,
   getStationIdByName
 } from "@bomberoscr/db/queries/stations";
+import { formatStationName } from "@bomberoscr/lib/spelling/incident-text";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 
@@ -11,6 +10,7 @@ import {
   ONE_MINUTE_SECONDS,
   setServerFnCacheControl
 } from "@/features/shared/server/cache-control";
+import { buildStationImageUrl } from "@/features/shared/server/media-url";
 import { stationNameInputSchema } from "@/features/stations/lib/types";
 
 import type { StationNameInput } from "@/features/stations/lib/types";

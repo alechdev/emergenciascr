@@ -186,7 +186,7 @@ export function incidentPageToMarkdown(page: IncidentPageData, now = new Date())
   const links = [
     `- Página: ${url}`,
     `- JSON: ${SITE_URL}/api/incidents/${incident.id}`,
-    incident.mapImageUrl ? `- Mapa: ${incident.mapImageUrl}` : null,
+    incident.mapImageUrl ? `- Mapa: ${SITE_URL}${incident.mapImageUrl}` : null,
     ...sortedStations(page.stations).map(
       (station) => `- Estación ${station.displayName}: ${stationUrl(station.name)}`
     )

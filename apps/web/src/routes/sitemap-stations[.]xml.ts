@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { proxyInternalSitemap } from "@/lib/sitemap-proxy";
+import { buildSitemapStationsResponse } from "@/features/shared/server/sitemap";
 
 export const Route = createFileRoute("/sitemap-stations.xml")({
   server: {
     handlers: {
-      GET: async () => proxyInternalSitemap("stations.xml")
+      GET: () => buildSitemapStationsResponse()
     }
   }
 });

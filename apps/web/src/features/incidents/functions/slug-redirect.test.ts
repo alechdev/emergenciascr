@@ -1,4 +1,4 @@
-import { buildIncidentSlug } from "@api/lib/slug";
+import { buildIncidentSlug } from "@bomberoscr/lib/slug";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";

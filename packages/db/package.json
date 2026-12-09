@@ -9,6 +9,7 @@
     "./schema": "./src/schema.ts",
     "./migrate": "./src/migrate.ts",
     "./queries/incidents": "./src/queries/incidents.ts",
+    "./queries/incidents-v1": "./src/queries/incidents-v1.ts",
     "./queries/stations": "./src/queries/stations.ts",
     "./queries/stats": "./src/queries/stats.ts",
     "./queries/incidentsTable": "./src/queries/incidentsTable.ts",

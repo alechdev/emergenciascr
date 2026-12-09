@@ -8,8 +8,9 @@
     "setup": ".agents/setup",
     "dev": "bun run --cwd apps/web dev",
     "dev:web": "bun run --cwd apps/web dev",
+    "dev:api": "bun run --cwd apps/api dev",
     "dev:sync": "bun run --cwd apps/sync-v2 dev",
-    "dev:all": "concurrently --names web,sync --prefix-colors auto \"bun run --cwd apps/web dev\" \"bun run --cwd apps/sync-v2 dev\"",
+    "dev:all": "concurrently --names web,api,sync --prefix-colors auto \"bun run --cwd apps/web dev\" \"bun run --cwd apps/api dev\" \"bun run --cwd apps/sync-v2 dev\"",
     "dev:seeded": "bun run --cwd packages/db dev:web",
     "dev:fake": "bun run --cwd packages/db seed:live",
     "dev:local": "concurrently --names web,fake --prefix-colors auto \"bun run --cwd packages/db dev:web\" \"bun run --cwd packages/db seed:live\"",
@@ -19,6 +20,7 @@
     "lint:safefix": "bun run --cwd apps/web lint:fix",
     "lint:next": "next lint",
     "typecheck:web": "bun run --cwd apps/web typecheck",
+    "typecheck:api": "bun run --cwd apps/api typecheck",
     "format:check": "bun run --cwd apps/web format:check",
     "format": "bun run --cwd apps/web format",
     "test:integration": "scripts/test-integration.sh",
@@ -39,5 +41,5 @@
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
-  "packageManager": "bun@1.4.0"
+  "packageManager": "bun@1.4.5"
 }

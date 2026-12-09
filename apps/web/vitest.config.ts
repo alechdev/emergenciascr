@@ -8,12 +8,11 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      "@api": path.resolve(rootDir, "api"),
       "@": path.resolve(rootDir, "src")
     }
   },
   test: {
     environment: "node",
-    include: ["api/**/*.test.{ts,tsx}", "src/**/*.test.{ts,tsx}"]
+    include: ["src/**/*.test.{ts,tsx}"]
   }
 });

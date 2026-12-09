@@ -108,7 +108,7 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
 
     const titleWithLocation = incident.headline;
     const fullUrl = `${SITE_URL}/incidentes/${incident.slug}`;
-    const ogImageUrl = `${SITE_URL}/api/incidents/${incident.id}/og`;
+    const ogImageUrl = `${SITE_URL}/media/incidents/${incident.id}/og`;
 
     return {
       meta: [

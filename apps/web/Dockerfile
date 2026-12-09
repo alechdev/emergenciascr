@@ -23,12 +23,13 @@ RUN apk add --no-cache jq && \
   printf '%s\n' \
   '{' \
   '  "private": true,' \
-  '  "workspaces": ["apps/web", "packages/db", "packages/lib"],' \
+  '  "workspaces": ["apps/web", "packages/db", "packages/lib", "packages/otel"],' \
   '  "packageManager": "bun@1.4.5"' \
   '}' > /tmp/root.package.json \
   && jq 'del(.devDependencies)' apps/web/package.json > /tmp/web.package.json \
   && jq 'del(.devDependencies)' packages/db/package.json > /tmp/db.package.json \
-  && jq 'del(.devDependencies)' packages/lib/package.json > /tmp/lib.package.json
+  && jq 'del(.devDependencies)' packages/lib/package.json > /tmp/lib.package.json \
+  && jq 'del(.devDependencies)' packages/otel/package.json > /tmp/otel.package.json
 
 FROM oven/bun:1.4.5-alpine AS runner
 
@@ -43,11 +44,13 @@ COPY --from=build /tmp/root.package.json ./package.json
 COPY --from=build /tmp/web.package.json ./apps/web/package.json
 COPY --from=build /tmp/db.package.json ./packages/db/package.json
 COPY --from=build /tmp/lib.package.json ./packages/lib/package.json
+COPY --from=build /tmp/otel.package.json ./packages/otel/package.json
 
 # Runtime sources must be present BEFORE install so workspace links land correctly.
 # Do not copy package trees after install — that wipes bun's node_modules symlinks.
 COPY --from=build /app/packages/db/src ./packages/db/src
 COPY --from=build /app/packages/lib/src ./packages/lib/src
+COPY --from=build /app/packages/otel/src ./packages/otel/src
 COPY --from=build /app/apps/web/dist ./apps/web/dist
 COPY --from=build /app/apps/web/server.ts ./apps/web/server.ts
 COPY --from=build /app/apps/web/public ./apps/web/public
@@ -55,6 +58,7 @@ COPY --from=build /app/apps/web/tsconfig.json ./apps/web/tsconfig.json
 
 RUN bun install --production --ignore-scripts \
   && bun --cwd apps/web -e 'import "drizzle-orm/node-postgres"; import "pg"; console.log("web deps ok")' \
+  && bun --cwd apps/web -e 'import "@opentelemetry/api"; import "@emergenciascr/otel/sdk"; import "@emergenciascr/otel/http"; import "@emergenciascr/otel/pg"; import "@emergenciascr/otel/span"; console.log("web otel ok")' \
   && bun --cwd packages/db -e 'import "drizzle-orm/node-postgres"; console.log("db deps ok")'
 
 WORKDIR /app/apps/web

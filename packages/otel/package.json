@@ -1,0 +1,32 @@
+{
+  "name": "@emergenciascr/otel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./sdk": "./src/sdk.ts",
+    "./http": "./src/http.ts",
+    "./pg": "./src/pg.ts",
+    "./span": "./src/span.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/context-async-hooks": "2.1.0",
+    "@opentelemetry/core": "2.1.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.205.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.205.0",
+    "@opentelemetry/resources": "2.1.0",
+    "@opentelemetry/sdk-metrics": "2.1.0",
+    "@opentelemetry/sdk-trace-base": "2.1.0",
+    "@opentelemetry/semantic-conventions": "^1.39.0"
+  },
+  "devDependencies": {
+    "@emergenciascr/typescript-config": "workspace:*",
+    "@types/node": "^20.19.1",
+    "@typescript/native-preview": "^7.0.0-dev.20260127.1",
+    "vitest": "4.0.18"
+  }
+}

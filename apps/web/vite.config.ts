@@ -36,8 +36,13 @@ const config = defineConfig(({ mode }) => {
       allowedHosts: true
     },
     ssr: {
-      // Keep the native image renderer and Postgres driver out of Vite's browser optimize pass.
-      external: ["@takumi-rs/core", "pg"]
+      // Keep the native image renderer, Postgres driver and OpenTelemetry out of Vite's
+      // browser optimize pass. Externalizing OTel makes server.ts and dist/server/server.js
+      // share the same global providers and AsyncLocalStorage context.
+      external: ["@takumi-rs/core", "pg", "@opentelemetry/api", "@emergenciascr/otel"],
+      // These only resolve from @emergenciascr/otel's node_modules, so bundle them into the
+      // server output instead of leaving bare imports the runtime image cannot resolve.
+      noExternal: ["@opentelemetry/core", "@opentelemetry/semantic-conventions"]
     }
   };
 });

@@ -1,6 +1,10 @@
+import { instrumentPgPool, type QueryablePool } from "@emergenciascr/otel/pg";
+import { initOtel } from "@emergenciascr/otel/sdk";
 import { extname, join, normalize, sep } from "node:path";
+import { Pool } from "pg";
 
 import startServer from "./dist/server/server.js";
+import packageJson from "./package.json";
 
 const BASE_PATH = "";
 const PORT = Number(process.env.PORT ?? 3000);
@@ -19,6 +23,17 @@ const startFetch =
 
 if (!startFetch) {
   throw new Error("Missing fetch handler in dist/server/server.js");
+}
+
+const otel = initOtel({
+  serviceName: process.env.OTEL_SERVICE_NAME || "emergenciascr-web",
+  serviceVersion: packageJson.version,
+  environment: process.env.NODE_ENV || "development",
+  endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT
+});
+
+if (otel.tracer) {
+  instrumentPgPool(Pool.prototype as unknown as QueryablePool, otel.tracer);
 }
 
 const clientRoot = normalize(join(import.meta.dir, "dist", "client"));
@@ -73,12 +88,13 @@ function resolveStaticFilePath(pathname: string): string | null {
   return filePath;
 }
 
-Bun.serve({
+const server = Bun.serve({
   port: PORT,
   async fetch(request) {
     const normalizedRequest = normalizeBasePathRequest(request);
     const url = new URL(normalizedRequest.url);
 
+    // Static assets are served before TanStack Start, so they never create spans.
     const staticFilePath = resolveStaticFilePath(url.pathname);
 
     if (staticFilePath) {
@@ -117,3 +133,23 @@ Bun.serve({
 });
 
 console.log(`web listening on http://0.0.0.0:${PORT}`);
+
+let shuttingDown = false;
+
+async function shutdown(signal: string): Promise<void> {
+  if (shuttingDown) return;
+  shuttingDown = true;
+
+  try {
+    await server.stop();
+    await otel.shutdown();
+    console.log(`web stopped (${signal})`);
+    process.exit(0);
+  } catch (error) {
+    console.error("Unhandled frontend shutdown error", { signal, error });
+    process.exit(1);
+  }
+}
+
+process.on("SIGTERM", () => void shutdown("SIGTERM"));
+process.on("SIGINT", () => void shutdown("SIGINT"));

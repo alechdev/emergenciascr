@@ -32,14 +32,16 @@ COPY --from=deps /app/package.json ./package.json
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages/db ./packages/db
 COPY --from=deps /app/packages/lib ./packages/lib
+COPY --from=deps /app/packages/otel ./packages/otel
 COPY --from=deps /app/apps/api ./apps/api
 COPY packages/db/src ./packages/db/src
 COPY packages/lib/src ./packages/lib/src
+COPY packages/otel/src ./packages/otel/src
 COPY apps/api/src ./apps/api/src
 
 WORKDIR /app/apps/api
 
-RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@emergenciascr/db/queries/incidents", "@opentelemetry/api", "@opentelemetry/context-async-hooks", "@opentelemetry/core", "@opentelemetry/sdk-trace-base", "@opentelemetry/exporter-trace-otlp-http", "@opentelemetry/sdk-metrics", "@opentelemetry/exporter-metrics-otlp-http", "@opentelemetry/resources", "@opentelemetry/semantic-conventions/incubating", "zod"]) await import(name); console.log("api deps ok")' \
+RUN DRIZZLE_POSTGRES_URL=postgresql://build:build@127.0.0.1:5432/build bun -e 'for (const name of ["@emergenciascr/db/queries/incidents", "@opentelemetry/api", "@emergenciascr/otel/sdk", "@emergenciascr/otel/http", "@emergenciascr/otel/pg", "@emergenciascr/otel/span", "zod"]) await import(name); console.log("api deps ok")' \
   && test ! -e .env
 
 USER bun

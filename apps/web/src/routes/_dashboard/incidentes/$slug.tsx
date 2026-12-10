@@ -21,6 +21,10 @@ import {
 } from "@/features/incidents/components/details/vehicle-response-times";
 import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";
 import { incidentPageToMarkdown } from "@/features/incidents/lib/to-markdown";
+import {
+  MobileHeaderShareButton,
+  MobilePageHeader
+} from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
 import { buildIncidentDescription } from "@/lib/incident-description";
@@ -181,6 +185,11 @@ function IncidenteDetailPage() {
   return (
     <>
       <JsonLdScript data={jsonLd} />
+      <MobilePageHeader
+        backTo="/incidentes"
+        title={incident.headline}
+        trailing={<MobileHeaderShareButton title={incident.headline} />}
+      />
       <article className={pageClassName}>
         <IncidentHeader />
         <div className={columnClassName}>

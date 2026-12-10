@@ -11,6 +11,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { useEffect, useMemo, useState } from "react";
 
 import { Header } from "@/features/shared/layout/header";
+import { MobileTabBar } from "@/features/shared/layout/mobile-tab-bar";
 import { STATIC_OG_IMAGE_URL } from "@/lib/site";
 import { getStoredTheme, storeTheme, ThemeContext, type Theme } from "@/lib/theme";
 
@@ -137,6 +138,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <ThemeContext value={themeContext}>
           <Header />
           <main>{children}</main>
+          <MobileTabBar />
         </ThemeContext>
         <TanStackDevtools
           config={{

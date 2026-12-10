@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_incidents")({
 
 function MapLayout() {
   return (
-    <div className="max-md:pt-0 md:pt-(--app-header-height)">
+    <div className="sm:pt-(--app-header-height)">
       <Outlet />
     </div>
   );

@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
+import { MobilePageHeader } from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { Button } from "@/features/shared/ui/button";
 import { Input } from "@/features/shared/ui/input";
@@ -198,7 +199,8 @@ function Page() {
   const showEmptyState = !isPending && !isPlaceholderData && stations.length === 0;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 pt-2 sm:pt-0">
+      <MobilePageHeader title="Estaciones" />
       <JsonLdScript
         data={buildCollectionPageJsonLd({
           name: title,

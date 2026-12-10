@@ -1,10 +1,11 @@
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import z from "zod";
 
 import { IncidentsFeedRows } from "@/features/incidents/components/incidents-feed-rows";
-import { IncidentsMap, type MapViewportPadding } from "@/features/incidents/components/map";
+import { IncidentsMap } from "@/features/incidents/components/map";
 import {
   MobileBottomSheet,
   type SheetSnap
@@ -14,6 +15,11 @@ import {
   IncidentsSearchInput,
   IncidentsSummaryBar
 } from "@/features/incidents/components/search/apple-maps-controls";
+import {
+  SelectedIncidentBody,
+  SelectedIncidentCard,
+  SelectedIncidentHeader
+} from "@/features/incidents/components/selected-incident-card";
 import { filterStationsQueryOptions } from "@/features/incidents/functions/list-filter-stations";
 import { incidentTypesQueryOptions } from "@/features/incidents/functions/list-incident-types";
 import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
@@ -25,6 +31,8 @@ import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
+
+import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
 
 const title = "Incidentes — Emergencias CR";
 const description =
@@ -89,23 +97,75 @@ function IncidentesPage() {
   const isMobile = useIsMobile();
 
   const [hoveredIncidentId, setHoveredIncidentId] = useState<number | null>(null);
+  const [selectedIncident, setSelectedIncident] = useState<IncidentListItem | null>(null);
+  const [placeDrawerIncident, setPlaceDrawerIncident] = useState<IncidentListItem | null>(null);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobileSnap, setMobileSnap] = useState<SheetSnap>("half");
+  const [placeSnap, setPlaceSnap] = useState<SheetSnap>("half");
+  const snapBeforeSearchRef = useRef<SheetSnap>("half");
+  const placeOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Keep map camera centered in the visible portion of the canvas
-  const viewportPadding = useMemo<MapViewportPadding>(() => {
-    if (isMobile) {
-      const bottom = mobileSnap === "peek" ? 160 : mobileSnap === "half" ? 420 : 160;
-      return { top: 24, right: 16, bottom, left: 16 };
-    }
-
-    return {
-      top: 24,
-      right: 24,
-      bottom: 24,
-      left: desktopPanelOpen ? 424 : 24
+  useEffect(() => {
+    return () => {
+      if (placeOpenTimerRef.current) clearTimeout(placeOpenTimerRef.current);
     };
-  }, [isMobile, mobileSnap, desktopPanelOpen]);
+  }, []);
+
+  const handleClosePlaceCard = useCallback(() => {
+    if (placeOpenTimerRef.current) {
+      clearTimeout(placeOpenTimerRef.current);
+      placeOpenTimerRef.current = null;
+    }
+    setSelectedIncident(null);
+    setPlaceDrawerIncident(null);
+  }, []);
+
+  const handleSelectIncident = useCallback(
+    (incident: IncidentListItem | null) => {
+      if (placeOpenTimerRef.current) {
+        clearTimeout(placeOpenTimerRef.current);
+        placeOpenTimerRef.current = null;
+      }
+
+      setSelectedIncident(incident);
+
+      if (!incident) {
+        setPlaceDrawerIncident(null);
+        return;
+      }
+
+      if (!isMobile) {
+        setPlaceDrawerIncident(incident);
+        setDesktopPanelOpen(true);
+        return;
+      }
+
+      // On mobile: reset base drawer to medium (half) first; once it settles, slide the Place Card up from the bottom
+      setPlaceSnap("half");
+      if (mobileSnap !== "half") {
+        setPlaceDrawerIncident(null);
+        setMobileSnap("half");
+        placeOpenTimerRef.current = setTimeout(() => {
+          setPlaceDrawerIncident(incident);
+          placeOpenTimerRef.current = null;
+        }, 230);
+      } else {
+        setPlaceDrawerIncident(incident);
+      }
+    },
+    [isMobile, mobileSnap]
+  );
+
+  // Panning the map collapses both drawers to peek only when an incident Place Card is open
+  const handleMapInteract = useCallback(() => {
+    if (!isMobile || !placeDrawerIncident) return;
+    if (placeSnap !== "peek") {
+      setPlaceSnap("peek");
+    }
+    if (mobileSnap !== "peek") {
+      setMobileSnap("peek");
+    }
+  }, [isMobile, placeDrawerIncident, placeSnap, mobileSnap]);
 
   return (
     <div className="relative h-dvh w-full overflow-hidden sm:h-[calc(100dvh-var(--app-header-height))]">
@@ -121,7 +181,9 @@ function IncidentesPage() {
       <div className="absolute inset-0">
         <IncidentsMap
           highlightedIncidentId={hoveredIncidentId}
-          viewportPadding={viewportPadding}
+          selectedIncident={selectedIncident}
+          onSelectIncident={handleSelectIncident}
+          onMapInteract={handleMapInteract}
         />
       </div>
 
@@ -130,45 +192,56 @@ function IncidentesPage() {
         <aside
           aria-label="Buscar y filtrar incidentes"
           className="absolute top-4 bottom-4 left-4 z-20 hidden w-[25rem] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 sm:flex">
-          <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
-            <div className="flex items-center gap-2">
-              <IncidentsSearchInput
-                stations={stations}
-                incidentTypes={incidentTypes}
-                className="min-w-0 flex-1"
+          {selectedIncident ? (
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <SelectedIncidentCard
+                incident={selectedIncident}
+                onClose={handleClosePlaceCard}
               />
-              <button
-                type="button"
-                onClick={() => setDesktopPanelOpen(false)}
-                aria-label="Ocultar panel de incidentes"
-                title="Ocultar panel"
-                className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/70 bg-card bg-linear-to-b from-white/[0.05] to-transparent text-muted-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 hover:text-foreground active:shadow-(--shadow-tactile-pressed)">
-                <SidebarSimpleIcon className="size-4" />
-              </button>
             </div>
+          ) : (
+            <>
+              <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
+                <div className="flex items-center gap-2">
+                  <IncidentsSearchInput
+                    stations={stations}
+                    incidentTypes={incidentTypes}
+                    className="min-w-0 flex-1"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setDesktopPanelOpen(false)}
+                    aria-label="Ocultar panel de incidentes"
+                    title="Ocultar panel"
+                    className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/70 bg-card bg-linear-to-b from-white/[0.05] to-transparent text-muted-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 hover:text-foreground active:shadow-(--shadow-tactile-pressed)">
+                    <SidebarSimpleIcon className="size-4" />
+                  </button>
+                </div>
 
-            <IncidentsQuickChips
-              stations={stations}
-              incidentTypes={incidentTypes}
-              variant="inline"
-              className="-mx-3.5 px-3.5"
-            />
+                <IncidentsQuickChips
+                  stations={stations}
+                  incidentTypes={incidentTypes}
+                  variant="inline"
+                  className="-mx-3.5 px-3.5"
+                />
 
-            <IncidentsSummaryBar
-              count={incidents.length}
-              isPending={isPending}
-              isFetching={isFetching}
-            />
-          </div>
+                <IncidentsSummaryBar
+                  count={incidents.length}
+                  isPending={isPending}
+                  isFetching={isFetching}
+                />
+              </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-            <IncidentsFeedRows
-              incidents={incidents}
-              isPending={isPending}
-              isError={isError}
-              onIncidentHoverChange={setHoveredIncidentId}
-            />
-          </div>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                <IncidentsFeedRows
+                  incidents={incidents}
+                  isPending={isPending}
+                  isError={isError}
+                  onIncidentHoverChange={setHoveredIncidentId}
+                />
+              </div>
+            </>
+          )}
         </aside>
       ) : (
         <button
@@ -180,7 +253,7 @@ function IncidentesPage() {
         </button>
       )}
 
-      {/* Mobile 3-snap Apple Maps bottom sheet (chips + search live in thumb zone) */}
+      {/* Base mobile 3-snap Apple Maps drawer (search & results) */}
       <MobileBottomSheet
         snap={mobileSnap}
         onSnapChange={setMobileSnap}
@@ -189,10 +262,15 @@ function IncidentesPage() {
             <IncidentsSearchInput
               stations={stations}
               incidentTypes={incidentTypes}
+              showMobileCancel
               onFocusInput={() => {
+                snapBeforeSearchRef.current = mobileSnap;
                 if (mobileSnap === "peek") {
                   setMobileSnap("half");
                 }
+              }}
+              onCancelMobile={() => {
+                setMobileSnap(snapBeforeSearchRef.current);
               }}
             />
             {mobileSnap !== "peek" && (
@@ -219,6 +297,29 @@ function IncidentesPage() {
           isError={isError}
         />
       </MobileBottomSheet>
+
+      {/* Stacked Place Card drawer slides up from the bottom once the base drawer settles at half */}
+      <AnimatePresence>
+        {placeDrawerIncident && (
+          <MobileBottomSheet
+            key={placeDrawerIncident.id}
+            snap={placeSnap}
+            onSnapChange={setPlaceSnap}
+            animateFromBottom
+            ariaLabel={`Detalle de ${placeDrawerIncident.title}`}
+            className="z-40"
+            scrimClassName="z-35"
+            peekHeightPx={196}
+            header={
+              <SelectedIncidentHeader
+                incident={placeDrawerIncident}
+                onClose={handleClosePlaceCard}
+              />
+            }>
+            <SelectedIncidentBody incident={placeDrawerIncident} />
+          </MobileBottomSheet>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

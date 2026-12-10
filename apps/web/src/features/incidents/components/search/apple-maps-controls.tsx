@@ -1,16 +1,13 @@
 import {
   CalendarBlankIcon,
-  FireIcon,
-  FireTruckIcon,
+  CaretDownIcon,
   GarageIcon,
   MagnifyingGlassIcon,
-  SlidersHorizontalIcon,
   SpinnerIcon,
   TagIcon,
   XIcon
 } from "@phosphor-icons/react";
-import { subDays } from "date-fns";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import {
   DateRangeFilterContent,
@@ -39,8 +36,7 @@ import {
   SheetHeader,
   SheetPanel,
   SheetPopup,
-  SheetTitle,
-  SheetTrigger
+  SheetTitle
 } from "@/features/shared/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Route } from "@/routes/_incidents/incidentes";
@@ -56,22 +52,12 @@ export const INCIDENTS_SORT_OPTIONS = [
   { value: "least-dispatched", label: "Menos despachados" }
 ] as const;
 
-type DatePreset = "today" | "7d" | null;
-
-function getActiveDatePreset(start?: string, end?: string): DatePreset {
-  if (!start || end) return null;
-  const startMs = Date.parse(start);
-  if (Number.isNaN(startMs)) return null;
-  const diffHours = (Date.now() - startMs) / (1000 * 60 * 60);
-  if (diffHours <= 26) return "today";
-  if (diffHours >= 150 && diffHours <= 185) return "7d";
-  return null;
-}
-
 interface IncidentsSearchInputProps {
   stations: FilterStation[];
   incidentTypes: IncidentTypeListItem[];
   onFocusInput?: () => void;
+  onCancelMobile?: () => void;
+  showMobileCancel?: boolean;
   className?: string;
 }
 
@@ -79,12 +65,17 @@ export function IncidentsSearchInput({
   stations,
   incidentTypes,
   onFocusInput,
+  onCancelMobile,
+  showMobileCancel = false,
   className
 }: IncidentsSearchInputProps) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const listboxId = useId();
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [value, setValue] = useState(search.q ?? "");
   const [focused, setFocused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -110,11 +101,13 @@ export function IncidentsSearchInput({
 
   const handleChange = (next: string) => {
     setValue(next);
+    setActiveIndex(-1);
     commitQuery(next);
   };
 
   const handleClear = () => {
     setValue("");
+    setActiveIndex(-1);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     void navigate({
       search: (prev) => ({ ...prev, q: undefined }),
@@ -123,7 +116,6 @@ export function IncidentsSearchInput({
     });
   };
 
-  // Smart suggestions: promote matching stations or incident types into structured filters
   const suggestions = useMemo(() => {
     const query = value.trim().toLowerCase();
     if (query.length < 2) return [];
@@ -149,8 +141,11 @@ export function IncidentsSearchInput({
     return [...matchedStations, ...matchedTypes];
   }, [value, stations, incidentTypes]);
 
+  const isDropdownOpen = focused && suggestions.length > 0;
+
   const applySuggestion = (item: (typeof suggestions)[number]) => {
     setValue("");
+    setActiveIndex(-1);
     setFocused(false);
     if (debounceRef.current) clearTimeout(debounceRef.current);
 
@@ -177,23 +172,67 @@ export function IncidentsSearchInput({
     }
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!isDropdownOpen) {
+      if (event.key === "Escape") {
+        inputRef.current?.blur();
+        onCancelMobile?.();
+      }
+      return;
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % suggestions.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
+    } else if (event.key === "Enter" && activeIndex >= 0 && suggestions[activeIndex]) {
+      event.preventDefault();
+      applySuggestion(suggestions[activeIndex]);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setFocused(false);
+      setActiveIndex(-1);
+    }
+  };
+
+  const handleCancel = () => {
+    setFocused(false);
+    setActiveIndex(-1);
+    inputRef.current?.blur();
+    onCancelMobile?.();
+  };
+
   return (
-    <div className={cn("relative", className)}>
-      <div className="relative flex items-center rounded-xl border border-input bg-muted/75 shadow-(--shadow-tactile-recessed) transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25">
+    <div className={cn("relative flex items-center gap-2", className)}>
+      <div className="relative flex min-w-0 flex-1 items-center rounded-xl border border-input bg-muted/75 shadow-(--shadow-tactile-recessed) transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25">
         <MagnifyingGlassIcon
           className="pointer-events-none ml-3 size-4 shrink-0 text-muted-foreground"
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={isDropdownOpen}
+          aria-controls={isDropdownOpen ? listboxId : undefined}
+          aria-activedescendant={
+            isDropdownOpen && activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined
+          }
           value={value}
           onChange={(e) => handleChange(e.target.value)}
+          onKeyDown={handleKeyDown}
           onFocus={() => {
             setFocused(true);
             onFocusInput?.();
           }}
           onBlur={() => {
-            window.setTimeout(() => setFocused(false), 150);
+            window.setTimeout(() => {
+              setFocused(false);
+              setActiveIndex(-1);
+            }, 150);
           }}
           placeholder="Buscar incidente, lugar o estación..."
           aria-label="Buscar incidentes"
@@ -210,19 +249,44 @@ export function IncidentsSearchInput({
         )}
       </div>
 
-      {focused && suggestions.length > 0 && (
-        <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-border/80 bg-popover/95 p-1 shadow-(--shadow-tactile-surface) backdrop-blur-xl">
-          {suggestions.map((item) => (
+      {showMobileCancel && focused && (
+        <button
+          type="button"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={handleCancel}
+          className="shrink-0 cursor-pointer px-1 text-sm font-medium text-primary sm:hidden">
+          Cancelar
+        </button>
+      )}
+
+      {isDropdownOpen && (
+        <div
+          id={listboxId}
+          role="listbox"
+          className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-border/80 bg-popover/95 p-1 shadow-(--shadow-tactile-surface) backdrop-blur-xl">
+          {suggestions.map((item, index) => (
             <button
               key={`${item.kind}-${item.id}`}
+              id={`${listboxId}-opt-${index}`}
               type="button"
+              role="option"
+              aria-selected={index === activeIndex}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => applySuggestion(item)}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent/70">
+              className={cn(
+                "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent/70",
+                index === activeIndex && "bg-accent/80"
+              )}>
               {item.kind === "station" ? (
-                <GarageIcon className="size-4 shrink-0 text-primary" />
+                <GarageIcon
+                  className="size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
               ) : (
-                <TagIcon className="size-4 shrink-0 text-primary" />
+                <TagIcon
+                  className="size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
               )}
               <span className="min-w-0 flex-1 truncate font-medium text-foreground">
                 {item.label}
@@ -246,6 +310,8 @@ interface IncidentsQuickChipsProps {
   className?: string;
 }
 
+type MobileFilterSection = "stations" | "types" | "dates";
+
 export function IncidentsQuickChips({
   stations,
   incidentTypes,
@@ -255,6 +321,7 @@ export function IncidentsQuickChips({
 }: IncidentsQuickChipsProps) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  const [mobileSheet, setMobileSheet] = useState<MobileFilterSection | null>(null);
 
   const stationItems = useMemo(
     () =>
@@ -265,21 +332,19 @@ export function IncidentsQuickChips({
     [stations]
   );
 
-  const activeDatePreset = getActiveDatePreset(search.start, search.end);
   const isOpenActive = search.open === true;
-  const isBigActive = search.sort === "most-dispatched";
-  const activeFiltersCount =
-    (search.stations?.length ?? 0) +
-    (search.incidentCodes?.length ?? 0) +
-    (search.start || search.end ? 1 : 0) +
-    (search.open != null ? 1 : 0);
+  const stationsCount = search.stations?.length ?? 0;
+  const typesCount = search.incidentCodes?.length ?? 0;
+  const hasCustomDates = Boolean(search.start || search.end);
 
-  const hasAnyFilter = activeFiltersCount > 0 || Boolean(search.q) || isBigActive;
+  const hasAnyFilter =
+    isOpenActive || stationsCount > 0 || typesCount > 0 || hasCustomDates || Boolean(search.q);
 
+  // 40px touch targets on mobile (HIG), compact 32px pills on desktop
   const chipBase =
     variant === "floating"
-      ? "inline-flex h-9 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,color,box-shadow,transform] active:scale-95 motion-reduce:active:scale-100"
-      : "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow]";
+      ? "inline-flex h-10 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,color,box-shadow,transform] active:scale-95 motion-reduce:active:scale-100"
+      : "inline-flex h-10 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] sm:h-8 sm:px-2.5";
 
   const chipInactive =
     variant === "floating"
@@ -289,38 +354,17 @@ export function IncidentsQuickChips({
   const chipActive =
     "border-primary/40 bg-primary bg-linear-to-b from-white/16 to-transparent text-primary-foreground shadow-(--shadow-tactile-primary)";
 
+  const desktopPopoverChipClass = (active: boolean) =>
+    cn(
+      "h-8 shrink-0 rounded-full px-3 text-xs font-medium shadow-none",
+      active
+        ? "border-primary/40 bg-primary text-primary-foreground hover:bg-primary/90"
+        : "border-border/70 bg-secondary/70 text-foreground/90 hover:bg-accent"
+    );
+
   const toggleOpen = () => {
     void navigate({
       search: (prev) => ({ ...prev, open: prev.open === true ? undefined : true }),
-      replace: true,
-      resetScroll: false
-    });
-  };
-
-  const toggleDatePreset = (preset: "today" | "7d") => {
-    void navigate({
-      search: (prev) => {
-        if (activeDatePreset === preset) {
-          return { ...prev, start: undefined, end: undefined };
-        }
-        const now = new Date();
-        const start =
-          preset === "today"
-            ? new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
-            : subDays(now, 7).toISOString();
-        return { ...prev, start, end: undefined };
-      },
-      replace: true,
-      resetScroll: false
-    });
-  };
-
-  const toggleBig = () => {
-    void navigate({
-      search: (prev) => ({
-        ...prev,
-        sort: prev.sort === "most-dispatched" ? "newest" : "most-dispatched"
-      }),
       replace: true,
       resetScroll: false
     });
@@ -339,6 +383,13 @@ export function IncidentsQuickChips({
       resetScroll: false
     });
   };
+
+  const mobileSheetTitle =
+    mobileSheet === "stations"
+      ? "Estaciones"
+      : mobileSheet === "types"
+        ? "Tipo de incidente"
+        : "Fechas";
 
   return (
     <div
@@ -361,88 +412,113 @@ export function IncidentsQuickChips({
         En curso
       </button>
 
-      <button
-        type="button"
-        onClick={() => toggleDatePreset("today")}
-        aria-pressed={activeDatePreset === "today"}
-        className={cn(chipBase, activeDatePreset === "today" ? chipActive : chipInactive)}>
-        <CalendarBlankIcon className="size-3.5" />
-        Hoy
-      </button>
-
-      <button
-        type="button"
-        onClick={() => toggleDatePreset("7d")}
-        aria-pressed={activeDatePreset === "7d"}
-        className={cn(chipBase, activeDatePreset === "7d" ? chipActive : chipInactive)}>
-        7 días
-      </button>
-
-      <button
-        type="button"
-        onClick={toggleBig}
-        aria-pressed={isBigActive}
-        className={cn(chipBase, isBigActive ? chipActive : chipInactive)}>
-        <FireTruckIcon className="size-3.5" />
-        Grandes
-      </button>
-
       {useMobileFilterSheet ? (
-        <Sheet>
-          <SheetTrigger
-            render={
-              <button
-                type="button"
-                className={cn(chipBase, activeFiltersCount > 0 ? chipActive : chipInactive)}
-              />
-            }>
-            <SlidersHorizontalIcon className="size-3.5" />
-            <span>Filtros</span>
-            {activeFiltersCount > 0 && (
-              <span className="font-mono text-[11px]">{activeFiltersCount}</span>
-            )}
-          </SheetTrigger>
-          <SheetPopup
-            side="bottom"
-            className="max-h-[82dvh] rounded-t-3xl border-t border-border/80 bg-card/95 backdrop-blur-xl">
-            <SheetHeader>
-              <SheetTitle>Filtrar incidentes</SheetTitle>
-            </SheetHeader>
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-              <SheetPanel>
-                <div className="flex flex-col gap-6 pb-4">
-                  <StationFilterContent
-                    inputId="stations-select-mobile"
-                    stationItems={stationItems}
-                  />
-                  <IncidentTypeFilterContent
-                    incidentTypes={incidentTypes}
-                    inputId="incident-types-select-mobile"
-                  />
-                  <DateRangeFilterContent />
-                </div>
-              </SheetPanel>
-            </div>
-            <SheetFooter className="pb-[calc(1rem+env(safe-area-inset-bottom))]">
-              <SheetClose
-                render={
+        <>
+          <button
+            type="button"
+            onClick={() => setMobileSheet("stations")}
+            className={cn(chipBase, stationsCount > 0 ? chipActive : chipInactive)}>
+            <GarageIcon
+              className="size-3.5"
+              aria-hidden="true"
+            />
+            <span>Estaciones</span>
+            {stationsCount > 0 && <span className="font-mono text-[11px]">{stationsCount}</span>}
+            <CaretDownIcon
+              className="size-3 opacity-70"
+              aria-hidden="true"
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileSheet("types")}
+            className={cn(chipBase, typesCount > 0 ? chipActive : chipInactive)}>
+            <TagIcon
+              className="size-3.5"
+              aria-hidden="true"
+            />
+            <span>Tipo</span>
+            {typesCount > 0 && <span className="font-mono text-[11px]">{typesCount}</span>}
+            <CaretDownIcon
+              className="size-3 opacity-70"
+              aria-hidden="true"
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileSheet("dates")}
+            className={cn(chipBase, hasCustomDates ? chipActive : chipInactive)}>
+            <CalendarBlankIcon
+              className="size-3.5"
+              aria-hidden="true"
+            />
+            <span>Fechas</span>
+            <CaretDownIcon
+              className="size-3 opacity-70"
+              aria-hidden="true"
+            />
+          </button>
+
+          <Sheet
+            open={mobileSheet !== null}
+            onOpenChange={(open) => {
+              if (!open) setMobileSheet(null);
+            }}>
+            <SheetPopup
+              side="bottom"
+              className="max-h-[82dvh] rounded-t-3xl border-t border-border/80 bg-card">
+              <SheetHeader>
+                <SheetTitle>{mobileSheetTitle}</SheetTitle>
+              </SheetHeader>
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                <SheetPanel>
+                  <div className="pb-4">
+                    {mobileSheet === "stations" && (
+                      <StationFilterContent
+                        inputId="stations-select-mobile"
+                        stationItems={stationItems}
+                      />
+                    )}
+                    {mobileSheet === "types" && (
+                      <IncidentTypeFilterContent
+                        incidentTypes={incidentTypes}
+                        inputId="incident-types-select-mobile"
+                      />
+                    )}
+                    {mobileSheet === "dates" && <DateRangeFilterContent />}
+                  </div>
+                </SheetPanel>
+              </div>
+              <SheetFooter className="flex-row gap-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+                {hasAnyFilter && (
                   <Button
-                    className="w-full"
-                    disabled={!hasAnyFilter}
+                    className="flex-1"
                     variant="outline"
-                    onClick={handleResetFilters}
-                  />
-                }>
-                Limpiar filtros
-              </SheetClose>
-            </SheetFooter>
-          </SheetPopup>
-        </Sheet>
+                    onClick={() => {
+                      handleResetFilters();
+                      setMobileSheet(null);
+                    }}>
+                    Limpiar
+                  </Button>
+                )}
+                <SheetClose render={<Button className="flex-1" />}>Listo</SheetClose>
+              </SheetFooter>
+            </SheetPopup>
+          </Sheet>
+        </>
       ) : (
         <>
-          <StationFilterPopover stationItems={stationItems} />
-          <IncidentTypeFilterPopover incidentTypes={incidentTypes} />
-          <DateRangeFilterPopover />
+          <StationFilterPopover
+            stationItems={stationItems}
+            triggerClassName={desktopPopoverChipClass(stationsCount > 0)}
+          />
+          <IncidentTypeFilterPopover
+            incidentTypes={incidentTypes}
+            triggerClassName={desktopPopoverChipClass(typesCount > 0)}
+          />
+          <DateRangeFilterPopover triggerClassName={desktopPopoverChipClass(hasCustomDates)} />
         </>
       )}
 
@@ -451,7 +527,10 @@ export function IncidentsQuickChips({
           type="button"
           onClick={handleResetFilters}
           className={cn(chipBase, chipInactive, "text-muted-foreground hover:text-foreground")}>
-          <XIcon className="size-3.5" />
+          <XIcon
+            className="size-3.5"
+            aria-hidden="true"
+          />
           Limpiar
         </button>
       )}
@@ -469,6 +548,10 @@ export function IncidentsSummaryBar({ count, isPending, isFetching }: IncidentsS
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const currentSort = (search.sort ?? "newest") as IncidentsSort;
+
+  if (!isPending && count === 0) {
+    return null;
+  }
 
   const handleSortChange = (sort: IncidentsSort) => {
     void navigate({
@@ -502,7 +585,7 @@ export function IncidentsSummaryBar({ count, isPending, isFetching }: IncidentsS
         onValueChange={(value) => handleSortChange(value as IncidentsSort)}>
         <SelectTrigger
           size="sm"
-          className="min-h-7 w-auto min-w-0 gap-1.5 rounded-lg border-transparent bg-transparent px-2 text-xs shadow-none hover:bg-accent/60">
+          className="min-h-8 w-auto min-w-0 gap-1.5 rounded-lg border-transparent bg-transparent px-2 text-xs shadow-none hover:bg-accent/60 sm:min-h-7">
           <SelectValue placeholder="Ordenar" />
         </SelectTrigger>
         <SelectPopup>
@@ -518,5 +601,3 @@ export function IncidentsSummaryBar({ count, isPending, isFetching }: IncidentsS
     </div>
   );
 }
-
-export { FireIcon };

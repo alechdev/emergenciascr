@@ -15,7 +15,7 @@
     },
     "apps/api": {
       "name": "@emergenciascr/api",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "dependencies": {
         "@emergenciascr/db": "workspace:*",
         "@emergenciascr/lib": "workspace:*",
@@ -107,7 +107,7 @@
     },
     "apps/web": {
       "name": "web",
-      "version": "0.1.53",
+      "version": "0.1.55",
       "dependencies": {
         "@aws-sdk/client-s3": "3.966.0",
         "@base-ui/react": "1.1.0",
@@ -131,6 +131,7 @@
         "@visx/responsive": "^3.12.0",
         "@visx/scale": "^3.12.0",
         "@visx/shape": "^3.12.0",
+        "allo-font": "^1.2.4",
         "class-variance-authority": "0.7.1",
         "clsx": "^2.1.1",
         "d3-array": "^3.2.4",
@@ -1319,6 +1320,8 @@
     "acorn-import-attributes": ["acorn-import-attributes@1.9.5", "", { "peerDependencies": { "acorn": "^8" } }, "sha512-n02Vykv5uA3eHGM/Z2dQrcD56kL8TyDb2p1+0P83PClMnC/nc+anbQRhIOWnSq4Ke/KvDPrY3C9hDtC/A3eHnQ=="],
 
     "acorn-walk": ["acorn-walk@8.3.4", "", { "dependencies": { "acorn": "^8.11.0" } }, "sha512-ueEepnujpqee2o5aIYnvHU6C0A42MNdsIDeqy5BydrkuC5R1ZuUFnm27EeFJGoEHJQgn3uleRvmTXaJgfXbt4g=="],
+
+    "allo-font": ["allo-font@1.2.4", "", {}, "sha512-i0j2SODi4UC5CADuJAOaG1OmY5B5kMxzd5DK5/g5XvCU8nL4QmGJsDzkMJaPDP6YBwFaT2gld5BgRHM6iOlXgg=="],
 
     "ansi-escapes": ["ansi-escapes@7.2.0", "", { "dependencies": { "environment": "^1.0.0" } }, "sha512-g6LhBsl+GBPRWGWsBtutpzBYuIIdBkLEvad5C/va/74Db018+5TZiyA26cZJAr3Rft5lprVqOIPxf5Vid6tqAw=="],
 

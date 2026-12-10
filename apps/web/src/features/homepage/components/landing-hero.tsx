@@ -1,50 +1,25 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Suspense, lazy, useId } from "react";
+import { Suspense, lazy } from "react";
 
+import { Logo } from "@/features/shared/layout/logo";
 import { buttonVariants } from "@/features/shared/ui/button";
 
 const ParticlesMap = lazy(() => import("@/features/homepage/components/particles-map"));
 
 export function LandingHero() {
-  const patternId = useId();
-
   return (
-    <section className="relative isolate py-10 sm:py-12">
+    <section className="relative isolate pt-4 pb-10 sm:py-12">
+      {/* Subtle warm top-lit ambient wash — fades to 0% before the container edges */}
       <div
-        className="pointer-events-none absolute inset-y-0 -z-10"
-        style={{
-          left: "calc(-1 * (var(--viewport-inline-size) - 100%) / 2 + max((var(--viewport-inline-size) - var(--rails-max-width)) / 2, var(--content-gutter)))",
-          right:
-            "calc(-1 * (var(--viewport-inline-size) - 100%) / 2 + max((var(--viewport-inline-size) - var(--rails-max-width)) / 2, var(--content-gutter)))"
-        }}>
-        <svg
-          className="size-full mask-[radial-gradient(ellipse_at_top,black_20%,transparent_70%)] text-foreground/10 select-none"
-          aria-hidden="true">
-          <defs>
-            <pattern
-              id={patternId}
-              width="4"
-              height="4"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(45)">
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </pattern>
-          </defs>
-          <rect
-            width="100%"
-            height="100%"
-            fill={`url(#${patternId})`}
-          />
-        </svg>
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-12 -z-10 h-80 bg-radial-[ellipse_48%_62%_at_50%_0%] from-primary/12 via-primary/4 to-transparent dark:from-primary/14 dark:via-primary/5"
+      />
+
+      {/* Non-sticky mobile brand mark — scrolls away naturally */}
+      <div className="mb-6 sm:hidden">
+        <Logo />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
@@ -52,13 +27,13 @@ export function LandingHero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
-          <h1 className="mt-5 max-w-3xl font-sans text-4xl leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+          <h1 className="max-w-3xl font-sans text-4xl leading-[1.1] font-semibold tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
             Incidentes de Bomberos
             <br />
             en Costa Rica
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
             Historial de despachos, estaciones y tiempos de respuesta del Cuerpo de Bomberos.
           </p>
 

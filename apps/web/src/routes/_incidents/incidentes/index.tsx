@@ -1,47 +1,40 @@
-import { CompassIcon, ListDashesIcon, SortDescendingIcon } from "@phosphor-icons/react";
+import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import z from "zod";
 
-import { IncidentsList } from "@/features/incidents/components/list";
-import { IncidentsMap } from "@/features/incidents/components/map";
-import { IncidentsSearchHeader } from "@/features/incidents/components/search/header";
+import { IncidentsFeedRows } from "@/features/incidents/components/incidents-feed-rows";
+import { IncidentsMap, type MapViewportPadding } from "@/features/incidents/components/map";
+import {
+  MobileBottomSheet,
+  type SheetSnap
+} from "@/features/incidents/components/mobile-bottom-sheet";
+import {
+  IncidentsQuickChips,
+  IncidentsSearchInput,
+  IncidentsSummaryBar
+} from "@/features/incidents/components/search/apple-maps-controls";
 import { filterStationsQueryOptions } from "@/features/incidents/functions/list-filter-stations";
 import { incidentTypesQueryOptions } from "@/features/incidents/functions/list-incident-types";
 import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
-import { getIncidentsQueryOptions } from "@/features/incidents/lib/query-options";
-import { LogoIcon } from "@/features/shared/layout/logo-icon";
-import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
-import { Separator } from "@/features/shared/ui/separator";
 import {
-  Sheet,
-  SheetHeader,
-  SheetPanel,
-  SheetPopup,
-  SheetTitle,
-  SheetTrigger
-} from "@/features/shared/ui/sheet";
+  getIncidentsQueryOptions,
+  useIncidentsQuery
+} from "@/features/incidents/lib/query-options";
+import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 const title = "Incidentes — Emergencias CR";
 const description =
   "Consulta el historial de incidentes atendidos por Bomberos de Costa Rica. Filtra por fecha, tipo y estación.";
 
-const SORT_OPTIONS = [
-  { value: "newest", label: "Más recientes" },
-  { value: "oldest", label: "Más antiguos" },
-  { value: "most-dispatched", label: "Más despachados" },
-  { value: "least-dispatched", label: "Menos despachados" }
-] as const;
-
 const isoDateTimeSearchParam = z.iso.datetime({ offset: true }).optional().catch(undefined);
 
 export const Route = createFileRoute("/_incidents/incidentes/")({
   validateSearch: z.object({
-    view: z.enum(["map", "list"]).optional().catch("list"),
+    view: z.enum(["map", "list"]).optional().catch("map"),
     sort: incidentsSortSchema.optional().catch("newest"),
     q: z.string().optional().catch(undefined),
     start: isoDateTimeSearchParam,
@@ -85,74 +78,37 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
       links: [{ rel: "canonical", href: incidentsUrl }]
     };
   },
-
-  component: IncidentesPage,
-  pendingComponent: () => (
-    <div className="mx-auto flex min-h-dvh max-w-6xl items-center justify-center px-6">
-      <div className="flex w-full max-w-44 flex-col items-center gap-5">
-        <LogoIcon
-          className="size-16"
-          autoAnimating
-        />
-        <div className="relative block h-1.5 w-full overflow-hidden rounded-full bg-input">
-          <div className="incident-loader-pillow absolute top-1/2 h-1 w-11 -translate-y-1/2 rounded-full bg-primary" />
-        </div>
-        <span className="sr-only">Cargando incidentes</span>
-      </div>
-    </div>
-  ),
-  pendingMinMs: 1500
+  component: IncidentesPage
 });
 
 function IncidentesPage() {
   const { stations, incidentTypes } = Route.useLoaderData();
   const search = Route.useSearch();
-  const { view } = search;
-  const navigate = Route.useNavigate();
+  const { data, isPending, isFetching, isError } = useIncidentsQuery(search);
+  const incidents = data?.data ?? [];
   const isMobile = useIsMobile();
-  const [isSortSheetOpen, setIsSortSheetOpen] = useState(false);
+
   const [hoveredIncidentId, setHoveredIncidentId] = useState<number | null>(null);
-  const [hasVisitedMap, setHasVisitedMap] = useState(view === "map");
-  const isMapView = view === "map";
-  const currentSort = search.sort ?? "newest";
+  const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
+  const [mobileSnap, setMobileSnap] = useState<SheetSnap>("half");
 
-  useEffect(() => {
+  // Keep map camera centered in the visible portion of the canvas
+  const viewportPadding = useMemo<MapViewportPadding>(() => {
     if (isMobile) {
-      setHoveredIncidentId(null);
+      const bottom = mobileSnap === "peek" ? 160 : mobileSnap === "half" ? 420 : 160;
+      return { top: 24, right: 16, bottom, left: 16 };
     }
-  }, [isMobile]);
 
-  useEffect(() => {
-    if (isMapView) {
-      setHasVisitedMap(true);
-    }
-  }, [isMapView]);
-
-  const pageClassName = isMobile
-    ? isMapView
-      ? "flex h-dvh flex-col overflow-hidden"
-      : "overflow-x-clip"
-    : "flex h-[calc(100dvh-var(--app-header-height))] flex-col overflow-hidden";
-
-  const handleToggleView = () => {
-    void navigate({
-      search: (prev) => ({ ...prev, view: isMapView ? "list" : "map" }),
-      replace: true,
-      resetScroll: false
-    });
-  };
-
-  const handleSortChange = (sort: (typeof SORT_OPTIONS)[number]["value"]) => {
-    void navigate({
-      search: (prev) => ({ ...prev, sort }),
-      replace: true,
-      resetScroll: false
-    });
-    setIsSortSheetOpen(false);
-  };
+    return {
+      top: 24,
+      right: 24,
+      bottom: 24,
+      left: desktopPanelOpen ? 424 : 24
+    };
+  }, [isMobile, mobileSnap, desktopPanelOpen]);
 
   return (
-    <div className={pageClassName}>
+    <div className="relative h-dvh w-full overflow-hidden sm:h-[calc(100dvh-var(--app-header-height))]">
       <JsonLdScript
         data={buildCollectionPageJsonLd({
           name: title,
@@ -160,104 +116,109 @@ function IncidentesPage() {
           url: `${SITE_URL}/incidentes`
         })}
       />
-      <div className="max-md:sticky max-md:top-0 max-md:z-30 max-md:border-b max-md:border-border max-md:bg-background">
-        <IncidentsSearchHeader
-          incidentTypes={incidentTypes}
-          stations={stations}
+
+      {/* Full-bleed Apple Maps-style canvas */}
+      <div className="absolute inset-0">
+        <IncidentsMap
+          highlightedIncidentId={hoveredIncidentId}
+          viewportPadding={viewportPadding}
         />
       </div>
 
-      {isMobile ? (
-        <>
-          {(isMapView || hasVisitedMap) && (
-            <div className={cn("min-h-0 flex-1", !isMapView && "hidden")}>
-              <IncidentsMap
-                className="h-full w-full"
-                highlightedIncidentId={hoveredIncidentId}
+      {/* Desktop floating translucent sidebar panel */}
+      {desktopPanelOpen ? (
+        <aside
+          aria-label="Buscar y filtrar incidentes"
+          className="absolute top-4 bottom-4 left-4 z-20 hidden w-[25rem] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 sm:flex">
+          <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
+            <div className="flex items-center gap-2">
+              <IncidentsSearchInput
+                stations={stations}
+                incidentTypes={incidentTypes}
+                className="min-w-0 flex-1"
               />
+              <button
+                type="button"
+                onClick={() => setDesktopPanelOpen(false)}
+                aria-label="Ocultar panel de incidentes"
+                title="Ocultar panel"
+                className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/70 bg-card bg-linear-to-b from-white/[0.05] to-transparent text-muted-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 hover:text-foreground active:shadow-(--shadow-tactile-pressed)">
+                <SidebarSimpleIcon className="size-4" />
+              </button>
             </div>
-          )}
-          {!isMapView && <IncidentsList />}
-        </>
-      ) : (
-        <section className="hidden min-h-0 flex-1 md:grid md:grid-cols-[3fr_2fr]">
-          <IncidentsMap
-            className="h-full w-full"
-            highlightedIncidentId={hoveredIncidentId}
-          />
-          <div className="h-full overflow-y-auto border-l border-border bg-background/35 px-3 pb-3">
-            <IncidentsList
-              variant="sidebar"
+
+            <IncidentsQuickChips
+              stations={stations}
+              incidentTypes={incidentTypes}
+              variant="inline"
+              className="-mx-3.5 px-3.5"
+            />
+
+            <IncidentsSummaryBar
+              count={incidents.length}
+              isPending={isPending}
+              isFetching={isFetching}
+            />
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <IncidentsFeedRows
+              incidents={incidents}
+              isPending={isPending}
+              isError={isError}
               onIncidentHoverChange={setHoveredIncidentId}
             />
           </div>
-        </section>
+        </aside>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setDesktopPanelOpen(true)}
+          className="absolute top-4 left-4 z-20 hidden h-10 cursor-pointer items-center gap-2 rounded-full border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent px-4 text-sm font-medium text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 transition-colors hover:bg-card sm:inline-flex">
+          <SidebarSimpleIcon className="size-4 text-muted-foreground" />
+          <span>Incidentes ({incidents.length})</span>
+        </button>
       )}
 
-      {isMobile && (
-        <div className="fixed bottom-4 left-1/2 z-50 mb-4 flex -translate-x-1/2 transform items-center rounded-md border border-border bg-background/45 px-2 py-1 shadow-md backdrop-blur">
-          <button
-            className="flex items-center gap-2 px-4 py-2"
-            onClick={handleToggleView}
-            type="button">
-            {isMapView ? <ListDashesIcon /> : <CompassIcon />}
-            {isMapView ? "Lista" : "Mapa"}
-          </button>
-          {!isMapView && (
-            <>
-              <Separator
-                orientation="vertical"
-                className="my-2"
-              />
-              <Sheet
-                open={isSortSheetOpen}
-                onOpenChange={setIsSortSheetOpen}>
-                <SheetTrigger
-                  render={
-                    <button
-                      className="flex items-center gap-2 px-4 py-2"
-                      type="button"
-                    />
-                  }>
-                  <SortDescendingIcon />
-                  Ordenar
-                </SheetTrigger>
-                <SheetPopup
-                  side="right"
-                  className="h-dvh w-dvw max-w-none overflow-hidden rounded-none border-none">
-                  <SheetHeader>
-                    <SheetTitle>Ordenar</SheetTitle>
-                  </SheetHeader>
-                  <div className="flex min-h-0 flex-1 flex-col">
-                    <SheetPanel>
-                      <div className="-mx-6">
-                        {SORT_OPTIONS.map((option, index) => (
-                          <div key={option.value}>
-                            <button
-                              className="w-full px-6 py-4 text-left"
-                              onClick={() => handleSortChange(option.value)}
-                              type="button">
-                              <span
-                                className={
-                                  option.value === currentSort
-                                    ? "font-semibold text-foreground"
-                                    : "text-muted-foreground"
-                                }>
-                                {option.label}
-                              </span>
-                            </button>
-                            {index < SORT_OPTIONS.length - 1 && <Separator />}
-                          </div>
-                        ))}
-                      </div>
-                    </SheetPanel>
-                  </div>
-                </SheetPopup>
-              </Sheet>
-            </>
-          )}
-        </div>
-      )}
+      {/* Mobile 3-snap Apple Maps bottom sheet (chips + search live in thumb zone) */}
+      <MobileBottomSheet
+        snap={mobileSnap}
+        onSnapChange={setMobileSnap}
+        header={
+          <div className="flex flex-col gap-2.5">
+            <IncidentsSearchInput
+              stations={stations}
+              incidentTypes={incidentTypes}
+              onFocusInput={() => {
+                if (mobileSnap === "peek") {
+                  setMobileSnap("half");
+                }
+              }}
+            />
+            {mobileSnap !== "peek" && (
+              <>
+                <IncidentsQuickChips
+                  stations={stations}
+                  incidentTypes={incidentTypes}
+                  variant="inline"
+                  useMobileFilterSheet
+                  className="-mx-4 px-4"
+                />
+                <IncidentsSummaryBar
+                  count={incidents.length}
+                  isPending={isPending}
+                  isFetching={isFetching}
+                />
+              </>
+            )}
+          </div>
+        }>
+        <IncidentsFeedRows
+          incidents={incidents}
+          isPending={isPending}
+          isError={isError}
+        />
+      </MobileBottomSheet>
     </div>
   );
 }

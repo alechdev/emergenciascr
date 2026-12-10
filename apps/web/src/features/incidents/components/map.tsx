@@ -85,6 +85,7 @@ type MapboxMap = {
   addControl: (control: unknown, position?: string) => void;
   addLayer: (layer: Record<string, unknown>) => void;
   addSource: (id: string, source: Record<string, unknown>) => void;
+  easeTo: (options: Record<string, unknown>) => void;
   fitBounds: (bounds: [number, number, number, number], options?: Record<string, unknown>) => void;
   getBounds: () => {
     getNorth: () => number;
@@ -98,6 +99,7 @@ type MapboxMap = {
   on: (event: string, ...args: unknown[]) => void;
   remove: () => void;
   resize: () => void;
+  setPadding: (padding: { top?: number; right?: number; bottom?: number; left?: number }) => void;
   setTerrain: (terrain: Record<string, unknown> | null) => void;
   setConfigProperty: (importId: string, property: string, value: unknown) => void;
   getZoom: () => number;
@@ -508,18 +510,28 @@ function renderIncidentMarkers(
   return newMarkers;
 }
 
+export type MapViewportPadding = {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+};
+
 export function IncidentsMap({
   className,
-  highlightedIncidentId = null
+  highlightedIncidentId = null,
+  viewportPadding
 }: {
   className?: string;
   highlightedIncidentId?: number | null;
+  viewportPadding?: MapViewportPadding;
 }) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data, isPending, isError } = useIncidentsQuery(search);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
+  const viewportPaddingRef = useRef<MapViewportPadding | undefined>(viewportPadding);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapboxMap | null>(null);
@@ -609,6 +621,10 @@ export function IncidentsMap({
         mapboxRef.current = mapboxgl;
 
         map.on("load", () => {
+          if (viewportPaddingRef.current) {
+            map.setPadding(viewportPaddingRef.current);
+          }
+
           map.addSource(TERRAIN_SOURCE_ID, {
             type: "raster-dem",
             url: TERRAIN_SOURCE_URL,
@@ -747,6 +763,21 @@ export function IncidentsMap({
   }, [featureCollection, hasSearchBounds]);
 
   const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
+
+  useEffect(() => {
+    viewportPaddingRef.current = viewportPadding;
+    const map = mapRef.current;
+    if (!map || !viewportPadding) {
+      return;
+    }
+
+    map.easeTo({ padding: viewportPadding, duration: 280 });
+  }, [
+    viewportPadding?.top,
+    viewportPadding?.right,
+    viewportPadding?.bottom,
+    viewportPadding?.left
+  ]);
 
   if (!mapboxToken) {
     return (

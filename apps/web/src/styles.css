@@ -728,10 +728,35 @@ html body[data-scroll-locked] {
 }
 
 /* Mapbox Controls & Popup Overrides */
+.mapboxgl-map {
+  font-family: var(--font-sans) !important;
+}
+
 @media (max-width: 639px) {
   .mapboxgl-ctrl-top-right .mapboxgl-ctrl-group {
     display: none;
   }
+
+  /* Keep Mapbox logo & attribution visible above the mobile sheet peek edge */
+  .mapboxgl-ctrl-bottom-left,
+  .mapboxgl-ctrl-bottom-right {
+    bottom: 11rem !important;
+  }
+}
+
+@media (min-width: 640px) {
+  /* Keep Mapbox logo clear of the floating left panel */
+  .mapboxgl-ctrl-bottom-left {
+    left: 26.5rem !important;
+  }
+}
+
+.mapboxgl-ctrl-scale {
+  border-color: color-mix(in oklch, var(--foreground) 45%, transparent) !important;
+  background: color-mix(in oklch, var(--card) 75%, transparent) !important;
+  color: var(--foreground) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 4px;
 }
 
 .mapboxgl-ctrl-group {
@@ -753,6 +778,25 @@ html body[data-scroll-locked] {
 
 .dark .mapboxgl-ctrl-group .mapboxgl-ctrl-icon {
   filter: invert(1) brightness(0.92);
+}
+
+.mapboxgl-ctrl-attrib {
+  background: color-mix(in oklch, var(--card) 78%, transparent) !important;
+  color: var(--muted-foreground) !important;
+  backdrop-filter: blur(8px);
+}
+
+.mapboxgl-ctrl-attrib a {
+  color: var(--muted-foreground) !important;
+}
+
+.mapboxgl-ctrl-attrib a:hover {
+  color: var(--foreground) !important;
+}
+
+.dark .mapboxgl-ctrl-attrib-button {
+  background-color: color-mix(in oklch, var(--card) 85%, transparent) !important;
+  filter: invert(1) brightness(0.85);
 }
 
 .incident-popup.mapboxgl-popup {

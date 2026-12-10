@@ -55,6 +55,7 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     fallbackLongitude: fallbackCoordinates?.longitude
   });
 
+  const generalActualType = buildIncidentType(incident.incidentTypeCode, incident.incidentType);
   const specificActualType = buildIncidentType(
     incident.specificIncidentTypeCode,
     incident.specificIncidentType
@@ -87,12 +88,14 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     imageUrl:
       specificActualType?.imageUrl ??
       specificDispatchType?.imageUrl ??
+      generalActualType?.imageUrl ??
       dispatchType?.imageUrl ??
       null,
     isOpen: incident.isOpen,
     latitude: coordinates.latitude,
     longitude: coordinates.longitude,
     isTemporaryCoordinates: coordinates.isTemporaryCoordinates,
+    generalTypeLabel: generalActualType?.name ?? dispatchType?.name ?? null,
     typeLabel: specificActualType?.name ?? specificDispatchType?.name ?? "Tipo no disponible"
   };
 }

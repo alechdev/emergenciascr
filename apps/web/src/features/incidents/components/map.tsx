@@ -1,11 +1,20 @@
-import { FireTruckIcon, GarageIcon } from "@phosphor-icons/react";
+import {
+  CompassIcon,
+  GlobeHemisphereWestIcon,
+  MapTrifoldIcon,
+  NavigationArrowIcon
+} from "@phosphor-icons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { createPortal } from "react-dom";
 
+import {
+  formatIncidentMapLabel,
+  SelectedMapPin
+} from "@/features/incidents/components/selected-map-pin";
 import { useIncidentsQuery } from "@/features/incidents/lib/query-options";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import { useTheme, type Theme } from "@/lib/theme";
-import { cn, formatRelativeTime } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Route } from "@/routes/_incidents/incidentes";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
@@ -22,71 +31,230 @@ const COSTA_RICA_BOUNDS: [number, number, number, number] = [-86.2, 8.0, -82.0, 
 const TERRAIN_SOURCE_ID = "mapbox-dem";
 const TERRAIN_SOURCE_URL = "mapbox://mapbox.mapbox-terrain-dem-v1";
 const TERRAIN_EXAGGERATION = 1.2;
-const MARKER_DEFAULT_COLOR = "#a3000b";
-const MARKER_HOVER_COLOR = "#055e16";
-const MARKER_TEXT_COLOR = "#ffffff";
-const MARKER_BASE_Z_INDEX = "1";
-const MARKER_ACTIVE_Z_INDEX = "30";
-const MARKER_LABEL_MIN_ZOOM = 11;
 
-// Mapbox Standard switches between these at runtime through its "basemap" config.
+const INCIDENTS_SOURCE_ID = "incidents-source";
+const CLUSTER_LAYER_ID = "incidents-clusters";
+const CLUSTER_COUNT_LAYER_ID = "incidents-cluster-count";
+const POINT_HALO_LAYER_ID = "incidents-point-halo";
+const POINT_LAYER_ID = "incidents-point";
+const USER_LOCATION_SOURCE_ID = "user-location-source";
+const USER_LOCATION_HALO_LAYER_ID = "user-location-halo";
+const USER_LOCATION_DOT_LAYER_ID = "user-location-dot";
+
+const HIT_RADIUS_PX = 16; // Plus 8-11px circle radius => ~48-54px effective touch target per HIG
+
+type MapStyleMode = "standard" | "satellite";
+
+const MAP_STYLE_URLS: Record<MapStyleMode, string> = {
+  standard: "mapbox://styles/mapbox/standard",
+  satellite: "mapbox://styles/mapbox/standard-satellite"
+};
+
+const BASEMAP_LABEL_CONFIG = {
+  font: "Inter",
+  showPointOfInterestLabels: false,
+  showTransitLabels: false,
+  showLandmarkIcons: false
+} as const;
+
 const BASEMAP_CONFIG: Record<Theme, { lightPreset: string; theme: string }> = {
   light: { lightPreset: "day", theme: "default" },
   dark: { lightPreset: "night", theme: "monochrome" }
 };
 
-function applyBasemapTheme(map: MapboxMap, theme: Theme) {
-  const config = BASEMAP_CONFIG[theme];
-  map.setConfigProperty("basemap", "lightPreset", config.lightPreset);
-  map.setConfigProperty("basemap", "theme", config.theme);
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+function applyBasemapTheme(map: MapboxMap, theme: Theme, styleMode: MapStyleMode) {
+  try {
+    map.setConfigProperty("basemap", "font", BASEMAP_LABEL_CONFIG.font);
+    map.setConfigProperty(
+      "basemap",
+      "showPointOfInterestLabels",
+      BASEMAP_LABEL_CONFIG.showPointOfInterestLabels
+    );
+    map.setConfigProperty("basemap", "showTransitLabels", BASEMAP_LABEL_CONFIG.showTransitLabels);
+    map.setConfigProperty("basemap", "showLandmarkIcons", BASEMAP_LABEL_CONFIG.showLandmarkIcons);
+  } catch {
+    // Ignore unsupported properties while style is transitioning
+  }
+
+  if (styleMode !== "standard") return;
+  const config = BASEMAP_CONFIG[theme];
+  try {
+    map.setConfigProperty("basemap", "lightPreset", config.lightPreset);
+    map.setConfigProperty("basemap", "theme", config.theme);
+  } catch {
+    // Ignore while style is transitioning
+  }
+}
+
+const DEFAULT_BADGE_ICON_ID = "incident-badge:default";
+const BADGE_ICON_PREFIX = "incident-badge:";
+
+function getBadgeIconId(imageUrl: string | null | undefined): string {
+  return imageUrl ? `${BADGE_ICON_PREFIX}${imageUrl}` : DEFAULT_BADGE_ICON_ID;
+}
+
+const loadedImageCache = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadIconImage(url: string): Promise<HTMLImageElement | null> {
+  const cached = loadedImageCache.get(url);
+  if (cached) return cached;
+
+  const promise = new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+
+  loadedImageCache.set(url, promise);
+  return promise;
+}
+
+function drawBadgeImageData(img: HTMLImageElement | null): ImageData | null {
+  if (typeof document === "undefined") return null;
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const cx = size / 2;
+  const cy = size / 2;
+  const r = 24;
+
+  // Soft outer drop shadow
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+
+  // Glossy top-lit warm cream circle (gives high contrast to colorful incident icons on both light & dark maps)
+  const grad = ctx.createRadialGradient(cx - 5, cy - 8, 3, cx, cy, r);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.68, "#f7f2e8");
+  grad.addColorStop(1, "#e6dccb");
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.restore();
+
+  // Crisp outer ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(24, 24, 27, 0.78)";
+  ctx.stroke();
+
+  if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+    const iconBox = 30;
+    const scale = Math.min(iconBox / img.naturalWidth, iconBox / img.naturalHeight);
+    const w = img.naturalWidth * scale;
+    const h = img.naturalHeight * scale;
+    ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+  } else {
+    // Clean amber fallback dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+    ctx.fillStyle = "#d97706";
+    ctx.fill();
+  }
+
+  return ctx.getImageData(0, 0, size, size);
+}
+
+function registerBadgeIcon(map: MapboxMap, iconId: string) {
+  if (map.hasImage(iconId)) return;
+
+  // Register a synchronous fallback immediately so Mapbox never emits missing-image warnings
+  const fallback = drawBadgeImageData(null);
+  if (fallback) {
+    try {
+      map.addImage(iconId, fallback, { pixelRatio: 2 });
+    } catch {
+      // Ignore duplicate race
+    }
+  }
+
+  if (iconId === DEFAULT_BADGE_ICON_ID || !iconId.startsWith(BADGE_ICON_PREFIX)) {
+    return;
+  }
+
+  const url = iconId.slice(BADGE_ICON_PREFIX.length);
+  void loadIconImage(url).then((img) => {
+    if (!img) return;
+    const imageData = drawBadgeImageData(img);
+    if (!imageData) return;
+    try {
+      if (map.hasImage(iconId)) {
+        map.updateImage(iconId, imageData);
+      } else {
+        map.addImage(iconId, imageData, { pixelRatio: 2 });
+      }
+    } catch {
+      // Ignore if map was removed or style changed
+    }
+  });
+}
+
+type IncidentPointFeature = {
+  type: "Feature";
+  id: number;
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+  properties: {
+    id: number;
+    isOpen: boolean;
+    title: string;
+    mapLabel: string;
+    iconId: string;
+    dispatchedCount: number;
+  };
+};
 
 type IncidentFeatureCollection = {
   type: "FeatureCollection";
-  features: Array<{
-    type: "Feature";
-    geometry: {
-      type: "Point";
-      coordinates: [number, number];
-    };
-    properties: IncidentListItem;
-  }>;
+  features: IncidentPointFeature[];
 };
 
-type MapboxPopup = {
-  setDOMContent: (node: Node) => MapboxPopup;
-  setHTML: (html: string) => MapboxPopup;
-  setMaxWidth: (width: string) => MapboxPopup;
+type MapboxGeoJSONSource = {
+  setData: (data: IncidentFeatureCollection | Record<string, unknown>) => void;
+  getClusterExpansionZoom: (
+    clusterId: number,
+    callback: (error: unknown, zoom?: number | null) => void
+  ) => void;
+};
+
+type MapboxQueryFeature = {
+  layer?: { id?: string };
+  geometry?: { type?: string; coordinates?: [number, number] };
+  properties?: Record<string, unknown>;
 };
 
 type MapboxMarker = {
-  setLngLat: (coords: [number, number]) => MapboxMarker;
-  setPopup: (popup: MapboxPopup) => MapboxMarker;
+  setLngLat: (lngLat: [number, number]) => MapboxMarker;
   addTo: (map: MapboxMap) => MapboxMarker;
   remove: () => void;
 };
 
-type IncidentMarkerElements = {
-  wrapper: HTMLDivElement;
-  bubble: HTMLDivElement;
-  arrow: HTMLDivElement;
-  tip: HTMLDivElement;
-};
-
-type IncidentMapMarker = {
-  id: number;
-  marker: MapboxMarker;
-  elements: IncidentMarkerElements;
-  isHovered: boolean;
-  cleanup?: () => void;
-};
-
 type MapboxMap = {
   addControl: (control: unknown, position?: string) => void;
+  addImage: (id: string, image: ImageData, options?: { pixelRatio?: number }) => void;
   addLayer: (layer: Record<string, unknown>) => void;
   addSource: (id: string, source: Record<string, unknown>) => void;
   easeTo: (options: Record<string, unknown>) => void;
   fitBounds: (bounds: [number, number, number, number], options?: Record<string, unknown>) => void;
+  getBearing: () => number;
   getBounds: () => {
     getNorth: () => number;
     getSouth: () => number;
@@ -94,420 +262,45 @@ type MapboxMap = {
     getWest: () => number;
   };
   getCanvas: () => HTMLCanvasElement;
-  getSource: (id: string) => { setData: (data: IncidentFeatureCollection) => void } | undefined;
+  getLayer: (id: string) => unknown;
+  getPitch: () => number;
+  getSource: (id: string) => MapboxGeoJSONSource | undefined;
+  getZoom: () => number;
+  hasImage: (id: string) => boolean;
   isStyleLoaded: () => boolean;
   on: (event: string, ...args: unknown[]) => void;
+  project: (lngLat: [number, number]) => { x: number; y: number };
+  queryRenderedFeatures: (
+    geometry: [[number, number], [number, number]],
+    options?: { layers?: string[] }
+  ) => MapboxQueryFeature[];
   remove: () => void;
   resize: () => void;
-  setPadding: (padding: { top?: number; right?: number; bottom?: number; left?: number }) => void;
-  setTerrain: (terrain: Record<string, unknown> | null) => void;
-  setConfigProperty: (importId: string, property: string, value: unknown) => void;
-  getZoom: () => number;
+  setConfigProperty: (importId: string, configName: string, value: unknown) => void;
+  setFilter: (layerId: string, filter: unknown) => void;
+  setPadding: (padding: MapViewportPadding) => void;
+  setPaintProperty: (layerId: string, name: string, value: unknown) => void;
+  setStyle: (style: string) => void;
+  setTerrain: (terrain: { source: string; exaggeration: number }) => void;
+  updateImage: (id: string, image: ImageData) => void;
 };
 
 type MapboxNamespace = {
   accessToken: string;
   Map: new (options: Record<string, unknown>) => MapboxMap;
-  NavigationControl: new () => unknown;
-  Marker: new (options?: Record<string, unknown>) => MapboxMarker;
-  Popup: new (options?: Record<string, unknown>) => MapboxPopup;
+  Marker: new (options?: {
+    element?: HTMLElement;
+    anchor?: string;
+    offset?: [number, number];
+  }) => MapboxMarker;
+  NavigationControl: new (options?: { showCompass?: boolean; showZoom?: boolean }) => unknown;
+  ScaleControl: new (options?: { maxWidth?: number; unit?: string }) => unknown;
 };
 
 declare global {
   interface Window {
     mapboxgl?: MapboxNamespace;
   }
-}
-
-function ensureMapboxCss() {
-  if (document.getElementById(MAPBOX_CSS_ID)) {
-    return;
-  }
-
-  const link = document.createElement("link");
-  link.id = MAPBOX_CSS_ID;
-  link.rel = "stylesheet";
-  link.href = MAPBOX_CSS_HREF;
-  document.head.appendChild(link);
-}
-
-async function loadMapboxScript() {
-  if (window.mapboxgl) {
-    return window.mapboxgl;
-  }
-
-  const existing = document.getElementById(MAPBOX_SCRIPT_ID) as HTMLScriptElement | null;
-
-  if (existing) {
-    await new Promise<void>((resolve, reject) => {
-      existing.addEventListener("load", () => resolve(), { once: true });
-      existing.addEventListener(
-        "error",
-        () => reject(new Error("No se pudo cargar Mapbox GL JS.")),
-        {
-          once: true
-        }
-      );
-    });
-
-    if (!window.mapboxgl) {
-      throw new Error("Mapbox GL JS no esta disponible.");
-    }
-
-    return window.mapboxgl;
-  }
-
-  const script = document.createElement("script");
-  script.id = MAPBOX_SCRIPT_ID;
-  script.src = MAPBOX_SCRIPT_SRC;
-  script.async = true;
-
-  await new Promise<void>((resolve, reject) => {
-    script.addEventListener("load", () => resolve(), { once: true });
-    script.addEventListener("error", () => reject(new Error("No se pudo cargar Mapbox GL JS.")), {
-      once: true
-    });
-    document.head.appendChild(script);
-  });
-
-  if (!window.mapboxgl) {
-    throw new Error("Mapbox GL JS no esta disponible.");
-  }
-
-  return window.mapboxgl;
-}
-
-function toIncidentFeatureCollection(incidents: IncidentListItem[]): IncidentFeatureCollection {
-  const features = incidents
-    .filter(
-      (incident) =>
-        Number.isFinite(incident.longitude) &&
-        Number.isFinite(incident.latitude) &&
-        incident.longitude !== 0 &&
-        incident.latitude !== 0
-    )
-    .map((incident) => ({
-      type: "Feature" as const,
-      geometry: {
-        type: "Point" as const,
-        coordinates: [incident.longitude, incident.latitude] as [number, number]
-      },
-      properties: incident
-    }));
-
-  return {
-    type: "FeatureCollection",
-    features
-  };
-}
-
-function fitToFeatures(
-  map: MapboxMap,
-  features: IncidentFeatureCollection["features"],
-  animate: boolean
-) {
-  if (features.length === 0) {
-    return;
-  }
-
-  const first = features[0];
-  if (!first) {
-    return;
-  }
-
-  let west = first.geometry.coordinates[0];
-  let east = first.geometry.coordinates[0];
-  let south = first.geometry.coordinates[1];
-  let north = first.geometry.coordinates[1];
-
-  for (const feature of features) {
-    const [lng, lat] = feature.geometry.coordinates;
-    west = Math.min(west, lng);
-    east = Math.max(east, lng);
-    south = Math.min(south, lat);
-    north = Math.max(north, lat);
-  }
-
-  map.fitBounds([west, south, east, north], {
-    padding: 40,
-    maxZoom: 12,
-    duration: animate ? 500 : 0
-  });
-}
-
-function roundCoordinate(value: number) {
-  return Number(value.toFixed(6));
-}
-
-function roundZoom(value: number) {
-  return Number(value.toFixed(2));
-}
-
-function createIncidentMarkerElement({ label }: { label: string }): IncidentMarkerElements {
-  const wrapper = document.createElement("div");
-  wrapper.style.display = "flex";
-  wrapper.style.flexDirection = "column";
-  wrapper.style.alignItems = "center";
-  wrapper.style.maxWidth = "220px";
-  wrapper.style.pointerEvents = "auto";
-  wrapper.style.cursor = "pointer";
-  wrapper.style.zIndex = MARKER_BASE_Z_INDEX;
-  wrapper.style.filter = "drop-shadow(0 2px 6px rgba(2, 6, 23, 0.22))";
-
-  const bubble = document.createElement("div");
-  bubble.textContent = label;
-  bubble.style.padding = "2px 6px";
-  bubble.style.borderRadius = "10px";
-  bubble.style.backgroundColor = MARKER_DEFAULT_COLOR;
-  bubble.style.color = MARKER_TEXT_COLOR;
-  bubble.style.fontSize = "11px";
-  bubble.style.fontWeight = "600";
-  bubble.style.lineHeight = "1.1";
-  bubble.style.textAlign = "center";
-  bubble.style.maxWidth = "220px";
-  bubble.style.whiteSpace = "nowrap";
-  bubble.style.overflow = "hidden";
-  bubble.style.textOverflow = "ellipsis";
-  bubble.style.transition = "background-color 140ms ease";
-  bubble.className = "marker-bubble";
-
-  const arrow = document.createElement("div");
-  arrow.style.width = "0";
-  arrow.style.height = "0";
-  arrow.style.borderLeft = "4px solid transparent";
-  arrow.style.borderRight = "4px solid transparent";
-  arrow.style.borderTop = `5px solid ${MARKER_DEFAULT_COLOR}`;
-  arrow.style.marginTop = "-1px";
-  arrow.style.transition = "border-top-color 140ms ease";
-
-  const tip = document.createElement("div");
-  tip.style.width = "6px";
-  tip.style.height = "6px";
-  tip.style.borderRadius = "999px";
-  tip.style.backgroundColor = MARKER_DEFAULT_COLOR;
-  tip.style.marginTop = "-1px";
-  tip.style.transition = "background-color 140ms ease";
-
-  wrapper.appendChild(bubble);
-  wrapper.appendChild(arrow);
-  wrapper.appendChild(tip);
-
-  return {
-    wrapper,
-    bubble,
-    arrow,
-    tip
-  };
-}
-
-function setIncidentMarkerColor(elements: IncidentMarkerElements, color: string) {
-  elements.bubble.style.backgroundColor = color;
-  elements.arrow.style.borderTop = `5px solid ${color}`;
-  elements.tip.style.backgroundColor = color;
-}
-
-function shouldShowIncidentMarkerLabel(zoom: number) {
-  return zoom >= MARKER_LABEL_MIN_ZOOM;
-}
-
-function setIncidentMarkerLabelVisibility(marker: IncidentMapMarker, isVisible: boolean) {
-  marker.elements.bubble.style.display = isVisible ? "block" : "none";
-  marker.elements.arrow.style.display = isVisible ? "block" : "none";
-  marker.elements.tip.style.marginTop = isVisible ? "-1px" : "0";
-}
-
-function setIncidentMarkersLabelVisibility(markers: IncidentMapMarker[], isVisible: boolean) {
-  for (const marker of markers) {
-    setIncidentMarkerLabelVisibility(marker, isVisible);
-  }
-}
-
-function updateIncidentMarkerAppearance(
-  marker: IncidentMapMarker,
-  highlightedIncidentId: number | null
-) {
-  const shouldHighlight = marker.isHovered || marker.id === highlightedIncidentId;
-  setIncidentMarkerColor(
-    marker.elements,
-    shouldHighlight ? MARKER_HOVER_COLOR : MARKER_DEFAULT_COLOR
-  );
-  marker.elements.wrapper.style.zIndex = shouldHighlight
-    ? MARKER_ACTIVE_Z_INDEX
-    : MARKER_BASE_Z_INDEX;
-}
-
-function renderIncidentMarkers(
-  mapboxgl: MapboxNamespace,
-  map: MapboxMap,
-  features: IncidentFeatureCollection["features"],
-  existingMarkers: IncidentMapMarker[],
-  showLabels: boolean,
-  getHighlightedIncidentId: () => number | null,
-  onNavigate: (href: string) => void
-): IncidentMapMarker[] {
-  const existingMarkersMap = new Map(existingMarkers.map((m) => [m.id, m]));
-  const newMarkers: IncidentMapMarker[] = [];
-
-  for (const feature of features) {
-    const id = feature.properties.id;
-    const existingMarker = existingMarkersMap.get(id);
-
-    if (existingMarker) {
-      existingMarker.marker.setLngLat(feature.geometry.coordinates);
-      setIncidentMarkerLabelVisibility(existingMarker, showLabels);
-      updateIncidentMarkerAppearance(existingMarker, getHighlightedIncidentId());
-
-      newMarkers.push(existingMarker);
-      existingMarkersMap.delete(id);
-    } else {
-      const markerElements = createIncidentMarkerElement({
-        label: feature.properties.typeLabel
-      });
-
-      const popupContainer = document.createElement("div");
-      const root = createRoot(popupContainer);
-      const incident = feature.properties;
-      const incidentImageUrl = incident.imageUrl;
-
-      root.render(
-        <div className="group relative flex w-64 flex-col overflow-hidden rounded-lg border-0 bg-transparent text-left md:w-80">
-          {incidentImageUrl && (
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-              <img
-                src={incidentImageUrl}
-                alt=""
-                aria-hidden="true"
-                className="absolute top-1/2 left-1/2 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 scale-110 object-cover opacity-15 blur-2xl transition-transform duration-500 will-change-transform group-hover:scale-125"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          )}
-
-          <div className="relative flex flex-1 gap-3 p-3">
-            {incidentImageUrl && (
-              <div className="flex shrink-0 items-center justify-center">
-                <div className="relative size-14 overflow-hidden md:size-16">
-                  <img
-                    src={incidentImageUrl}
-                    alt="Ilustración del tipo de incidente"
-                    className="size-full object-contain drop-shadow-md transition-transform duration-300 will-change-transform group-hover:scale-110"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-              <h3 className="line-clamp-2 text-sm leading-tight font-medium md:line-clamp-1">
-                {incident.title}
-              </h3>
-              <p className="line-clamp-1 text-xs text-muted-foreground">
-                {incident.address || "Sin ubicación"}
-              </p>
-              <span className="text-xs font-medium text-muted-foreground">
-                {incident.responsibleStationName ?? "Sin estación responsable"}
-              </span>
-            </div>
-          </div>
-
-          <div className="relative flex items-center justify-between border-t border-border/50 bg-muted/30 px-3 py-2 text-xs">
-            <div className="flex items-center gap-3 text-muted-foreground">
-              <div
-                className="flex items-center gap-1"
-                title="Estaciones despachadas">
-                <GarageIcon className="size-4" />
-                <span className="font-medium">{incident.dispatchedStationsCount}</span>
-              </div>
-              <div
-                className="flex items-center gap-1"
-                title="Unidades despachadas">
-                <FireTruckIcon className="size-4" />
-                <span className="font-medium">{incident.dispatchedVehiclesCount}</span>
-              </div>
-            </div>
-            <span className="text-muted-foreground first-letter:uppercase">
-              {formatRelativeTime(incident.incidentTimestamp)}
-            </span>
-          </div>
-
-          {incident.isTemporaryCoordinates && (
-            <div className="incident-popup-warning-banner relative border-t border-black/20">
-              <p className="incident-popup-warning-copy">
-                Aún no se tienen las coordenadas de este incidente, esta ubicación es una
-                aproximación.
-              </p>
-            </div>
-          )}
-
-          <a
-            href={`/incidentes/${incident.slug}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(`/incidentes/${incident.slug}`);
-            }}
-            className="absolute inset-0 z-10 rounded-lg ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none">
-            <span className="sr-only">Ver detalles del incidente</span>
-          </a>
-        </div>
-      );
-
-      const popup = new mapboxgl.Popup({
-        offset: 25,
-        closeButton: false,
-        closeOnClick: true,
-        className: "incident-popup"
-      })
-        .setDOMContent(popupContainer)
-        .setMaxWidth("none");
-
-      const mapboxMarker = new mapboxgl.Marker({
-        element: markerElements.wrapper,
-        anchor: "bottom"
-      })
-        .setLngLat(feature.geometry.coordinates)
-        .setPopup(popup)
-        .addTo(map);
-
-      const marker: IncidentMapMarker = {
-        id: feature.properties.id,
-        marker: mapboxMarker,
-        elements: markerElements,
-        isHovered: false,
-        cleanup: () => {
-          setTimeout(() => root.unmount(), 0);
-          mapboxMarker.remove();
-        }
-      };
-
-      setIncidentMarkerLabelVisibility(marker, showLabels);
-
-      markerElements.wrapper.addEventListener("mouseenter", () => {
-        marker.isHovered = true;
-        updateIncidentMarkerAppearance(marker, getHighlightedIncidentId());
-      });
-
-      markerElements.wrapper.addEventListener("mouseleave", () => {
-        marker.isHovered = false;
-        updateIncidentMarkerAppearance(marker, getHighlightedIncidentId());
-      });
-
-      updateIncidentMarkerAppearance(marker, getHighlightedIncidentId());
-
-      newMarkers.push(marker);
-    }
-  }
-
-  for (const marker of existingMarkersMap.values()) {
-    if (marker.cleanup) {
-      marker.cleanup();
-    } else {
-      marker.marker.remove();
-    }
-  }
-
-  return newMarkers;
 }
 
 export type MapViewportPadding = {
@@ -517,29 +310,337 @@ export type MapViewportPadding = {
   left?: number;
 };
 
+function ensureMapboxCss() {
+  if (document.getElementById(MAPBOX_CSS_ID)) return;
+  const link = document.createElement("link");
+  link.id = MAPBOX_CSS_ID;
+  link.rel = "stylesheet";
+  link.href = MAPBOX_CSS_HREF;
+  document.head.appendChild(link);
+}
+
+function loadMapboxScript(): Promise<MapboxNamespace> {
+  if (window.mapboxgl) {
+    return Promise.resolve(window.mapboxgl);
+  }
+
+  return new Promise((resolve, reject) => {
+    const existingScript = document.getElementById(MAPBOX_SCRIPT_ID) as HTMLScriptElement | null;
+
+    if (existingScript) {
+      existingScript.addEventListener("load", () => {
+        if (window.mapboxgl) resolve(window.mapboxgl);
+        else reject(new Error("Mapbox GL loaded without global window.mapboxgl"));
+      });
+      existingScript.addEventListener("error", () => {
+        reject(new Error("Failed to load Mapbox GL script"));
+      });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.id = MAPBOX_SCRIPT_ID;
+    script.src = MAPBOX_SCRIPT_SRC;
+    script.async = true;
+    script.onload = () => {
+      if (window.mapboxgl) resolve(window.mapboxgl);
+      else reject(new Error("Mapbox GL loaded without global window.mapboxgl"));
+    };
+    script.onerror = () => {
+      reject(new Error("Failed to load Mapbox GL script"));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+function toFeatureCollection(incidents: IncidentListItem[]): IncidentFeatureCollection {
+  const features: IncidentPointFeature[] = [];
+
+  for (const incident of incidents) {
+    const longitude = Number.parseFloat(incident.longitude);
+    const latitude = Number.parseFloat(incident.latitude);
+    if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) continue;
+
+    features.push({
+      type: "Feature",
+      id: incident.id,
+      geometry: {
+        type: "Point",
+        coordinates: [longitude, latitude]
+      },
+      properties: {
+        id: incident.id,
+        isOpen: incident.isOpen,
+        title: incident.title,
+        mapLabel: formatIncidentMapLabel(incident),
+        iconId: getBadgeIconId(incident.imageUrl),
+        dispatchedCount: incident.dispatchedStationsCount + incident.dispatchedVehiclesCount
+      }
+    });
+  }
+
+  return { type: "FeatureCollection", features };
+}
+
+function fitToFeatures(map: MapboxMap, features: IncidentPointFeature[], animate: boolean) {
+  if (features.length === 0) return;
+
+  let west = Infinity;
+  let south = Infinity;
+  let east = -Infinity;
+  let north = -Infinity;
+
+  for (const feature of features) {
+    const [lng, lat] = feature.geometry.coordinates;
+    west = Math.min(west, lng);
+    south = Math.min(south, lat);
+    east = Math.max(east, lng);
+    north = Math.max(north, lat);
+  }
+
+  map.fitBounds([west, south, east, north], {
+    padding: 40,
+    maxZoom: 12,
+    duration: animate && !prefersReducedMotion() ? 450 : 0
+  });
+}
+
+function roundCoordinate(value: number) {
+  return Math.round(value * 100000) / 100000;
+}
+
+function roundZoom(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
+function ensureIncidentLayers(
+  map: MapboxMap,
+  data: IncidentFeatureCollection,
+  hoveredId: number | null,
+  selectedId: number | null,
+  theme: Theme,
+  userCoords: [number, number] | null
+) {
+  // Pre-register default badge and any unique incident type badges
+  registerBadgeIcon(map, DEFAULT_BADGE_ICON_ID);
+  const uniqueIconIds = new Set<string>();
+  for (const feature of data.features) {
+    uniqueIconIds.add(feature.properties.iconId);
+  }
+  for (const iconId of uniqueIconIds) {
+    registerBadgeIcon(map, iconId);
+  }
+
+  if (!map.getSource(TERRAIN_SOURCE_ID)) {
+    try {
+      map.addSource(TERRAIN_SOURCE_ID, {
+        type: "raster-dem",
+        url: TERRAIN_SOURCE_URL,
+        tileSize: 512,
+        maxzoom: 14
+      });
+      map.setTerrain({
+        source: TERRAIN_SOURCE_ID,
+        exaggeration: TERRAIN_EXAGGERATION
+      });
+    } catch {
+      // Terrain is optional if style is still loading
+    }
+  }
+
+  if (!map.getSource(INCIDENTS_SOURCE_ID)) {
+    map.addSource(INCIDENTS_SOURCE_ID, {
+      type: "geojson",
+      data,
+      cluster: true,
+      clusterMaxZoom: 12,
+      clusterRadius: 48
+    });
+  } else {
+    map.getSource(INCIDENTS_SOURCE_ID)?.setData(data);
+  }
+
+  if (!map.getLayer(CLUSTER_LAYER_ID)) {
+    map.addLayer({
+      id: CLUSTER_LAYER_ID,
+      type: "circle",
+      source: INCIDENTS_SOURCE_ID,
+      filter: ["has", "point_count"],
+      paint: {
+        "circle-color": ["step", ["get", "point_count"], "#d97706", 10, "#ea580c", 30, "#dc2626"],
+        "circle-radius": ["step", ["get", "point_count"], 18, 10, 22, 30, 26],
+        "circle-stroke-width": 2.5,
+        "circle-stroke-color": "rgba(255, 255, 255, 0.9)",
+        "circle-opacity": 0.95,
+        "circle-emissive-strength": 1
+      }
+    });
+  }
+
+  if (!map.getLayer(CLUSTER_COUNT_LAYER_ID)) {
+    map.addLayer({
+      id: CLUSTER_COUNT_LAYER_ID,
+      type: "symbol",
+      source: INCIDENTS_SOURCE_ID,
+      filter: ["has", "point_count"],
+      layout: {
+        "text-field": ["get", "point_count_abbreviated"],
+        "text-size": 12,
+        "text-font": ["Inter Bold", "Open Sans Bold", "Arial Unicode MS Bold"]
+      },
+      paint: {
+        "text-color": "#ffffff",
+        "text-emissive-strength": 1
+      }
+    });
+  }
+
+  // Hover halo behind a hovered sidebar incident (non-selected)
+  if (!map.getLayer(POINT_HALO_LAYER_ID)) {
+    map.addLayer({
+      id: POINT_HALO_LAYER_ID,
+      type: "circle",
+      source: INCIDENTS_SOURCE_ID,
+      filter: [
+        "all",
+        ["!", ["has", "point_count"]],
+        ["==", ["get", "id"], hoveredId ?? -1],
+        ["!=", ["get", "id"], selectedId ?? -1]
+      ],
+      paint: {
+        "circle-radius": 20,
+        "circle-color": "#f59e0b",
+        "circle-opacity": 0.3,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#fbbf24",
+        "circle-emissive-strength": 1
+      }
+    });
+  }
+
+  // Apple Maps-style unselected POI badges: circular type icon + auto-placed outlined type label
+  const isDark = theme === "dark";
+  if (!map.getLayer(POINT_LAYER_ID)) {
+    map.addLayer({
+      id: POINT_LAYER_ID,
+      type: "symbol",
+      source: INCIDENTS_SOURCE_ID,
+      filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], selectedId ?? -1]],
+      layout: {
+        "icon-image": ["get", "iconId"],
+        "icon-size": 0.78,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "text-field": ["get", "mapLabel"],
+        "text-font": ["Inter Medium", "Open Sans Semibold", "Arial Unicode MS Regular"],
+        "text-size": 11.5,
+        "text-max-width": 10,
+        "text-variable-anchor": ["left", "right", "top", "bottom"],
+        "text-radial-offset": 1.25,
+        "text-justify": "auto",
+        "text-optional": true
+      },
+      paint: {
+        "icon-emissive-strength": 1,
+        "text-color": isDark ? "#f5f5f4" : "#1c1917",
+        "text-halo-color": isDark ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
+        "text-halo-width": 1.75,
+        "text-emissive-strength": 1
+      }
+    });
+  }
+
+  // User location blue dot (when requested via "Mi ubicación")
+  const userGeoJson = {
+    type: "FeatureCollection",
+    features: userCoords
+      ? [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: userCoords },
+            properties: {}
+          }
+        ]
+      : []
+  };
+
+  if (!map.getSource(USER_LOCATION_SOURCE_ID)) {
+    map.addSource(USER_LOCATION_SOURCE_ID, {
+      type: "geojson",
+      data: userGeoJson
+    });
+  } else {
+    map.getSource(USER_LOCATION_SOURCE_ID)?.setData(userGeoJson);
+  }
+
+  if (!map.getLayer(USER_LOCATION_HALO_LAYER_ID)) {
+    map.addLayer({
+      id: USER_LOCATION_HALO_LAYER_ID,
+      type: "circle",
+      source: USER_LOCATION_SOURCE_ID,
+      paint: {
+        "circle-radius": 16,
+        "circle-color": "#3b82f6",
+        "circle-opacity": 0.24,
+        "circle-emissive-strength": 1
+      }
+    });
+  }
+
+  if (!map.getLayer(USER_LOCATION_DOT_LAYER_ID)) {
+    map.addLayer({
+      id: USER_LOCATION_DOT_LAYER_ID,
+      type: "circle",
+      source: USER_LOCATION_SOURCE_ID,
+      paint: {
+        "circle-radius": 6.5,
+        "circle-color": "#2563eb",
+        "circle-stroke-width": 2.5,
+        "circle-stroke-color": "#ffffff",
+        "circle-emissive-strength": 1
+      }
+    });
+  }
+}
+
 export function IncidentsMap({
   className,
   highlightedIncidentId = null,
-  viewportPadding
+  selectedIncident = null,
+  onSelectIncident,
+  onMapInteract
 }: {
   className?: string;
   highlightedIncidentId?: number | null;
-  viewportPadding?: MapViewportPadding;
+  selectedIncident?: IncidentListItem | null;
+  onSelectIncident?: (incident: IncidentListItem | null) => void;
+  onMapInteract?: () => void;
 }) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data, isPending, isError } = useIncidentsQuery(search);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
-  const viewportPaddingRef = useRef<MapViewportPadding | undefined>(viewportPadding);
+  const onSelectIncidentRef = useRef(onSelectIncident);
+  const onMapInteractRef = useRef(onMapInteract);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapboxMap | null>(null);
-  const mapboxRef = useRef<MapboxNamespace | null>(null);
-  const markersRef = useRef<IncidentMapMarker[]>([]);
-  const markerLabelsVisibleRef = useRef(shouldShowIncidentMarkerLabel(search.zoom ?? DEFAULT_ZOOM));
-  const highlightedIncidentIdRef = useRef<number | null>(highlightedIncidentId);
   const didInitialFitRef = useRef(false);
+  const selectedMarkerRef = useRef<MapboxMarker | null>(null);
+  const [selectedMarkerEl, setSelectedMarkerEl] = useState<HTMLDivElement | null>(null);
+
+  const [styleMode, setStyleMode] = useState<MapStyleMode>("standard");
+  const styleModeRef = useRef<MapStyleMode>(styleMode);
+  const [mapBearing, setMapBearing] = useState(0);
+  const [mapPitch, setMapPitch] = useState(0);
+  const [locating, setLocating] = useState(false);
+  const [locationNotice, setLocationNotice] = useState<string | null>(null);
+  const userCoordsRef = useRef<[number, number] | null>(null);
+
+  const selectedIncidentId = selectedIncident?.id ?? null;
+  const selectedIncidentIdRef = useRef<number | null>(selectedIncidentId);
+  const hoveredIncidentIdRef = useRef<number | null>(highlightedIncidentId);
 
   const hasSearchBounds =
     search.northBound != null &&
@@ -560,38 +661,127 @@ export function IncidentsMap({
   const initialZoomRef = useRef(search.zoom ?? DEFAULT_ZOOM);
 
   const incidents = data?.data ?? [];
-  const featureCollection = useMemo(() => toIncidentFeatureCollection(incidents), [incidents]);
+  const incidentsById = useMemo(() => {
+    const map = new Map<number, IncidentListItem>();
+    for (const item of incidents) {
+      map.set(item.id, item);
+    }
+    return map;
+  }, [incidents]);
+  const incidentsByIdRef = useRef(incidentsById);
+
+  const featureCollection = useMemo(() => toFeatureCollection(incidents), [incidents]);
   const featureCollectionRef = useRef(featureCollection);
 
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
 
   useEffect(() => {
+    onSelectIncidentRef.current = onSelectIncident;
+    onMapInteractRef.current = onMapInteract;
+  }, [onSelectIncident, onMapInteract]);
+
+  useEffect(() => {
+    incidentsByIdRef.current = incidentsById;
     featureCollectionRef.current = featureCollection;
-  }, [featureCollection]);
+  }, [incidentsById, featureCollection]);
 
   useEffect(() => {
     themeRef.current = theme;
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    applyBasemapTheme(map, theme, styleModeRef.current);
 
-    if (mapRef.current && mapReady) {
-      applyBasemapTheme(mapRef.current, theme);
+    try {
+      if (map.getLayer(POINT_LAYER_ID)) {
+        const isDark = theme === "dark";
+        map.setPaintProperty(POINT_LAYER_ID, "text-color", isDark ? "#f5f5f4" : "#1c1917");
+        map.setPaintProperty(
+          POINT_LAYER_ID,
+          "text-halo-color",
+          isDark ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)"
+        );
+      }
+    } catch {
+      // Ignore while style is reloading
     }
-  }, [theme, mapReady]);
+  }, [mapReady, theme]);
 
+  // Update hovered halo & hide the selected pin from the WebGL symbol layer (replaced by animated balloon)
   useEffect(() => {
-    highlightedIncidentIdRef.current = highlightedIncidentId;
+    selectedIncidentIdRef.current = selectedIncidentId;
+    hoveredIncidentIdRef.current = highlightedIncidentId;
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
 
-    for (const marker of markersRef.current) {
-      updateIncidentMarkerAppearance(marker, highlightedIncidentIdRef.current);
+    try {
+      if (map.getLayer(POINT_HALO_LAYER_ID)) {
+        map.setFilter(POINT_HALO_LAYER_ID, [
+          "all",
+          ["!", ["has", "point_count"]],
+          ["==", ["get", "id"], highlightedIncidentId ?? -1],
+          ["!=", ["get", "id"], selectedIncidentId ?? -1]
+        ]);
+      }
+      if (map.getLayer(POINT_LAYER_ID)) {
+        map.setFilter(POINT_LAYER_ID, [
+          "all",
+          ["!", ["has", "point_count"]],
+          ["!=", ["get", "id"], selectedIncidentId ?? -1]
+        ]);
+      }
+    } catch {
+      // Ignore while style is reloading
     }
-  }, [highlightedIncidentId]);
+  }, [mapReady, highlightedIncidentId, selectedIncidentId]);
+
+  // Mount a single Mapbox Marker for the selected incident's animated Apple Maps balloon pin
+  useEffect(() => {
+    const map = mapRef.current;
+    const mapboxgl = window.mapboxgl;
+
+    if (!mapReady || !map || !mapboxgl || !selectedIncident) {
+      selectedMarkerRef.current?.remove();
+      selectedMarkerRef.current = null;
+      setSelectedMarkerEl(null);
+      return;
+    }
+
+    const lng = Number(selectedIncident.longitude);
+    const lat = Number(selectedIncident.latitude);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+      selectedMarkerRef.current?.remove();
+      selectedMarkerRef.current = null;
+      setSelectedMarkerEl(null);
+      return;
+    }
+
+    const container = document.createElement("div");
+    container.style.pointerEvents = "none";
+
+    selectedMarkerRef.current?.remove();
+    const marker = new mapboxgl.Marker({
+      element: container,
+      anchor: "bottom",
+      offset: [0, 4]
+    })
+      .setLngLat([lng, lat])
+      .addTo(map);
+
+    selectedMarkerRef.current = marker;
+    setSelectedMarkerEl(container);
+
+    return () => {
+      marker.remove();
+      if (selectedMarkerRef.current === marker) {
+        selectedMarkerRef.current = null;
+      }
+    };
+  }, [mapReady, selectedIncident]);
 
   useEffect(() => {
     const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
-
-    if (!mapboxToken || !mapContainerRef.current) {
-      return;
-    }
+    if (!mapboxToken || !mapContainerRef.current) return;
 
     let cancelled = false;
 
@@ -599,42 +789,56 @@ export function IncidentsMap({
       try {
         ensureMapboxCss();
         const mapboxgl = await loadMapboxScript();
-
-        if (cancelled || !mapContainerRef.current) {
-          return;
-        }
+        if (cancelled || !mapContainerRef.current) return;
 
         mapboxgl.accessToken = mapboxToken;
 
         const map = new mapboxgl.Map({
           container: mapContainerRef.current,
-          style: "mapbox://styles/mapbox/standard",
-          config: { basemap: BASEMAP_CONFIG[themeRef.current] },
+          style: MAP_STYLE_URLS[styleModeRef.current],
+          config: {
+            basemap:
+              styleModeRef.current === "standard"
+                ? { ...BASEMAP_CONFIG[themeRef.current], ...BASEMAP_LABEL_CONFIG }
+                : { ...BASEMAP_LABEL_CONFIG }
+          },
           center: DEFAULT_CENTER,
           zoom: initialZoomRef.current,
           bearing: DEFAULT_BEARING,
           maxBounds: COSTA_RICA_BOUNDS
         });
 
-        map.addControl(new mapboxgl.NavigationControl(), "top-right");
+        // Desktop-only zoom buttons (hidden on mobile via CSS); custom compass lives in our Apple Maps control stack
+        map.addControl(
+          new mapboxgl.NavigationControl({ showCompass: false, showZoom: true }),
+          "top-right"
+        );
+        map.addControl(new mapboxgl.ScaleControl({ maxWidth: 96, unit: "metric" }), "bottom-right");
+
         mapRef.current = map;
-        mapboxRef.current = mapboxgl;
+
+        const setupLayers = () => {
+          applyBasemapTheme(map, themeRef.current, styleModeRef.current);
+          ensureIncidentLayers(
+            map,
+            featureCollectionRef.current,
+            hoveredIncidentIdRef.current,
+            selectedIncidentIdRef.current,
+            themeRef.current,
+            userCoordsRef.current
+          );
+        };
+
+        map.on("styleimagemissing", (event: { id?: string }) => {
+          if (event.id) {
+            registerBadgeIcon(map, event.id);
+          }
+        });
+
+        map.on("style.load", setupLayers);
 
         map.on("load", () => {
-          if (viewportPaddingRef.current) {
-            map.setPadding(viewportPaddingRef.current);
-          }
-
-          map.addSource(TERRAIN_SOURCE_ID, {
-            type: "raster-dem",
-            url: TERRAIN_SOURCE_URL,
-            tileSize: 512,
-            maxzoom: 14
-          });
-          map.setTerrain({
-            source: TERRAIN_SOURCE_ID,
-            exaggeration: TERRAIN_EXAGGERATION
-          });
+          setupLayers();
 
           if (initialBoundsRef.current) {
             map.fitBounds(initialBoundsRef.current, {
@@ -648,34 +852,93 @@ export function IncidentsMap({
             didInitialFitRef.current = featureCollectionRef.current.features.length > 0;
           }
 
-          markersRef.current = renderIncidentMarkers(
-            mapboxgl,
-            map,
-            featureCollectionRef.current.features,
-            markersRef.current,
-            markerLabelsVisibleRef.current,
-            () => highlightedIncidentIdRef.current,
-            (href) => {
-              void navigate({ to: href as any });
-            }
-          );
-
-          const syncMarkerLabelVisibility = () => {
-            const shouldShowLabels = shouldShowIncidentMarkerLabel(map.getZoom());
-
-            if (shouldShowLabels === markerLabelsVisibleRef.current) {
-              return;
-            }
-
-            markerLabelsVisibleRef.current = shouldShowLabels;
-            setIncidentMarkersLabelVisibility(markersRef.current, shouldShowLabels);
-          };
-
-          syncMarkerLabelVisibility();
-
-          map.on("zoom", syncMarkerLabelVisibility);
-
           setMapReady(true);
+        });
+
+        // Nearest-center tap/click handler for clusters and incident pins
+        map.on("click", (event: { point: { x: number; y: number } }) => {
+          const bbox: [[number, number], [number, number]] = [
+            [event.point.x - HIT_RADIUS_PX, event.point.y - HIT_RADIUS_PX],
+            [event.point.x + HIT_RADIUS_PX, event.point.y + HIT_RADIUS_PX]
+          ];
+
+          const hits = map.queryRenderedFeatures(bbox, {
+            layers: [POINT_LAYER_ID, CLUSTER_LAYER_ID].filter((id) => Boolean(map.getLayer(id)))
+          });
+
+          if (hits.length === 0) {
+            onSelectIncidentRef.current?.(null);
+            return;
+          }
+
+          // Pick the hit whose projected center is closest to the tap point
+          // (queryRenderedFeatures returns render order, not distance order)
+          let closest = hits[0];
+          let closestDistSq = Infinity;
+
+          for (const hit of hits) {
+            const coords = hit.geometry?.coordinates;
+            if (!coords) continue;
+            const projected = map.project(coords);
+            const dx = projected.x - event.point.x;
+            const dy = projected.y - event.point.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < closestDistSq) {
+              closestDistSq = distSq;
+              closest = hit;
+            }
+          }
+
+          if (!closest) {
+            onSelectIncidentRef.current?.(null);
+            return;
+          }
+
+          if (closest.layer?.id === CLUSTER_LAYER_ID) {
+            const clusterId = Number(closest.properties?.cluster_id);
+            const coords = closest.geometry?.coordinates;
+            const source = map.getSource(INCIDENTS_SOURCE_ID);
+            if (!Number.isFinite(clusterId) || !coords || !source) return;
+
+            source.getClusterExpansionZoom(clusterId, (err, zoom) => {
+              if (err || zoom == null) return;
+              map.easeTo({
+                center: coords,
+                zoom: Math.min(zoom + 0.5, 15),
+                duration: prefersReducedMotion() ? 0 : 360
+              });
+            });
+            return;
+          }
+
+          if (closest.layer?.id === POINT_LAYER_ID) {
+            const incidentId = Number(closest.properties?.id);
+            const incident = incidentsByIdRef.current.get(incidentId) ?? null;
+            onSelectIncidentRef.current?.(incident);
+          }
+        });
+
+        map.on("mousemove", (event: { point: { x: number; y: number } }) => {
+          const bbox: [[number, number], [number, number]] = [
+            [event.point.x - 10, event.point.y - 10],
+            [event.point.x + 10, event.point.y + 10]
+          ];
+          const hits = map.queryRenderedFeatures(bbox, {
+            layers: [POINT_LAYER_ID, CLUSTER_LAYER_ID].filter((id) => Boolean(map.getLayer(id)))
+          });
+          map.getCanvas().style.cursor = hits.length > 0 ? "pointer" : "";
+        });
+
+        map.on("dragstart", () => {
+          onMapInteractRef.current?.();
+        });
+
+        map.on("rotate", () => {
+          setMapBearing(map.getBearing());
+        });
+
+        map.on("pitch", () => {
+          setMapPitch(map.getPitch());
         });
 
         map.on("moveend", () => {
@@ -698,7 +961,6 @@ export function IncidentsMap({
         const resizeObserver = new ResizeObserver(() => {
           map.resize();
         });
-
         resizeObserver.observe(mapContainerRef.current);
 
         return () => {
@@ -719,96 +981,203 @@ export function IncidentsMap({
     return () => {
       cancelled = true;
       cleanupObserver?.();
-
-      for (const marker of markersRef.current) {
-        if (marker.cleanup) {
-          marker.cleanup();
-        } else {
-          marker.marker.remove();
-        }
-      }
-      markersRef.current = [];
-
       mapRef.current?.remove();
       mapRef.current = null;
-      mapboxRef.current = null;
     };
   }, [navigate]);
 
+  // Sync incident GeoJSON source when query data updates
   useEffect(() => {
     const map = mapRef.current;
-    const mapboxgl = mapboxRef.current;
+    if (!map || !map.isStyleLoaded()) return;
 
-    if (!map || !mapboxgl || !map.isStyleLoaded()) {
-      return;
+    // Register any new type icons before updating the GeoJSON data
+    for (const feature of featureCollection.features) {
+      registerBadgeIcon(map, feature.properties.iconId);
     }
 
-    markersRef.current = renderIncidentMarkers(
-      mapboxgl,
-      map,
-      featureCollection.features,
-      markersRef.current,
-      shouldShowIncidentMarkerLabel(map.getZoom()),
-      () => highlightedIncidentIdRef.current,
-      (href) => {
-        void navigate({ to: href as any });
-      }
-    );
-    markerLabelsVisibleRef.current = shouldShowIncidentMarkerLabel(map.getZoom());
+    const source = map.getSource(INCIDENTS_SOURCE_ID);
+    if (source) {
+      source.setData(featureCollection);
+    } else {
+      ensureIncidentLayers(
+        map,
+        featureCollection,
+        hoveredIncidentIdRef.current,
+        selectedIncidentIdRef.current,
+        themeRef.current,
+        userCoordsRef.current
+      );
+    }
 
-    if (!hasSearchBounds && !didInitialFitRef.current) {
+    if (!hasSearchBounds && !didInitialFitRef.current && featureCollection.features.length > 0) {
       fitToFeatures(map, featureCollection.features, true);
-      didInitialFitRef.current = featureCollection.features.length > 0;
+      didInitialFitRef.current = true;
     }
   }, [featureCollection, hasSearchBounds]);
 
-  const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
+  const handleToggleStyle = () => {
+    const next: MapStyleMode = styleMode === "standard" ? "satellite" : "standard";
+    styleModeRef.current = next;
+    setStyleMode(next);
+    mapRef.current?.setStyle(MAP_STYLE_URLS[next]);
+  };
 
-  useEffect(() => {
-    viewportPaddingRef.current = viewportPadding;
-    const map = mapRef.current;
-    if (!map || !viewportPadding) {
+  const handleResetNorth = () => {
+    mapRef.current?.easeTo({
+      bearing: 0,
+      pitch: 0,
+      duration: prefersReducedMotion() ? 0 : 320
+    });
+  };
+
+  const handleLocateMe = () => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setLocationNotice("Geolocalización no disponible");
+      window.setTimeout(() => setLocationNotice(null), 2500);
       return;
     }
 
-    map.easeTo({ padding: viewportPadding, duration: 280 });
-  }, [
-    viewportPadding?.top,
-    viewportPadding?.right,
-    viewportPadding?.bottom,
-    viewportPadding?.left
-  ]);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        const coords: [number, number] = [position.coords.longitude, position.coords.latitude];
+        userCoordsRef.current = coords;
+
+        const map = mapRef.current;
+        if (map) {
+          map.getSource(USER_LOCATION_SOURCE_ID)?.setData({
+            type: "FeatureCollection",
+            features: [
+              {
+                type: "Feature",
+                geometry: { type: "Point", coordinates: coords },
+                properties: {}
+              }
+            ]
+          });
+          map.easeTo({
+            center: coords,
+            zoom: 13,
+            duration: prefersReducedMotion() ? 0 : 500
+          });
+        }
+      },
+      () => {
+        setLocating(false);
+        setLocationNotice("No se pudo obtener tu ubicación");
+        window.setTimeout(() => setLocationNotice(null), 2500);
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  const showDynamicCompass = Math.abs(mapBearing) > 1 || mapPitch > 1;
+  const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
 
   if (!mapboxToken) {
     return (
       <div
         className={cn("flex size-full min-h-0 items-center justify-center bg-muted/20", className)}>
-        <p className="px-6 text-center text-sm text-muted-foreground">
-          Configura <code>VITE_MAPBOX_TOKEN</code> para habilitar el mapa.
+        <p className="text-sm text-muted-foreground">
+          Configura <code>VITE_MAPBOX_TOKEN</code> para ver el mapa.
         </p>
       </div>
     );
   }
 
   return (
-    <div className={cn("relative size-full min-h-0 overflow-hidden", className)}>
-      {!mapReady && <Skeleton className="absolute inset-0 rounded-none" />}
+    <div className={cn("relative size-full min-h-0 overflow-hidden bg-muted/20", className)}>
       <div
         ref={mapContainerRef}
-        className="h-full w-full"
+        className="size-full"
       />
 
-      {isPending && (
-        <div className="absolute top-3 left-3 rounded-md bg-background/90 px-2 py-1 text-xs text-muted-foreground shadow-sm">
-          Actualizando incidentes...
+      {!mapReady && !mapError && <Skeleton className="absolute inset-0 rounded-none" />}
+
+      {mapError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-background/80 p-4 text-center">
+          <p className="text-sm text-muted-foreground">{mapError}</p>
         </div>
       )}
 
-      {(mapError || isError) && (
-        <div className="absolute inset-x-3 bottom-3 rounded-md border border-border bg-background/95 px-3 py-2 text-sm text-muted-foreground shadow-sm">
-          {mapError ?? "Ocurrió un error cargando los incidentes del mapa."}
+      {/* Apple Maps-style floating top-right control stack (mobile & desktop) */}
+      <div className="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-20 flex flex-col gap-2 sm:top-[6.25rem] sm:right-2.5">
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150">
+          <button
+            type="button"
+            onClick={handleToggleStyle}
+            aria-label={
+              styleMode === "standard" ? "Cambiar a vista satélite" : "Cambiar a mapa estándar"
+            }
+            title={styleMode === "standard" ? "Vista satélite" : "Mapa estándar"}
+            className="inline-flex size-11 cursor-pointer touch-manipulation items-center justify-center text-foreground transition-colors hover:bg-accent/70 active:bg-accent sm:size-9">
+            {styleMode === "standard" ? (
+              <GlobeHemisphereWestIcon className="size-4.5" />
+            ) : (
+              <MapTrifoldIcon className="size-4.5 text-primary" />
+            )}
+          </button>
+
+          <div className="h-px bg-border/60" />
+
+          <button
+            type="button"
+            onClick={handleLocateMe}
+            disabled={locating}
+            aria-label="Centrar en mi ubicación"
+            title="Mi ubicación"
+            className="inline-flex size-11 cursor-pointer touch-manipulation items-center justify-center text-foreground transition-colors hover:bg-accent/70 active:bg-accent disabled:opacity-60 sm:size-9">
+            <NavigationArrowIcon
+              className={cn("size-4.5", locating && "animate-pulse text-primary")}
+              weight={userCoordsRef.current ? "fill" : "regular"}
+            />
+          </button>
+        </div>
+
+        {showDynamicCompass && (
+          <button
+            type="button"
+            onClick={handleResetNorth}
+            aria-label="Restablecer orientación al norte"
+            title="Restablecer norte"
+            className="inline-flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 transition-colors hover:bg-accent/70 sm:size-9">
+            <CompassIcon
+              className="size-5 text-primary"
+              style={{ transform: `rotate(${-mapBearing}deg)` }}
+            />
+          </button>
+        )}
+      </div>
+
+      {/* Top-center status & error pills — never hidden behind desktop sidebar or mobile sheet */}
+      {(isPending || locationNotice) && mapReady && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none absolute top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 z-30 -translate-x-1/2 rounded-full border border-border/80 bg-card/90 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl sm:top-4">
+          {locationNotice ?? "Actualizando incidentes..."}
         </div>
       )}
+
+      {isError && (
+        <div
+          role="alert"
+          className="absolute top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 z-30 -translate-x-1/2 rounded-full border border-destructive/40 bg-card/95 px-4 py-1.5 text-xs font-medium text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl sm:top-4">
+          No se pudieron cargar los incidentes.
+        </div>
+      )}
+
+      {selectedMarkerEl &&
+        selectedIncident &&
+        createPortal(
+          <SelectedMapPin
+            incident={selectedIncident}
+            theme={theme}
+          />,
+          selectedMarkerEl
+        )}
     </div>
   );
 }

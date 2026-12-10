@@ -46,6 +46,7 @@ export type IncidentListItem = IncidentCardItem & {
   latitude: number;
   longitude: number;
   isTemporaryCoordinates: boolean;
+  generalTypeLabel: string | null;
   typeLabel: string;
 };
 

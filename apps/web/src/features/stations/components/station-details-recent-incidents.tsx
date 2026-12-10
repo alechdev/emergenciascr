@@ -13,14 +13,33 @@ export function StationDetailsRecentIncidents() {
   const { station } = Route.useLoaderData();
   const { data } = useSuspenseQuery(stationRecentIncidentsQueryOptions({ name: station.name }));
 
-  const lat = parseFloat(station.latitude);
-  const lng = parseFloat(station.longitude);
+  const lat = Number.parseFloat(station.latitude);
+  const lng = Number.parseFloat(station.longitude);
+  const hasCoordinates = Number.isFinite(lat) && Number.isFinite(lng);
   const delta = 0.04;
 
+  if (data.incidents.length === 0) {
+    return (
+      <section className="rounded-2xl border border-border/70 bg-card p-8 text-center shadow-(--shadow-tactile-surface)">
+        <p className="text-sm text-muted-foreground">
+          No hay incidentes recientes para esta estación.
+        </p>
+      </section>
+    );
+  }
+
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <h2 className="text-lg font-semibold">Últimos incidentes</h2>
+    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface)">
+      <div className="divide-y divide-border/60">
+        {data.incidents.map((incident) => (
+          <StationDetailsIncidentCard
+            key={incident.id}
+            incident={incident}
+          />
+        ))}
+      </div>
+
+      {hasCoordinates && (
         <Link
           to="/incidentes"
           search={{
@@ -32,40 +51,23 @@ export function StationDetailsRecentIncidents() {
             westBound: lng - delta,
             zoom: 13
           }}
-          className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
-          Ver todos
-          <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          className="flex min-h-11 items-center justify-center gap-1.5 border-t border-border/60 px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/35 hover:text-foreground">
+          Ver todos los incidentes en el mapa
+          <ArrowRightIcon className="size-4" />
         </Link>
-      </div>
-      {data.incidents.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          No hay incidentes recientes para esta estación.
-        </p>
-      ) : (
-        <div className="flex flex-col gap-2">
-          {data.incidents.map((incident) => (
-            <StationDetailsIncidentCard
-              key={incident.id}
-              incident={incident}
-            />
-          ))}
-        </div>
       )}
     </section>
   );
 }
 
-export function StationDetailsRecentIncidentsSkeleton({ count = 5 }: { count?: number }) {
+export function StationDetailsRecentIncidentsSkeleton({ count = 4 }: { count?: number }) {
   const keys = Array.from({ length: count }, (_, i) => i + 1);
 
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Últimos incidentes</h2>
-      <div className="flex flex-col gap-2">
-        {keys.map((key) => (
-          <StationDetailsIncidentCardSkeleton key={key} />
-        ))}
-      </div>
+    <section className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-tactile-surface)">
+      {keys.map((key) => (
+        <StationDetailsIncidentCardSkeleton key={key} />
+      ))}
     </section>
   );
 }

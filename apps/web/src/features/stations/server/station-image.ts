@@ -1,5 +1,7 @@
 import { glass } from "@dicebear/collection";
 import { createAvatar } from "@dicebear/core";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 import {
   buildImgproxyUrl as buildImgproxyUrlBase,
@@ -10,6 +12,9 @@ import { existsInS3, getFromS3 } from "@/features/shared/server/s3";
 const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png"] as const;
 const IMAGE_SIZE = { width: 800, height: 600 };
 const DICEBEAR_SIZE = 800;
+const SAFE_STATION_KEY_RE = /^[A-Za-z0-9_-]+$/;
+
+export type StationBannerVariant = "desktop" | "mobile";
 
 type ImageExtension = (typeof IMAGE_EXTENSIONS)[number];
 
@@ -51,6 +56,33 @@ async function stationHasImageInS3(stationKey: string): Promise<boolean> {
   return false;
 }
 
+async function getStationBannerAsset(
+  stationKey: string,
+  variant: StationBannerVariant = "desktop"
+): Promise<Buffer | null> {
+  const normalizedKey = stationKey.trim();
+  if (!SAFE_STATION_KEY_RE.test(normalizedKey)) {
+    return null;
+  }
+
+  const filename = variant === "mobile" ? `${normalizedKey}-mobile.webp` : `${normalizedKey}.webp`;
+  const candidates = [
+    join(process.cwd(), "public", "assets", "stations", filename),
+    join(process.cwd(), "dist", "client", "assets", "stations", filename),
+    join(process.cwd(), "apps", "web", "public", "assets", "stations", filename)
+  ];
+
+  for (const candidate of candidates) {
+    try {
+      return await readFile(candidate);
+    } catch {
+      // Try next candidate path.
+    }
+  }
+
+  return null;
+}
+
 function createDicebearAvatar(seed: string): string {
   return createAvatar(glass, { seed, size: DICEBEAR_SIZE }).toString();
 }
@@ -59,6 +91,7 @@ export {
   buildImgproxyUrl,
   buildOriginalSourceUrl,
   createDicebearAvatar,
+  getStationBannerAsset,
   getStationImage,
   stationHasImageInS3
 };

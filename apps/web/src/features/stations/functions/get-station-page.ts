@@ -102,7 +102,7 @@ export const getStationPage = createServerFn({ method: "GET" })
         fax: station.fax,
         email: station.email,
         isOperative: station.isOperative,
-        imageUrl: buildStationImageUrl(station.name)
+        imageUrl: buildStationImageUrl(station.name, station.stationKey)
       },
       yearIncidentCount: heatmapDays.reduce((sum, day) => sum + day.count, 0),
       highlightedIncidents: highlighted.data.map(mapStationPageIncident),

@@ -71,7 +71,7 @@ export const listStations = createServerFn({ method: "GET" })
           displayName: formatStationName(station.name),
           stationKey: station.stationKey,
           address: station.address ? formatAddress(station.address) : null,
-          imageUrl: buildStationImageUrl(station.name)
+          imageUrl: buildStationImageUrl(station.name, station.stationKey)
         })
       ),
       meta

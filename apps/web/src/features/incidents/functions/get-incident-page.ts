@@ -169,7 +169,7 @@ export const getIncidentPage = createServerFn({ method: "GET" })
         name: station.name,
         displayName: formatStationName(station.name),
         stationKey: station.key ?? "",
-        imageUrl: buildStationImageUrl(station.name),
+        imageUrl: buildStationImageUrl(station.name, station.key),
         isResponsible: station.isResponsible,
         vehicles: station.vehicles.map((vehicle) => ({
           internalNumber: vehicle.internalNumber,

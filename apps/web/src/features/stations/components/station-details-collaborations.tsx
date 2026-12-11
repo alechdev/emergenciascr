@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
+import { StationBannerImage } from "@/features/stations/components/station-banner-image";
 import { stationCollaborationsQueryOptions } from "@/features/stations/functions/get-station-collaborations";
 import { Route } from "@/routes/_dashboard/estaciones/$name";
 
@@ -40,9 +41,10 @@ function CollaborationCard({ station }: CollaborationCardProps) {
       params={{ name: encodeURIComponent(station.name) }}
       className="group block overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface) transition-shadow hover:shadow-md">
       <div className="relative aspect-2/1 w-full bg-muted">
-        <img
+        <StationBannerImage
           src={station.imageUrl}
           alt={station.displayName}
+          variant="mobile"
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
+import { StationBannerImage } from "@/features/stations/components/station-banner-image";
 import { cn } from "@/lib/utils";
 
 import type { StationListItem } from "@/features/stations/functions/list-stations";
@@ -14,9 +15,10 @@ export function StationCard({ station }: { station: StationListItem }) {
       <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface) transition-shadow group-hover:shadow-md">
         <div className="relative flex-shrink-0">
           <div className="aspect-3/2 w-full overflow-hidden bg-muted">
-            <img
+            <StationBannerImage
               src={station.imageUrl}
               alt={`Estación ${station.displayName}`}
+              variant="mobile"
               className="h-full w-full object-cover"
               loading="lazy"
               decoding="async"

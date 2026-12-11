@@ -85,14 +85,11 @@ export function IncidentsSearchHeader({
   const handleResetFilters = () => {
     void navigate({
       search: (prev) => ({
-        view: prev.view,
         q: prev.q,
         sort: prev.sort,
-        zoom: prev.zoom,
-        northBound: prev.northBound,
-        southBound: prev.southBound,
-        eastBound: prev.eastBound,
-        westBound: prev.westBound
+        map: prev.map,
+        center: prev.center,
+        span: prev.span
       }),
       replace: true,
       resetScroll: false

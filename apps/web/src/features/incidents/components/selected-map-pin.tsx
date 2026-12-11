@@ -2,7 +2,6 @@ import { WarningIcon } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
-import type { Theme } from "@/lib/theme";
 
 export function formatIncidentMapLabel(incident: {
   generalTypeLabel?: string | null;
@@ -28,7 +27,7 @@ export function formatIncidentMapLabel(incident: {
 
 interface SelectedMapPinProps {
   incident: IncidentListItem;
-  theme: Theme;
+  isDarkMap?: boolean;
 }
 
 /**
@@ -36,10 +35,10 @@ interface SelectedMapPinProps {
  * Glossy circular head with incident type image, smooth pin tip pointing to an anchor dot,
  * balloon-inflate + gentle left-right pendulum wobble animation, and haloed label underneath.
  */
-export function SelectedMapPin({ incident, theme }: SelectedMapPinProps) {
+export function SelectedMapPin({ incident, isDarkMap = false }: SelectedMapPinProps) {
   const reducedMotion = useReducedMotion();
   const label = formatIncidentMapLabel(incident);
-  const isDark = theme === "dark";
+  const isDark = isDarkMap;
 
   return (
     <div className="pointer-events-none relative flex flex-col items-center select-none">

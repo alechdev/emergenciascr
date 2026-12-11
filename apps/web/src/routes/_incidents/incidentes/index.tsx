@@ -24,7 +24,14 @@ import { filterStationsQueryOptions } from "@/features/incidents/functions/list-
 import { incidentTypesQueryOptions } from "@/features/incidents/functions/list-incident-types";
 import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
 import {
+  mapCenterSearchParam,
+  mapSpanSearchParam,
+  mapStyleSearchParam
+} from "@/features/incidents/lib/map-viewport";
+import {
   getIncidentsQueryOptions,
+  INCIDENTS_PAGE_SIZE,
+  useIncidentsCountQuery,
   useIncidentsQuery
 } from "@/features/incidents/lib/query-options";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
@@ -42,7 +49,6 @@ const isoDateTimeSearchParam = z.iso.datetime({ offset: true }).optional().catch
 
 export const Route = createFileRoute("/_incidents/incidentes/")({
   validateSearch: z.object({
-    view: z.enum(["map", "list"]).optional().catch("map"),
     sort: incidentsSortSchema.optional().catch("newest"),
     q: z.string().optional().catch(undefined),
     start: isoDateTimeSearchParam,
@@ -50,11 +56,9 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
     stations: z.array(z.string()).optional().catch(undefined),
     incidentCodes: z.array(z.string()).optional().catch(undefined),
     open: z.boolean().optional().catch(undefined),
-    northBound: z.number().optional().catch(undefined),
-    southBound: z.number().optional().catch(undefined),
-    eastBound: z.number().optional().catch(undefined),
-    westBound: z.number().optional().catch(undefined),
-    zoom: z.number().optional().catch(undefined)
+    map: mapStyleSearchParam,
+    center: mapCenterSearchParam,
+    span: mapSpanSearchParam
   }),
   ssr: false,
   staleTime: Infinity,
@@ -94,6 +98,9 @@ function IncidentesPage() {
   const search = Route.useSearch();
   const { data, isPending, isFetching, isError } = useIncidentsQuery(search);
   const incidents = data?.data ?? [];
+  const shouldFetchTotal = !isPending && incidents.length >= INCIDENTS_PAGE_SIZE;
+  const { data: countData } = useIncidentsCountQuery(search, shouldFetchTotal);
+  const totalCount = shouldFetchTotal ? (countData?.total ?? null) : null;
   const isMobile = useIsMobile();
 
   const [hoveredIncidentId, setHoveredIncidentId] = useState<number | null>(null);
@@ -227,6 +234,7 @@ function IncidentesPage() {
 
                 <IncidentsSummaryBar
                   count={incidents.length}
+                  totalCount={totalCount}
                   isPending={isPending}
                   isFetching={isFetching}
                 />
@@ -284,6 +292,7 @@ function IncidentesPage() {
                 />
                 <IncidentsSummaryBar
                   count={incidents.length}
+                  totalCount={totalCount}
                   isPending={isPending}
                   isFetching={isFetching}
                 />

@@ -373,11 +373,9 @@ export function IncidentsQuickChips({
   const handleResetFilters = () => {
     void navigate({
       search: (prev) => ({
-        zoom: prev.zoom,
-        northBound: prev.northBound,
-        southBound: prev.southBound,
-        eastBound: prev.eastBound,
-        westBound: prev.westBound
+        map: prev.map,
+        center: prev.center,
+        span: prev.span
       }),
       replace: true,
       resetScroll: false
@@ -540,11 +538,17 @@ export function IncidentsQuickChips({
 
 interface IncidentsSummaryBarProps {
   count: number;
+  totalCount?: number | null;
   isPending: boolean;
   isFetching: boolean;
 }
 
-export function IncidentsSummaryBar({ count, isPending, isFetching }: IncidentsSummaryBarProps) {
+export function IncidentsSummaryBar({
+  count,
+  totalCount,
+  isPending,
+  isFetching
+}: IncidentsSummaryBarProps) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const currentSort = (search.sort ?? "newest") as IncidentsSort;
@@ -561,11 +565,21 @@ export function IncidentsSummaryBar({ count, isPending, isFetching }: IncidentsS
     });
   };
 
+  const hasMoreTotal = totalCount != null && totalCount > count;
+
   return (
     <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
       <div className="flex items-center gap-1.5">
         {isPending ? (
           <span>Buscando incidentes...</span>
+        ) : hasMoreTotal ? (
+          <span className="tabular-nums">
+            Mostrando{" "}
+            <span className="font-medium text-foreground">{count.toLocaleString("es-CR")}</span> de{" "}
+            <span className="font-medium text-foreground">
+              {totalCount.toLocaleString("es-CR")}
+            </span>
+          </span>
         ) : (
           <span className="font-medium text-foreground tabular-nums">
             {count.toLocaleString("es-CR")} {count === 1 ? "incidente" : "incidentes"}

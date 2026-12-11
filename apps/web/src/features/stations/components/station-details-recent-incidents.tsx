@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
+import { formatMapCoordPair } from "@/features/incidents/lib/map-viewport";
 import {
   StationDetailsIncidentCard,
   StationDetailsIncidentCardSkeleton
@@ -16,7 +17,7 @@ export function StationDetailsRecentIncidents() {
   const lat = Number.parseFloat(station.latitude);
   const lng = Number.parseFloat(station.longitude);
   const hasCoordinates = Number.isFinite(lat) && Number.isFinite(lng);
-  const delta = 0.04;
+  const spanDelta = 0.08;
 
   if (data.incidents.length === 0) {
     return (
@@ -44,12 +45,8 @@ export function StationDetailsRecentIncidents() {
           to="/incidentes"
           search={{
             stations: [String(station.id)],
-            view: "map" as const,
-            northBound: lat + delta,
-            southBound: lat - delta,
-            eastBound: lng + delta,
-            westBound: lng - delta,
-            zoom: 13
+            center: formatMapCoordPair(lat, lng),
+            span: formatMapCoordPair(spanDelta, spanDelta)
           }}
           className="flex min-h-11 items-center justify-center gap-1.5 border-t border-border/60 px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/35 hover:text-foreground">
           Ver todos los incidentes en el mapa

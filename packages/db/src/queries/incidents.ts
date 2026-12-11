@@ -17,10 +17,7 @@ const dispatchIncidentTypes = alias(incidentTypes, "dispatch_incident_types");
 const specificDispatchIncidentTypes = alias(incidentTypes, "specific_dispatch_incident_types");
 const actualIncidentTypes = alias(incidentTypes, "actual_incident_types");
 const specificActualIncidentTypes = alias(incidentTypes, "specific_actual_incident_types");
-export type GetIncidentsParams = {
-  pageSize: number;
-  cursor?: number | null;
-  sort: string[];
+export type IncidentFilterParams = {
   q?: string | null;
   start?: Date | null;
   end?: Date | null;
@@ -36,9 +33,16 @@ export type GetIncidentsParams = {
   } | null;
 };
 
-export async function getIncidents(params: GetIncidentsParams) {
-  const { pageSize, cursor, sort, q, start, end, stations, ids, types, open, bounds } = params;
+export type GetIncidentsParams = IncidentFilterParams & {
+  pageSize: number;
+  cursor?: number | null;
+  sort: string[];
+};
 
+export type CountIncidentsParams = IncidentFilterParams;
+
+function buildIncidentWhereConditions(params: IncidentFilterParams): SQL[] {
+  const { q, start, end, stations, ids, types, open, bounds } = params;
   const whereConditions: SQL[] = [];
 
   if (ids && ids.length > 0) {
@@ -94,6 +98,61 @@ export async function getIncidents(params: GetIncidentsParams) {
     }
   }
 
+  if (bounds) {
+    const effectiveLatitude = sql<number>`
+      CASE
+        WHEN ${incidents.latitude}::double precision = 0 OR ${incidents.longitude}::double precision = 0
+          THEN COALESCE(
+            ${stationsTable.latitude}::double precision,
+            0
+          )
+        ELSE ${incidents.latitude}::double precision
+      END
+    `;
+
+    const effectiveLongitude = sql<number>`
+      CASE
+        WHEN ${incidents.latitude}::double precision = 0 OR ${incidents.longitude}::double precision = 0
+          THEN COALESCE(
+            ${stationsTable.longitude}::double precision,
+            0
+          )
+        ELSE ${incidents.longitude}::double precision
+      END
+    `;
+
+    whereConditions.push(sql`
+      ${effectiveLatitude} >= ${bounds.south}
+      AND ${effectiveLatitude} <= ${bounds.north}
+      AND ${effectiveLongitude} >= ${bounds.west}
+      AND ${effectiveLongitude} <= ${bounds.east}
+    `);
+  }
+
+  return whereConditions;
+}
+
+export async function countIncidents(params: CountIncidentsParams, database: Database = db) {
+  const whereConditions = buildIncidentWhereConditions(params);
+
+  const baseQuery = database
+    .select({
+      total: sql<number>`count(*)::int`
+    })
+    .from(incidents);
+
+  const query = params.bounds
+    ? baseQuery.leftJoin(stationsTable, eq(incidents.responsibleStation, stationsTable.id))
+    : baseQuery;
+
+  const [row] = await query.where(and(...whereConditions));
+  return row?.total ?? 0;
+}
+
+export async function getIncidents(params: GetIncidentsParams) {
+  const { pageSize, cursor, sort } = params;
+  const whereConditions = buildIncidentWhereConditions(params);
+
   const vehicleCounts = db
     .select({
       incidentId: dispatchedVehicles.incidentId,
@@ -111,37 +170,6 @@ export async function getIncidents(params: GetIncidentsParams) {
     .from(dispatchedStations)
     .groupBy(dispatchedStations.incidentId)
     .as("station_counts");
-
-  const effectiveLatitude = sql<number>`
-    CASE
-      WHEN ${incidents.latitude}::double precision = 0 OR ${incidents.longitude}::double precision = 0
-        THEN COALESCE(
-          ${stationsTable.latitude}::double precision,
-          0
-        )
-      ELSE ${incidents.latitude}::double precision
-    END
-  `;
-
-  const effectiveLongitude = sql<number>`
-    CASE
-      WHEN ${incidents.latitude}::double precision = 0 OR ${incidents.longitude}::double precision = 0
-        THEN COALESCE(
-          ${stationsTable.longitude}::double precision,
-          0
-        )
-      ELSE ${incidents.longitude}::double precision
-    END
-  `;
-
-  if (bounds) {
-    whereConditions.push(sql`
-      ${effectiveLatitude} >= ${bounds.south}
-      AND ${effectiveLatitude} <= ${bounds.north}
-      AND ${effectiveLongitude} >= ${bounds.west}
-      AND ${effectiveLongitude} <= ${bounds.east}
-    `);
-  }
 
   const query = db
     .select({

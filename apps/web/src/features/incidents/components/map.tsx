@@ -11,13 +11,18 @@ import {
   formatIncidentMapLabel,
   SelectedMapPin
 } from "@/features/incidents/components/selected-map-pin";
-import { useIncidentsQuery } from "@/features/incidents/lib/query-options";
+import {
+  boundsToViewport,
+  parseMapCenter,
+  viewportToBounds
+} from "@/features/incidents/lib/map-viewport";
+import { INCIDENTS_PAGE_SIZE, useIncidentsQuery } from "@/features/incidents/lib/query-options";
 import { Skeleton } from "@/features/shared/ui/skeleton";
-import { useTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { Route } from "@/routes/_incidents/incidentes";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
+import type { MapBounds, MapStyleMode } from "@/features/incidents/lib/map-viewport";
 
 const MAPBOX_SCRIPT_ID = "mapbox-gl-script";
 const MAPBOX_CSS_ID = "mapbox-gl-css";
@@ -26,13 +31,18 @@ const MAPBOX_CSS_HREF = "https://api.mapbox.com/mapbox-gl-js/v3.18.1/mapbox-gl.c
 
 const DEFAULT_CENTER: [number, number] = [-84.1, 9.93];
 const DEFAULT_ZOOM = 7;
+const MIN_ZOOM = 5;
 const DEFAULT_BEARING = 0;
-const COSTA_RICA_BOUNDS: [number, number, number, number] = [-86.2, 8.0, -82.0, 11.5];
+const COSTA_RICA_BOUNDS: [number, number, number, number] = [-89.5, 5.0, -79.0, 14.0];
 const TERRAIN_SOURCE_ID = "mapbox-dem";
 const TERRAIN_SOURCE_URL = "mapbox://mapbox.mapbox-terrain-dem-v1";
 const TERRAIN_EXAGGERATION = 1.2;
 
 const INCIDENTS_SOURCE_ID = "incidents-source";
+const COVERAGE_SOURCE_ID = "costa-rica-coverage";
+const COVERAGE_MASK_LAYER_ID = "costa-rica-coverage-mask";
+const COVERAGE_HATCH_ICON_ID = "coverage-outside-hatch";
+const COVERAGE_GEOJSON_URL = "/assets/costa-rica-coverage.geojson";
 const CLUSTER_LAYER_ID = "incidents-clusters";
 const CLUSTER_COUNT_LAYER_ID = "incidents-cluster-count";
 const POINT_HALO_LAYER_ID = "incidents-point-halo";
@@ -42,8 +52,6 @@ const USER_LOCATION_HALO_LAYER_ID = "user-location-halo";
 const USER_LOCATION_DOT_LAYER_ID = "user-location-dot";
 
 const HIT_RADIUS_PX = 16; // Plus 8-11px circle radius => ~48-54px effective touch target per HIG
-
-type MapStyleMode = "standard" | "satellite";
 
 const MAP_STYLE_URLS: Record<MapStyleMode, string> = {
   standard: "mapbox://styles/mapbox/standard",
@@ -57,17 +65,18 @@ const BASEMAP_LABEL_CONFIG = {
   showLandmarkIcons: false
 } as const;
 
-const BASEMAP_CONFIG: Record<Theme, { lightPreset: string; theme: string }> = {
-  light: { lightPreset: "day", theme: "default" },
-  dark: { lightPreset: "night", theme: "monochrome" }
-};
+// Always keep the basemap in light mode (even when UI is dark mode) for maximum map readability
+const BASEMAP_LIGHT_CONFIG = {
+  lightPreset: "day",
+  theme: "default"
+} as const;
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function applyBasemapTheme(map: MapboxMap, theme: Theme, styleMode: MapStyleMode) {
+function applyBasemapConfig(map: MapboxMap, styleMode: MapStyleMode) {
   try {
     map.setConfigProperty("basemap", "font", BASEMAP_LABEL_CONFIG.font);
     map.setConfigProperty(
@@ -82,13 +91,41 @@ function applyBasemapTheme(map: MapboxMap, theme: Theme, styleMode: MapStyleMode
   }
 
   if (styleMode !== "standard") return;
-  const config = BASEMAP_CONFIG[theme];
   try {
-    map.setConfigProperty("basemap", "lightPreset", config.lightPreset);
-    map.setConfigProperty("basemap", "theme", config.theme);
+    map.setConfigProperty("basemap", "lightPreset", BASEMAP_LIGHT_CONFIG.lightPreset);
+    map.setConfigProperty("basemap", "theme", BASEMAP_LIGHT_CONFIG.theme);
   } catch {
     // Ignore while style is transitioning
   }
+}
+
+function createDiagonalHatchImageData(): ImageData | null {
+  if (typeof document === "undefined") return null;
+  // Fine 4 CSS px tile (8px at 2x pixelRatio) so the hatch reads as a smooth uniform texture at all zoom levels
+  const size = 8;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  // Subtle dark-slate wash over out-of-coverage areas
+  ctx.fillStyle = "rgba(15, 23, 42, 0.14)";
+  ctx.fillRect(0, 0, size, size);
+
+  // Fine seamless 45-degree diagonal micro-hatch
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.24)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-2, size + 2);
+  ctx.lineTo(size + 2, -2);
+  ctx.moveTo(-2, 2);
+  ctx.lineTo(2, -2);
+  ctx.moveTo(size - 2, size + 2);
+  ctx.lineTo(size + 2, size - 2);
+  ctx.stroke();
+
+  return ctx.getImageData(0, 0, size, size);
 }
 
 const DEFAULT_BADGE_ICON_ID = "incident-badge:default";
@@ -405,12 +442,15 @@ function fitToFeatures(map: MapboxMap, features: IncidentPointFeature[], animate
   });
 }
 
-function roundCoordinate(value: number) {
-  return Math.round(value * 100000) / 100000;
-}
+const MOVEEND_DEBOUNCE_MS = 300;
 
-function roundZoom(value: number) {
-  return Math.round(value * 100) / 100;
+function isContainedInBounds(inner: MapBounds, outer: MapBounds): boolean {
+  return (
+    inner.north <= outer.north &&
+    inner.south >= outer.south &&
+    inner.east <= outer.east &&
+    inner.west >= outer.west
+  );
 }
 
 function ensureIncidentLayers(
@@ -418,9 +458,42 @@ function ensureIncidentLayers(
   data: IncidentFeatureCollection,
   hoveredId: number | null,
   selectedId: number | null,
-  theme: Theme,
+  styleMode: MapStyleMode,
   userCoords: [number, number] | null
 ) {
+  // Register seamless diagonal hatch pattern for out-of-coverage areas (outside Costa Rica)
+  if (!map.hasImage(COVERAGE_HATCH_ICON_ID)) {
+    const hatch = createDiagonalHatchImageData();
+    if (hatch) {
+      try {
+        map.addImage(COVERAGE_HATCH_ICON_ID, hatch, { pixelRatio: 2 });
+      } catch {
+        // Ignore duplicate race
+      }
+    }
+  }
+
+  if (!map.getSource(COVERAGE_SOURCE_ID)) {
+    map.addSource(COVERAGE_SOURCE_ID, {
+      type: "geojson",
+      data: COVERAGE_GEOJSON_URL
+    });
+  }
+
+  if (!map.getLayer(COVERAGE_MASK_LAYER_ID)) {
+    map.addLayer({
+      id: COVERAGE_MASK_LAYER_ID,
+      type: "fill",
+      slot: "middle",
+      source: COVERAGE_SOURCE_ID,
+      paint: {
+        "fill-pattern": COVERAGE_HATCH_ICON_ID,
+        "fill-opacity": 0.9,
+        "fill-antialias": false
+      }
+    });
+  }
+
   // Pre-register default badge and any unique incident type badges
   registerBadgeIcon(map, DEFAULT_BADGE_ICON_ID);
   const uniqueIconIds = new Set<string>();
@@ -519,7 +592,7 @@ function ensureIncidentLayers(
   }
 
   // Apple Maps-style unselected POI badges: circular type icon + auto-placed outlined type label
-  const isDark = theme === "dark";
+  const isDarkMap = styleMode === "satellite";
   if (!map.getLayer(POINT_LAYER_ID)) {
     map.addLayer({
       id: POINT_LAYER_ID,
@@ -542,8 +615,8 @@ function ensureIncidentLayers(
       },
       paint: {
         "icon-emissive-strength": 1,
-        "text-color": isDark ? "#f5f5f4" : "#1c1917",
-        "text-halo-color": isDark ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
+        "text-color": isDarkMap ? "#f5f5f4" : "#1c1917",
+        "text-halo-color": isDarkMap ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
         "text-halo-width": 1.75,
         "text-emissive-strength": 1
       }
@@ -619,18 +692,29 @@ export function IncidentsMap({
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data, isPending, isError } = useIncidentsQuery(search);
-  const { theme } = useTheme();
-  const themeRef = useRef(theme);
   const onSelectIncidentRef = useRef(onSelectIncident);
   const onMapInteractRef = useRef(onMapInteract);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapboxMap | null>(null);
   const didInitialFitRef = useRef(false);
+  const suppressNextMoveEndRef = useRef(false);
+  const moveEndTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchBounds = useMemo(
+    () => viewportToBounds(search.center, search.span),
+    [search.center, search.span]
+  );
+  const lastQueriedBoundsRef = useRef<MapBounds | null>(searchBounds);
+  const lastViewportRef = useRef<{ center?: string; span?: string }>({
+    center: search.center,
+    span: search.span
+  });
+  const fetchedCountRef = useRef<number>(INCIDENTS_PAGE_SIZE);
   const selectedMarkerRef = useRef<MapboxMarker | null>(null);
   const [selectedMarkerEl, setSelectedMarkerEl] = useState<HTMLDivElement | null>(null);
 
-  const [styleMode, setStyleMode] = useState<MapStyleMode>("standard");
+  const initialStyleMode: MapStyleMode = search.map === "satellite" ? "satellite" : "standard";
+  const [styleMode, setStyleMode] = useState<MapStyleMode>(initialStyleMode);
   const styleModeRef = useRef<MapStyleMode>(styleMode);
   const [mapBearing, setMapBearing] = useState(0);
   const [mapPitch, setMapPitch] = useState(0);
@@ -642,23 +726,19 @@ export function IncidentsMap({
   const selectedIncidentIdRef = useRef<number | null>(selectedIncidentId);
   const hoveredIncidentIdRef = useRef<number | null>(highlightedIncidentId);
 
-  const hasSearchBounds =
-    search.northBound != null &&
-    search.southBound != null &&
-    search.eastBound != null &&
-    search.westBound != null;
+  const hasSearchBounds = searchBounds !== null;
 
   const initialBoundsRef = useRef<[number, number, number, number] | null>(
-    hasSearchBounds
-      ? [
-          search.westBound as number,
-          search.southBound as number,
-          search.eastBound as number,
-          search.northBound as number
-        ]
+    searchBounds
+      ? [searchBounds.west, searchBounds.south, searchBounds.east, searchBounds.north]
       : null
   );
-  const initialZoomRef = useRef(search.zoom ?? DEFAULT_ZOOM);
+  const initialCenterRef = useRef<[number, number]>(
+    (() => {
+      const parsed = parseMapCenter(search.center);
+      return parsed ? [parsed.lng, parsed.lat] : DEFAULT_CENTER;
+    })()
+  );
 
   const incidents = data?.data ?? [];
   const incidentsById = useMemo(() => {
@@ -684,28 +764,26 @@ export function IncidentsMap({
   useEffect(() => {
     incidentsByIdRef.current = incidentsById;
     featureCollectionRef.current = featureCollection;
-  }, [incidentsById, featureCollection]);
+    fetchedCountRef.current = incidents.length;
+    lastQueriedBoundsRef.current = searchBounds;
+    lastViewportRef.current = { center: search.center, span: search.span };
+  }, [
+    incidentsById,
+    featureCollection,
+    incidents.length,
+    searchBounds,
+    search.center,
+    search.span
+  ]);
 
+  // Sync map style if `map` search param changes externally (e.g. browser back/forward)
   useEffect(() => {
-    themeRef.current = theme;
-    const map = mapRef.current;
-    if (!map || !mapReady) return;
-    applyBasemapTheme(map, theme, styleModeRef.current);
-
-    try {
-      if (map.getLayer(POINT_LAYER_ID)) {
-        const isDark = theme === "dark";
-        map.setPaintProperty(POINT_LAYER_ID, "text-color", isDark ? "#f5f5f4" : "#1c1917");
-        map.setPaintProperty(
-          POINT_LAYER_ID,
-          "text-halo-color",
-          isDark ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)"
-        );
-      }
-    } catch {
-      // Ignore while style is reloading
-    }
-  }, [mapReady, theme]);
+    const nextStyle: MapStyleMode = search.map === "satellite" ? "satellite" : "standard";
+    if (nextStyle === styleModeRef.current) return;
+    styleModeRef.current = nextStyle;
+    setStyleMode(nextStyle);
+    mapRef.current?.setStyle(MAP_STYLE_URLS[nextStyle]);
+  }, [search.map]);
 
   // Update hovered halo & hide the selected pin from the WebGL symbol layer (replaced by animated balloon)
   useEffect(() => {
@@ -799,11 +877,12 @@ export function IncidentsMap({
           config: {
             basemap:
               styleModeRef.current === "standard"
-                ? { ...BASEMAP_CONFIG[themeRef.current], ...BASEMAP_LABEL_CONFIG }
+                ? { ...BASEMAP_LIGHT_CONFIG, ...BASEMAP_LABEL_CONFIG }
                 : { ...BASEMAP_LABEL_CONFIG }
           },
-          center: DEFAULT_CENTER,
-          zoom: initialZoomRef.current,
+          center: initialCenterRef.current,
+          zoom: DEFAULT_ZOOM,
+          minZoom: MIN_ZOOM,
           bearing: DEFAULT_BEARING,
           maxBounds: COSTA_RICA_BOUNDS
         });
@@ -818,13 +897,13 @@ export function IncidentsMap({
         mapRef.current = map;
 
         const setupLayers = () => {
-          applyBasemapTheme(map, themeRef.current, styleModeRef.current);
+          applyBasemapConfig(map, styleModeRef.current);
           ensureIncidentLayers(
             map,
             featureCollectionRef.current,
             hoveredIncidentIdRef.current,
             selectedIncidentIdRef.current,
-            themeRef.current,
+            styleModeRef.current,
             userCoordsRef.current
           );
         };
@@ -841,15 +920,17 @@ export function IncidentsMap({
           setupLayers();
 
           if (initialBoundsRef.current) {
+            suppressNextMoveEndRef.current = true;
             map.fitBounds(initialBoundsRef.current, {
-              padding: 40,
+              padding: 0,
               duration: 0,
-              maxZoom: 14
+              maxZoom: 18
             });
             didInitialFitRef.current = true;
-          } else {
+          } else if (featureCollectionRef.current.features.length > 0) {
+            suppressNextMoveEndRef.current = true;
             fitToFeatures(map, featureCollectionRef.current.features, false);
-            didInitialFitRef.current = featureCollectionRef.current.features.length > 0;
+            didInitialFitRef.current = true;
           }
 
           setMapReady(true);
@@ -941,21 +1022,61 @@ export function IncidentsMap({
           setMapPitch(map.getPitch());
         });
 
-        map.on("moveend", () => {
-          const bounds = map.getBounds();
+        map.on("movestart", () => {
+          if (moveEndTimerRef.current) {
+            clearTimeout(moveEndTimerRef.current);
+            moveEndTimerRef.current = null;
+          }
+        });
 
-          void navigate({
-            search: (prev) => ({
-              ...prev,
-              northBound: roundCoordinate(bounds.getNorth()),
-              southBound: roundCoordinate(bounds.getSouth()),
-              eastBound: roundCoordinate(bounds.getEast()),
-              westBound: roundCoordinate(bounds.getWest()),
-              zoom: roundZoom(map.getZoom())
-            }),
-            replace: true,
-            resetScroll: false
-          });
+        map.on("moveend", () => {
+          if (suppressNextMoveEndRef.current) {
+            suppressNextMoveEndRef.current = false;
+            return;
+          }
+
+          if (moveEndTimerRef.current) {
+            clearTimeout(moveEndTimerRef.current);
+          }
+
+          moveEndTimerRef.current = setTimeout(() => {
+            moveEndTimerRef.current = null;
+            const bounds = map.getBounds();
+            const nextViewport = boundsToViewport({
+              north: bounds.getNorth(),
+              south: bounds.getSouth(),
+              east: bounds.getEast(),
+              west: bounds.getWest()
+            });
+            const nextBounds = viewportToBounds(nextViewport.center, nextViewport.span);
+
+            // Skip refetch if the previous query already returned all incidents (< page cap)
+            // and the new viewport is strictly inside the already-fetched bounds (or unbounded query)
+            const prevBounds = lastQueriedBoundsRef.current;
+            if (nextBounds && fetchedCountRef.current < INCIDENTS_PAGE_SIZE) {
+              if (!prevBounds || isContainedInBounds(nextBounds, prevBounds)) {
+                return;
+              }
+            }
+
+            // Skip if quantized center/span haven't changed
+            if (
+              lastViewportRef.current.center === nextViewport.center &&
+              lastViewportRef.current.span === nextViewport.span
+            ) {
+              return;
+            }
+
+            void navigate({
+              search: (prev) => ({
+                ...prev,
+                center: nextViewport.center,
+                span: nextViewport.span
+              }),
+              replace: true,
+              resetScroll: false
+            });
+          }, MOVEEND_DEBOUNCE_MS);
         });
 
         const resizeObserver = new ResizeObserver(() => {
@@ -980,6 +1101,10 @@ export function IncidentsMap({
 
     return () => {
       cancelled = true;
+      if (moveEndTimerRef.current) {
+        clearTimeout(moveEndTimerRef.current);
+        moveEndTimerRef.current = null;
+      }
       cleanupObserver?.();
       mapRef.current?.remove();
       mapRef.current = null;
@@ -1005,12 +1130,13 @@ export function IncidentsMap({
         featureCollection,
         hoveredIncidentIdRef.current,
         selectedIncidentIdRef.current,
-        themeRef.current,
+        styleModeRef.current,
         userCoordsRef.current
       );
     }
 
     if (!hasSearchBounds && !didInitialFitRef.current && featureCollection.features.length > 0) {
+      suppressNextMoveEndRef.current = true;
       fitToFeatures(map, featureCollection.features, true);
       didInitialFitRef.current = true;
     }
@@ -1021,6 +1147,14 @@ export function IncidentsMap({
     styleModeRef.current = next;
     setStyleMode(next);
     mapRef.current?.setStyle(MAP_STYLE_URLS[next]);
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        map: next === "satellite" ? "satellite" : undefined
+      }),
+      replace: true,
+      resetScroll: false
+    });
   };
 
   const handleResetNorth = () => {
@@ -1174,7 +1308,7 @@ export function IncidentsMap({
         createPortal(
           <SelectedMapPin
             incident={selectedIncident}
-            theme={theme}
+            isDarkMap={styleMode === "satellite"}
           />,
           selectedMarkerEl
         )}

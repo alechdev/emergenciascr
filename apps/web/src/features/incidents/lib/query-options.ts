@@ -1,14 +1,18 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
+import { incidentsCountQueryOptions } from "@/features/incidents/functions/count-incidents";
 import { incidentsListQueryOptions } from "@/features/incidents/functions/list-incidents";
 import { getDefaultIncidentsSearchRange } from "@/features/incidents/lib/date-range";
+import { viewportToBounds } from "@/features/incidents/lib/map-viewport";
 
+import type { IncidentsCountInput } from "@/features/incidents/functions/count-incidents";
 import type {
   IncidentsListInput,
   IncidentsSort
 } from "@/features/incidents/functions/list-incidents";
+import type { MapStyleMode } from "@/features/incidents/lib/map-viewport";
 
-const INCIDENTS_PAGE_SIZE = 100;
+export const INCIDENTS_PAGE_SIZE = 100;
 
 export type IncidentsSearchParams = {
   q?: string;
@@ -18,29 +22,22 @@ export type IncidentsSearchParams = {
   stations?: string[];
   incidentCodes?: string[];
   open?: boolean;
-  northBound?: number;
-  southBound?: number;
-  eastBound?: number;
-  westBound?: number;
+  map?: MapStyleMode;
+  center?: string;
+  span?: string;
 };
 
-function toIncidentsListInput(search: IncidentsSearchParams): IncidentsListInput {
+function toIncidentsFilterInput(search: IncidentsSearchParams): IncidentsCountInput {
   const stationIds = (search.stations ?? [])
     .map((stationId) => Number.parseInt(stationId, 10))
     .filter((stationId) => !Number.isNaN(stationId));
 
-  const hasBounds =
-    search.northBound != null &&
-    search.southBound != null &&
-    search.eastBound != null &&
-    search.westBound != null;
+  const bounds = viewportToBounds(search.center, search.span) ?? undefined;
 
   const defaultDateRange =
     search.start == null && search.end == null ? getDefaultIncidentsSearchRange() : undefined;
 
   return {
-    pageSize: INCIDENTS_PAGE_SIZE,
-    sort: search.sort ?? "newest",
     q: search.q,
     start: defaultDateRange?.start ?? search.start,
     end: defaultDateRange?.end ?? search.end,
@@ -48,14 +45,15 @@ function toIncidentsListInput(search: IncidentsSearchParams): IncidentsListInput
     types:
       search.incidentCodes && search.incidentCodes.length > 0 ? search.incidentCodes : undefined,
     open: search.open,
-    bounds: hasBounds
-      ? {
-          north: search.northBound as number,
-          south: search.southBound as number,
-          east: search.eastBound as number,
-          west: search.westBound as number
-        }
-      : undefined
+    bounds
+  };
+}
+
+function toIncidentsListInput(search: IncidentsSearchParams): IncidentsListInput {
+  return {
+    ...toIncidentsFilterInput(search),
+    pageSize: INCIDENTS_PAGE_SIZE,
+    sort: search.sort ?? "newest"
   };
 }
 
@@ -66,6 +64,16 @@ export function getIncidentsQueryOptions(search: IncidentsSearchParams) {
 export function useIncidentsQuery(search: IncidentsSearchParams) {
   return useQuery({
     ...getIncidentsQueryOptions(search),
+    staleTime: 60_000,
+    placeholderData: keepPreviousData
+  });
+}
+
+export function useIncidentsCountQuery(search: IncidentsSearchParams, enabled: boolean) {
+  return useQuery({
+    ...incidentsCountQueryOptions(toIncidentsFilterInput(search)),
+    enabled,
+    staleTime: 60_000,
     placeholderData: keepPreviousData
   });
 }

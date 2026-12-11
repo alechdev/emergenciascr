@@ -66,13 +66,14 @@ interface MobileBottomSheetProps {
   onSnapChange: (snap: SheetSnap) => void;
   onDragYChange?: (y: number | null) => void;
   externalDragY?: number | null;
-  showScrim?: boolean;
   header: React.ReactNode;
   children: React.ReactNode;
   ariaLabel?: string;
   className?: string;
-  scrimClassName?: string;
   peekHeightPx?: number;
+  /** Measure the header height so peek always clears the full header + floating tab bar (e.g. 1–3 line titles). */
+  autoPeekFromHeader?: boolean;
+  onPeekHeightChange?: (heightPx: number) => void;
   /** When true (secondary/stacked drawers), slides in cleanly from below the bottom edge. */
   animateFromBottom?: boolean;
 }
@@ -82,17 +83,18 @@ export function MobileBottomSheet({
   onSnapChange,
   onDragYChange,
   externalDragY = null,
-  showScrim = true,
   header,
   children,
   ariaLabel = "Resultados de incidentes",
   className,
-  scrimClassName,
   peekHeightPx = PEEK_BASE_PX,
+  autoPeekFromHeader = false,
+  onPeekHeightChange,
   animateFromBottom = false
 }: MobileBottomSheetProps) {
   const reducedMotion = useReducedMotion();
   const [viewportHeight, setViewportHeight] = React.useState(844);
+  const [measuredPeekHeight, setMeasuredPeekHeight] = React.useState<number | null>(null);
   const [dragY, setDragY] = React.useState<number | null>(null);
   const suppressHeaderClickRef = React.useRef(false);
   const headerRef = React.useRef<HTMLDivElement | null>(null);
@@ -124,9 +126,36 @@ export function MobileBottomSheet({
     };
   }, []);
 
+  React.useEffect(() => {
+    if (!autoPeekFromHeader) {
+      setMeasuredPeekHeight(null);
+      return;
+    }
+    const headerEl = headerRef.current;
+    if (!headerEl) return;
+
+    const updatePeek = () => {
+      // Reserve 76px below headerRef (72px floating MobileTabBar + 4px breathing room)
+      const nextPeek = Math.max(
+        peekHeightPx,
+        Math.ceil(headerEl.getBoundingClientRect().height) + 76
+      );
+      setMeasuredPeekHeight(nextPeek);
+      onPeekHeightChange?.(nextPeek);
+    };
+
+    updatePeek();
+    const observer = new ResizeObserver(updatePeek);
+    observer.observe(headerEl);
+    return () => observer.disconnect();
+  }, [autoPeekFromHeader, peekHeightPx, onPeekHeightChange]);
+
+  const effectivePeekHeightPx =
+    autoPeekFromHeader && measuredPeekHeight !== null ? measuredPeekHeight : peekHeightPx;
+
   const fullHeight = getMobileSheetHeight("full", viewportHeight);
-  const yPeek = getTranslateY("peek", viewportHeight, peekHeightPx, fullHeight);
-  const targetY = getTranslateY(snap, viewportHeight, peekHeightPx, fullHeight);
+  const yPeek = getTranslateY("peek", viewportHeight, effectivePeekHeightPx, fullHeight);
+  const targetY = getTranslateY(snap, viewportHeight, effectivePeekHeightPx, fullHeight);
   const effectiveDragY = dragY ?? externalDragY;
   const currentY = effectiveDragY ?? targetY;
 
@@ -135,7 +164,7 @@ export function MobileBottomSheet({
     targetY,
     yPeek,
     viewportHeight,
-    peekHeightPx,
+    peekHeightPx: effectivePeekHeightPx,
     fullHeight,
     onSnapChange,
     onDragYChange
@@ -145,7 +174,7 @@ export function MobileBottomSheet({
     targetY,
     yPeek,
     viewportHeight,
-    peekHeightPx,
+    peekHeightPx: effectivePeekHeightPx,
     fullHeight,
     onSnapChange,
     onDragYChange
@@ -198,7 +227,9 @@ export function MobileBottomSheet({
       if (finalY <= 0 && scrollTop > 0) {
         onSnapChange("full");
       } else {
-        onSnapChange(nearestSnapFromY(finalY, velocityY, viewportHeight, peekHeightPx, fullHeight));
+        onSnapChange(
+          nearestSnapFromY(finalY, velocityY, viewportHeight, effectivePeekHeightPx, fullHeight)
+        );
       }
     }
   };
@@ -463,67 +494,52 @@ export function MobileBottomSheet({
         : { type: "spring" as const, stiffness: 400, damping: 42, mass: 0.9 };
 
   return (
-    <>
-      {showScrim && snap === "full" && (
+    <motion.section
+      aria-label={ariaLabel}
+      initial={
+        animateFromBottom ? (reducedMotion ? { y: targetY, opacity: 0 } : { y: fullHeight }) : false
+      }
+      animate={{ y: currentY, opacity: 1 }}
+      exit={animateFromBottom ? (reducedMotion ? { opacity: 0 } : { y: fullHeight }) : undefined}
+      transition={transition}
+      style={{ height: fullHeight }}
+      className={cn(
+        "fixed inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-3xl border-t border-border/80 bg-card bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) will-change-transform sm:hidden",
+        className
+      )}>
+      {/* Draggable header area — vertical drags work everywhere (including starting from inputs/chips), horizontal panning passes through */}
+      <div
+        ref={headerRef}
+        onPointerDown={handleHeaderPointerDown}
+        onPointerMove={handleHeaderPointerMove}
+        onPointerUp={handleHeaderPointerEnd}
+        onPointerCancel={handleHeaderPointerEnd}
+        onClickCapture={(event) => {
+          if (suppressHeaderClickRef.current) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+        className="shrink-0 touch-pan-x select-none">
         <button
           type="button"
-          aria-label="Contraer panel"
-          onClick={() => onSnapChange("half")}
-          className={cn("fixed inset-0 z-25 bg-black/25 sm:hidden", scrimClassName)}
-        />
-      )}
+          data-sheet-handle
+          onClick={cycleSnap}
+          aria-label={`${ariaLabel} en tamaño ${SNAP_LABELS[snap]}. Toca o arrastra para cambiar altura.`}
+          className="flex w-full cursor-grab touch-none items-center justify-center pt-2.5 pb-2 active:cursor-grabbing">
+          <span className="h-1 w-10 rounded-full bg-muted-foreground/40" />
+        </button>
 
-      <motion.section
-        aria-label={ariaLabel}
-        initial={
-          animateFromBottom
-            ? reducedMotion
-              ? { y: targetY, opacity: 0 }
-              : { y: fullHeight }
-            : false
-        }
-        animate={{ y: currentY, opacity: 1 }}
-        exit={animateFromBottom ? (reducedMotion ? { opacity: 0 } : { y: fullHeight }) : undefined}
-        transition={transition}
-        style={{ height: fullHeight }}
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-3xl border-t border-border/80 bg-card bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) will-change-transform sm:hidden",
-          className
-        )}>
-        {/* Draggable header area — vertical drags work everywhere (including starting from inputs/chips), horizontal panning passes through */}
-        <div
-          ref={headerRef}
-          onPointerDown={handleHeaderPointerDown}
-          onPointerMove={handleHeaderPointerMove}
-          onPointerUp={handleHeaderPointerEnd}
-          onPointerCancel={handleHeaderPointerEnd}
-          onClickCapture={(event) => {
-            if (suppressHeaderClickRef.current) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-          }}
-          className="shrink-0 touch-pan-x select-none">
-          <button
-            type="button"
-            data-sheet-handle
-            onClick={cycleSnap}
-            aria-label={`${ariaLabel} en tamaño ${SNAP_LABELS[snap]}. Toca o arrastra para cambiar altura.`}
-            className="flex w-full cursor-grab touch-none items-center justify-center pt-2.5 pb-2 active:cursor-grabbing">
-            <span className="h-1 w-10 rounded-full bg-muted-foreground/40" />
-          </button>
+        <div className="px-4 pb-3">{header}</div>
+      </div>
 
-          <div className="px-4 pb-3">{header}</div>
-        </div>
-
-        {/* Scrollable body — always visible (viewport clips below the fold at peek/half) with continuous drag-to-scroll handoff */}
-        <div
-          ref={scrollBodyRef}
-          onWheel={handleBodyWheel}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-y-none border-t border-border/50 pb-[calc(6rem+env(safe-area-inset-bottom))]">
-          {children}
-        </div>
-      </motion.section>
-    </>
+      {/* Scrollable body — always visible (viewport clips below the fold at peek/half) with continuous drag-to-scroll handoff */}
+      <div
+        ref={scrollBodyRef}
+        onWheel={handleBodyWheel}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-y-none border-t border-border/50 pb-[calc(6rem+env(safe-area-inset-bottom))]">
+        {children}
+      </div>
+    </motion.section>
   );
 }

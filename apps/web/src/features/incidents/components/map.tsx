@@ -1185,37 +1185,54 @@ export function IncidentsMap({
           setMapReady(true);
         });
 
-        // Nearest-center tap/click handler for clusters and incident pins
+        // Tap/click handler for clusters, incident pins, and incident label text
         map.on("click", (event: { point: { x: number; y: number } }) => {
-          const bbox: [[number, number], [number, number]] = [
-            [event.point.x - HIT_RADIUS_PX, event.point.y - HIT_RADIUS_PX],
-            [event.point.x + HIT_RADIUS_PX, event.point.y + HIT_RADIUS_PX]
-          ];
+          const interactiveLayers = [POINT_LAYER_ID, POINT_LABEL_LAYER_ID, CLUSTER_LAYER_ID].filter(
+            (id) => Boolean(map.getLayer(id))
+          );
 
-          const hits = map.queryRenderedFeatures(bbox, {
-            layers: [POINT_LAYER_ID, CLUSTER_LAYER_ID].filter((id) => Boolean(map.getLayer(id)))
+          // Check direct hit under cursor first (so clicking directly on a label selects that exact incident)
+          const directBbox: [[number, number], [number, number]] = [
+            [event.point.x - 2, event.point.y - 2],
+            [event.point.x + 2, event.point.y + 2]
+          ];
+          const directHits = map.queryRenderedFeatures(directBbox, {
+            layers: interactiveLayers
           });
 
-          if (hits.length === 0) {
-            onSelectIncidentRef.current?.(null);
-            return;
-          }
+          let closest = directHits[0];
 
-          // Pick the hit whose projected center is closest to the tap point
-          // (queryRenderedFeatures returns render order, not distance order)
-          let closest = hits[0];
-          let closestDistSq = Infinity;
+          if (!closest) {
+            const bbox: [[number, number], [number, number]] = [
+              [event.point.x - HIT_RADIUS_PX, event.point.y - HIT_RADIUS_PX],
+              [event.point.x + HIT_RADIUS_PX, event.point.y + HIT_RADIUS_PX]
+            ];
 
-          for (const hit of hits) {
-            const coords = hit.geometry?.coordinates;
-            if (!coords) continue;
-            const projected = map.project(coords);
-            const dx = projected.x - event.point.x;
-            const dy = projected.y - event.point.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < closestDistSq) {
-              closestDistSq = distSq;
-              closest = hit;
+            const hits = map.queryRenderedFeatures(bbox, {
+              layers: interactiveLayers
+            });
+
+            if (hits.length === 0) {
+              onSelectIncidentRef.current?.(null);
+              return;
+            }
+
+            // Pick the hit whose projected center is closest to the tap point
+            // (queryRenderedFeatures returns render order, not distance order)
+            closest = hits[0];
+            let closestDistSq = Infinity;
+
+            for (const hit of hits) {
+              const coords = hit.geometry?.coordinates;
+              if (!coords) continue;
+              const projected = map.project(coords);
+              const dx = projected.x - event.point.x;
+              const dy = projected.y - event.point.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < closestDistSq) {
+                closestDistSq = distSq;
+                closest = hit;
+              }
             }
           }
 
@@ -1241,7 +1258,7 @@ export function IncidentsMap({
             return;
           }
 
-          if (closest.layer?.id === POINT_LAYER_ID) {
+          if (closest.layer?.id === POINT_LAYER_ID || closest.layer?.id === POINT_LABEL_LAYER_ID) {
             const incidentId = Number(closest.properties?.id);
             const incident = incidentsByIdRef.current.get(incidentId) ?? null;
             onSelectIncidentRef.current?.(incident);
@@ -1254,7 +1271,9 @@ export function IncidentsMap({
             [event.point.x + 10, event.point.y + 10]
           ];
           const hits = map.queryRenderedFeatures(bbox, {
-            layers: [POINT_LAYER_ID, CLUSTER_LAYER_ID].filter((id) => Boolean(map.getLayer(id)))
+            layers: [POINT_LAYER_ID, POINT_LABEL_LAYER_ID, CLUSTER_LAYER_ID].filter((id) =>
+              Boolean(map.getLayer(id))
+            )
           });
           map.getCanvas().style.cursor = hits.length > 0 ? "pointer" : "";
         });

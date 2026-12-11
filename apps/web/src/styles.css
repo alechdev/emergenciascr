@@ -740,7 +740,7 @@ html body[data-scroll-locked] {
   /* Keep Mapbox logo & attribution visible above the mobile sheet peek edge */
   .mapboxgl-ctrl-bottom-left,
   .mapboxgl-ctrl-bottom-right {
-    bottom: 11rem !important;
+    bottom: calc(var(--mobile-sheet-peek, 180px) + 0.25rem) !important;
   }
 }
 

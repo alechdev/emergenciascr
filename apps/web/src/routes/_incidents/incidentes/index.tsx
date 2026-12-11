@@ -109,6 +109,7 @@ function IncidentesPage() {
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobileSnap, setMobileSnap] = useState<SheetSnap>("half");
   const [placeDragY, setPlaceDragY] = useState<number | null>(null);
+  const [placePeekHeightPx, setPlacePeekHeightPx] = useState(196);
   const snapBeforeSearchRef = useRef<SheetSnap>("half");
   const placeOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -126,7 +127,10 @@ function IncidentesPage() {
     setPlaceDragY(null);
     setSelectedIncident(null);
     setPlaceDrawerIncident(null);
-  }, []);
+    if (isMobile) {
+      setMobileSnap("half");
+    }
+  }, [isMobile]);
 
   const handleSelectIncident = useCallback(
     (incident: IncidentListItem | null) => {
@@ -136,12 +140,18 @@ function IncidentesPage() {
       }
 
       setPlaceDragY(null);
-      setSelectedIncident(incident);
 
       if (!incident) {
+        const hadIncidentOpen = Boolean(selectedIncident || placeDrawerIncident);
+        setSelectedIncident(null);
         setPlaceDrawerIncident(null);
+        if (isMobile && hadIncidentOpen) {
+          setMobileSnap("half");
+        }
         return;
       }
+
+      setSelectedIncident(incident);
 
       if (!isMobile) {
         setPlaceDrawerIncident(incident);
@@ -161,7 +171,7 @@ function IncidentesPage() {
         setPlaceDrawerIncident(incident);
       }
     },
-    [isMobile, mobileSnap]
+    [isMobile, mobileSnap, selectedIncident, placeDrawerIncident]
   );
 
   // Panning the map collapses both drawers to peek only when an incident Place Card is open
@@ -172,8 +182,12 @@ function IncidentesPage() {
     }
   }, [isMobile, placeDrawerIncident, mobileSnap]);
 
+  const activeMobilePeekPx = placeDrawerIncident ? placePeekHeightPx : 180;
+
   return (
-    <div className="relative h-dvh w-full overflow-hidden overscroll-none sm:h-[calc(100dvh-var(--app-header-height))]">
+    <div
+      style={{ "--mobile-sheet-peek": `${activeMobilePeekPx}px` } as React.CSSProperties}
+      className="relative h-dvh w-full overflow-hidden overscroll-none sm:h-[calc(100dvh-var(--app-header-height))]">
       <JsonLdScript
         data={buildCollectionPageJsonLd({
           name: title,
@@ -265,7 +279,6 @@ function IncidentesPage() {
         snap={mobileSnap}
         onSnapChange={setMobileSnap}
         externalDragY={placeDragY}
-        showScrim={!placeDrawerIncident}
         header={
           <div className="flex flex-col gap-2.5">
             <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
@@ -319,8 +332,9 @@ function IncidentesPage() {
             animateFromBottom
             ariaLabel={`Detalle de ${placeDrawerIncident.title}`}
             className="z-40"
-            scrimClassName="z-35"
-            peekHeightPx={196}
+            peekHeightPx={180}
+            autoPeekFromHeader
+            onPeekHeightChange={setPlacePeekHeightPx}
             header={
               <SelectedIncidentHeader
                 incident={placeDrawerIncident}

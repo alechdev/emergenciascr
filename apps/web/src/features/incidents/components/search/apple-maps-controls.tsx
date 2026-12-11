@@ -322,6 +322,72 @@ export function IncidentsQuickChips({
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [mobileSheet, setMobileSheet] = useState<MobileFilterSection | null>(null);
+  const chipsContainerRef = useRef<HTMLDivElement | null>(null);
+  const suppressChipClickRef = useRef(false);
+  const chipDragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startScrollLeft: number;
+    moved: boolean;
+  } | null>(null);
+
+  const handleChipsPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const el = chipsContainerRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+
+    chipDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: el.scrollLeft,
+      moved: false
+    };
+  };
+
+  const handleChipsPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = chipDragRef.current;
+    const el = chipsContainerRef.current;
+    if (!state || !el || state.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - state.startX;
+    if (!state.moved) {
+      if (Math.abs(dx) < 4) return;
+      state.moved = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignore synthetic or already-released pointer IDs
+      }
+    }
+
+    el.scrollLeft = state.startScrollLeft - dx;
+  };
+
+  const handleChipsPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    const state = chipDragRef.current;
+    if (!state || state.pointerId !== event.pointerId) return;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    if (state.moved) {
+      suppressChipClickRef.current = true;
+      window.setTimeout(() => {
+        suppressChipClickRef.current = false;
+      }, 100);
+    }
+
+    chipDragRef.current = null;
+  };
+
+  const handleChipsWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const el = chipsContainerRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      el.scrollLeft += event.deltaY;
+    }
+  };
 
   const stationItems = useMemo(
     () =>
@@ -377,17 +443,28 @@ export function IncidentsQuickChips({
     });
   };
 
-  const handleResetDates = () => {
+  const handleResetActiveSheet = () => {
     void navigate({
-      search: (prev) => ({
-        ...prev,
-        start: undefined,
-        end: undefined
-      }),
+      search: (prev) => {
+        if (mobileSheet === "stations") {
+          return { ...prev, stations: undefined };
+        }
+        if (mobileSheet === "types") {
+          return { ...prev, incidentCodes: undefined };
+        }
+        return { ...prev, start: undefined, end: undefined };
+      },
       replace: true,
       resetScroll: false
     });
   };
+
+  const activeSheetHasSelection =
+    mobileSheet === "stations"
+      ? stationsCount > 0
+      : mobileSheet === "types"
+        ? typesCount > 0
+        : hasCustomDates;
 
   const mobileSheetTitle =
     mobileSheet === "stations"
@@ -398,8 +475,20 @@ export function IncidentsQuickChips({
 
   return (
     <div
+      ref={chipsContainerRef}
+      onPointerDown={handleChipsPointerDown}
+      onPointerMove={handleChipsPointerMove}
+      onPointerUp={handleChipsPointerEnd}
+      onPointerCancel={handleChipsPointerEnd}
+      onWheel={handleChipsWheel}
+      onClickCapture={(event) => {
+        if (suppressChipClickRef.current) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }}
       className={cn(
-        "flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "flex items-center gap-1.5 overflow-x-auto pb-0.5 select-none [scrollbar-width:none] sm:cursor-grab sm:active:cursor-grabbing [&::-webkit-scrollbar]:hidden",
         className
       )}>
       {useMobileFilterSheet ? (
@@ -452,36 +541,41 @@ export function IncidentsQuickChips({
               <SheetHeader>
                 <SheetTitle>{mobileSheetTitle}</SheetTitle>
               </SheetHeader>
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                <SheetPanel>
-                  <div className="pb-4">
-                    {mobileSheet === "stations" && (
-                      <StationFilterContent
-                        inputId="stations-select-mobile"
-                        stationItems={stationItems}
-                      />
-                    )}
-                    {mobileSheet === "types" && (
-                      <IncidentTypeFilterContent
-                        incidentTypes={incidentTypes}
-                        inputId="incident-types-select-mobile"
-                      />
-                    )}
-                    {mobileSheet === "dates" && <DateRangeCalendar />}
-                  </div>
-                </SheetPanel>
-              </div>
+              {mobileSheet === "dates" ? (
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                  <SheetPanel>
+                    <div className="pb-4">
+                      <DateRangeCalendar />
+                    </div>
+                  </SheetPanel>
+                </div>
+              ) : (
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                  {mobileSheet === "stations" && (
+                    <StationFilterContent
+                      className="min-h-0 flex-1"
+                      inputId="stations-select-mobile"
+                      listClassName="max-h-none flex-1"
+                      stationItems={stationItems}
+                    />
+                  )}
+                  {mobileSheet === "types" && (
+                    <IncidentTypeFilterContent
+                      className="min-h-0 flex-1"
+                      incidentTypes={incidentTypes}
+                      inputId="incident-types-select-mobile"
+                      listClassName="max-h-none flex-1"
+                    />
+                  )}
+                </div>
+              )}
               <SheetFooter className="flex-row gap-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-                {(mobileSheet === "dates" ? hasCustomDates : hasAnyFilter) && (
+                {activeSheetHasSelection && (
                   <Button
                     className="flex-1"
                     variant="outline"
                     onClick={() => {
-                      if (mobileSheet === "dates") {
-                        handleResetDates();
-                      } else {
-                        handleResetFilters();
-                      }
+                      handleResetActiveSheet();
                       setMobileSheet(null);
                     }}>
                     Limpiar

@@ -25,28 +25,56 @@ export function MobilePageHeader({
   const canGoBack = useCanGoBack();
   const [scrolled, setScrolled] = React.useState(false);
 
+  const hasLeadingOrTrailing = Boolean(backTo || trailing);
+  const scrollThreshold = hasLeadingOrTrailing ? 24 : 48;
+
   React.useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > scrollThreshold);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [scrollThreshold]);
 
   const showTitle = Boolean(title) && (alwaysShowTitle || scrolled);
-  const hasLeadingOrTrailing = Boolean(backTo || trailing);
 
-  if (!hasLeadingOrTrailing && !scrolled) {
+  if (!hasLeadingOrTrailing && !title) {
     return null;
+  }
+
+  if (!hasLeadingOrTrailing) {
+    const scrollToTop = () => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    };
+
+    return (
+      <div
+        aria-hidden={!scrolled}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/82 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 sm:hidden",
+          scrolled ? "opacity-100" : "pointer-events-none opacity-0"
+        )}>
+        <button
+          type="button"
+          tabIndex={scrolled ? 0 : -1}
+          onClick={scrollToTop}
+          aria-label={`Volver arriba: ${title}`}
+          className="flex h-13 w-full cursor-pointer touch-manipulation items-center justify-center">
+          <span className="block truncate text-sm font-semibold tracking-tight text-foreground">
+            {title}
+          </span>
+        </button>
+      </div>
+    );
   }
 
   return (
     <div
       className={cn(
-        "sticky top-0 z-40 -mx-4 border-b px-4 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200 sm:hidden",
-        hasLeadingOrTrailing ? "mb-2" : "mb-0",
+        "sticky top-0 z-40 -mx-4 mb-2 border-b px-4 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200 sm:hidden",
         scrolled
           ? "border-border/60 bg-background/82 backdrop-blur-xl backdrop-saturate-150"
           : "border-transparent bg-transparent"

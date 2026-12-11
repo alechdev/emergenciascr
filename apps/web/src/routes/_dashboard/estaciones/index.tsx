@@ -1,22 +1,21 @@
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-  FireTruckIcon,
-  MagnifyingGlassIcon,
-  ShieldIcon,
-  SpinnerIcon,
-  TimerIcon
-} from "@phosphor-icons/react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { ArrowsDownUpIcon, MagnifyingGlassIcon, SpinnerIcon, XIcon } from "@phosphor-icons/react";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
 import { MobilePageHeader } from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { Button } from "@/features/shared/ui/button";
-import { Input } from "@/features/shared/ui/input";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from "@/features/shared/ui/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/features/shared/ui/input-group";
 import {
   Select,
   SelectItem,
@@ -24,13 +23,12 @@ import {
   SelectTrigger,
   SelectValue
 } from "@/features/shared/ui/select";
-import { StatCard, StatCardSkeleton } from "@/features/shared/ui/stat-card";
+import { Tabs, TabsList, TabsTab } from "@/features/shared/ui/tabs";
 import { StationCard, StationCardSkeleton } from "@/features/stations/components/station-card";
-import { stationsOverviewQueryOptions } from "@/features/stations/functions/get-stations-overview";
-import { stationsListQueryOptions } from "@/features/stations/functions/list-stations";
+import { stationsInfiniteListQueryOptions } from "@/features/stations/functions/list-stations";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-import { formatMinutesToHMS } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 import type {
   StationListItem,
@@ -39,13 +37,15 @@ import type {
 
 const title = "Estaciones de Bomberos de Costa Rica | Emergencias CR";
 const description =
-  "Directorio de estaciones de bomberos de Costa Rica: ubicación, unidades y tiempos de respuesta del Cuerpo de Bomberos.";
+  "Consulta las estaciones del Cuerpo de Bomberos de Costa Rica: ubicación, código, unidades asignadas y actividad reciente.";
 
-const STATIONS_PER_PAGE = 9;
+const STATIONS_PER_PAGE = 12;
+
+type StationStatus = "all" | "operative" | "non-operative";
+type StationSort = "name-asc" | "name-desc" | "key-asc" | "key-desc";
 
 const DEFAULT_SEARCH = {
   q: undefined,
-  page: 1,
   status: "operative",
   sort: "key-asc"
 } as const;
@@ -70,7 +70,6 @@ export const Route = createFileRoute("/_dashboard/estaciones/")({
   },
   validateSearch: z.object({
     q: z.string().optional().catch(undefined),
-    page: z.number().catch(1),
     status: z.enum(["all", "operative", "non-operative"]).catch("operative"),
     sort: z.enum(["name-asc", "name-desc", "key-asc", "key-desc"]).catch("key-asc")
   }),
@@ -79,25 +78,19 @@ export const Route = createFileRoute("/_dashboard/estaciones/")({
   },
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
-    const operative = statusToOperative(deps.status);
-    const sortTuple = sortToTuple(deps.sort);
-    await Promise.all([
-      context.queryClient.ensureQueryData(stationsOverviewQueryOptions()),
-      context.queryClient.ensureQueryData(
-        stationsListQueryOptions({
-          limit: STATIONS_PER_PAGE,
-          page: deps.page,
-          operative,
-          q: deps.q,
-          sort: sortTuple
-        })
-      )
-    ]);
+    await context.queryClient.ensureInfiniteQueryData(
+      stationsInfiniteListQueryOptions({
+        limit: STATIONS_PER_PAGE,
+        operative: statusToOperative(deps.status),
+        q: deps.q,
+        sort: sortToTuple(deps.sort)
+      })
+    );
   },
   component: Page
 });
 
-function statusToOperative(status: "all" | "operative" | "non-operative"): boolean | undefined {
+function statusToOperative(status: StationStatus): boolean | undefined {
   if (status === "operative") return true;
   if (status === "non-operative") return false;
   return undefined;
@@ -110,34 +103,58 @@ const STATUS_OPTIONS = [
 ] as const;
 
 const SORT_OPTIONS = [
-  { value: "name-asc", label: "Nombre (A-Z)" },
-  { value: "name-desc", label: "Nombre (Z-A)" },
   { value: "key-asc", label: "Código (A-Z)" },
-  { value: "key-desc", label: "Código (Z-A)" }
+  { value: "key-desc", label: "Código (Z-A)" },
+  { value: "name-asc", label: "Nombre (A-Z)" },
+  { value: "name-desc", label: "Nombre (Z-A)" }
 ] as const;
 
-function sortToTuple(sort: "name-asc" | "name-desc" | "key-asc" | "key-desc"): StationsListSort {
+function sortToTuple(sort: StationSort): StationsListSort {
   const [field, direction] = sort.split("-") as ["name" | "key", "asc" | "desc"];
   return [field === "key" ? "stationKey" : "name", direction];
 }
 
+function formatResultSummary(total: number, status: StationStatus, query?: string): string {
+  const trimmedQuery = query?.trim();
+  const singular = total === 1;
+
+  if (trimmedQuery) {
+    return `${total} ${singular ? "resultado" : "resultados"} para «${trimmedQuery}»`;
+  }
+
+  if (status === "operative") {
+    return `${total} ${singular ? "estación operativa" : "estaciones operativas"}`;
+  }
+
+  if (status === "non-operative") {
+    return `${total} ${singular ? "estación no operativa" : "estaciones no operativas"}`;
+  }
+
+  return `${total} ${singular ? "estación" : "estaciones"}`;
+}
+
 function Page() {
-  const { q, page, status, sort } = Route.useSearch();
+  const { q, status, sort } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [searchInputValue, setSearchInputValue] = useState(q || "");
+  const [isToolbarStuck, setIsToolbarStuck] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const { data: systemOverview, isPending: isSystemOverviewPending } = useQuery({
-    ...stationsOverviewQueryOptions(),
-    placeholderData: keepPreviousData
-  });
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const toolbarSentinelRef = useRef<HTMLDivElement | null>(null);
 
   const operative = statusToOperative(status);
   const sortTuple = sortToTuple(sort);
-  const { data, isPending, isFetching, isPlaceholderData } = useQuery({
-    ...stationsListQueryOptions({
+  const {
+    data,
+    isPending,
+    isFetching,
+    isFetchingNextPage,
+    isPlaceholderData,
+    hasNextPage,
+    fetchNextPage
+  } = useInfiniteQuery({
+    ...stationsInfiniteListQueryOptions({
       limit: STATIONS_PER_PAGE,
-      page,
       operative,
       q,
       sort: sortTuple
@@ -157,6 +174,40 @@ function Page() {
     };
   }, []);
 
+  useEffect(() => {
+    const sentinel = toolbarSentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsToolbarStuck(!(entries[0]?.isIntersecting ?? true));
+      },
+      { rootMargin: "-68px 0px 0px 0px", threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!sentinel || !hasNextPage || isFetchingNextPage || isPlaceholderData) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          void fetchNextPage();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData]);
+
   const handleSearchChange = (value: string) => {
     setSearchInputValue(value);
 
@@ -166,37 +217,64 @@ function Page() {
 
     debounceRef.current = setTimeout(() => {
       void navigate({
-        search: (prev) => ({ ...prev, q: value || undefined, page: 1 }),
+        search: (prev) => ({ ...prev, q: value.trim() || undefined }),
         replace: true,
         resetScroll: false
       });
     }, 300);
   };
 
-  const handleStatusChange = (newStatus: "all" | "operative" | "non-operative") => {
+  const handleClearSearch = () => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+    setSearchInputValue("");
     void navigate({
-      search: (prev) => ({ ...prev, status: newStatus, page: 1 }),
+      search: (prev) => ({ ...prev, q: undefined }),
       replace: true,
       resetScroll: false
     });
   };
 
-  const handleSortChange = (newSort: "name-asc" | "name-desc" | "key-asc" | "key-desc") => {
+  const handleStatusChange = (newStatus: StationStatus) => {
     void navigate({
-      search: (prev) => ({ ...prev, sort: newSort, page: 1 }),
+      search: (prev) => ({ ...prev, status: newStatus }),
       replace: true,
       resetScroll: false
     });
   };
 
-  const totalPages = data?.meta?.totalPages ?? 0;
-  const stations = data?.data ?? [];
-  const hasResults = totalPages > 0;
-  const isFirstPage = page === 1;
-  const isLastPage = page >= totalPages || !hasResults;
+  const handleSortChange = (newSort: StationSort) => {
+    void navigate({
+      search: (prev) => ({ ...prev, sort: newSort }),
+      replace: true,
+      resetScroll: false
+    });
+  };
+
+  const handleResetFilters = () => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+    setSearchInputValue("");
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        q: undefined,
+        status: DEFAULT_SEARCH.status
+      }),
+      replace: true,
+      resetScroll: false
+    });
+  };
+
+  const total = data?.pages[0]?.meta.total ?? 0;
+  const stations = data?.pages.flatMap((p) => p.data) ?? [];
+  const hasActiveFilters = Boolean(q?.trim()) || status !== DEFAULT_SEARCH.status;
 
   const showSkeleton = isPending;
   const showEmptyState = !isPending && !isPlaceholderData && stations.length === 0;
+  const isUpdatingQuery = isPlaceholderData && isFetching;
 
   return (
     <div className="flex flex-col gap-6 pt-2 sm:pt-0">
@@ -208,195 +286,224 @@ function Page() {
           url: `${SITE_URL}/estaciones`
         })}
       />
-      {isSystemOverviewPending && !systemOverview ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <StatCardSkeleton />
-          <StatCardSkeleton />
-          <StatCardSkeleton />
-        </div>
-      ) : systemOverview ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <StatCard
-            title="Estaciones operativas"
-            value={systemOverview.stationCount}
-            icon={ShieldIcon}
-          />
-          <StatCard
-            title="Vehículos activos"
-            value={systemOverview.activeVehicleCount}
-            icon={FireTruckIcon}
-          />
-          <StatCard
-            title="Tiempo respuesta promedio"
-            value={
-              systemOverview.avgResponseTimeMinutes
-                ? formatMinutesToHMS(systemOverview.avgResponseTimeMinutes)
-                : "N/A"
-            }
-            icon={TimerIcon}
-          />
-        </div>
-      ) : null}
 
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Estaciones de Bomberos de Costa Rica
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Directorio de estaciones del Cuerpo de Bomberos, con dirección, unidades y actividad
-            reciente.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">Directorio</h2>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative w-full">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <header className="flex flex-col gap-1.5">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Estaciones de Bomberos
+        </h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Consulta ubicación, unidades y actividad reciente de cada estación del país.
+        </p>
+      </header>
+
+      <section
+        aria-label="Directorio de estaciones"
+        className="flex flex-col gap-4">
+        <div
+          ref={toolbarSentinelRef}
+          aria-hidden="true"
+          className="pointer-events-none -mb-4 h-px w-full"
+        />
+        <div
+          className={cn(
+            "flex flex-col gap-3 transition-[background-color,border-color,box-shadow] duration-200 lg:sticky lg:top-[calc(var(--app-header-height)+0.75rem)] lg:z-30 lg:-mx-3 lg:flex-row lg:items-center lg:justify-between lg:rounded-2xl lg:border lg:px-3 lg:py-2.5",
+            isToolbarStuck
+              ? "lg:border-border/70 lg:bg-card/85 lg:shadow-lg lg:backdrop-blur-xl lg:backdrop-saturate-150"
+              : "lg:border-transparent lg:bg-transparent lg:shadow-none"
+          )}>
+          <Tabs
+            value={status}
+            onValueChange={(value) => handleStatusChange(value as StationStatus)}
+            className="w-full lg:w-auto">
+            <TabsList
+              aria-label="Filtrar por estado"
+              className="w-full lg:w-fit">
+              {STATUS_OPTIONS.map(({ value, label }) => (
+                <TabsTab
+                  key={value}
+                  value={value}>
+                  {label}
+                </TabsTab>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <InputGroup className="w-full sm:w-64 lg:w-72">
+              <InputGroupAddon align="inline-start">
                 <MagnifyingGlassIcon
-                  className="size-4 text-muted-foreground"
+                  className="text-muted-foreground"
                   weight="bold"
                 />
-              </div>
-              <Input
-                className="pl-9"
-                placeholder="Buscar por nombre..."
+              </InputGroupAddon>
+              <InputGroupInput
+                aria-label="Buscar estaciones"
+                className="[&::-webkit-search-cancel-button]:hidden"
+                placeholder="Buscar por nombre o código..."
                 type="search"
                 value={searchInputValue}
                 onChange={(e) => handleSearchChange(e.target.value)}
               />
-            </div>
+              {searchInputValue ? (
+                <InputGroupAddon align="inline-end">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label="Limpiar búsqueda"
+                    onClick={handleClearSearch}>
+                    <XIcon weight="bold" />
+                  </Button>
+                </InputGroupAddon>
+              ) : null}
+            </InputGroup>
 
-            <div className="flex items-center gap-3 sm:contents">
-              <Select
-                value={status}
-                items={STATUS_OPTIONS}
-                onValueChange={(value) =>
-                  handleStatusChange(value as "all" | "operative" | "non-operative")
-                }>
-                <SelectTrigger className="w-full sm:w-40">
-                  <SelectValue placeholder="Estado" />
-                </SelectTrigger>
-                <SelectPopup>
-                  {STATUS_OPTIONS.map(({ value, label }) => (
-                    <SelectItem
-                      key={value}
-                      value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectPopup>
-              </Select>
-
-              <Select
-                value={sort}
-                items={SORT_OPTIONS}
-                onValueChange={(value) =>
-                  handleSortChange(value as "name-asc" | "name-desc" | "key-asc" | "key-desc")
-                }>
-                <SelectTrigger className="w-full sm:w-44">
-                  <SelectValue placeholder="Ordenar por" />
-                </SelectTrigger>
-                <SelectPopup>
-                  {SORT_OPTIONS.map(({ value, label }) => (
-                    <SelectItem
-                      key={value}
-                      value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectPopup>
-              </Select>
-            </div>
-
-            <nav
-              className="flex justify-end"
-              aria-label="Paginación de estaciones">
-              <Button
-                variant="outline"
-                size="icon"
-                className="rounded-r-none"
-                disabled={isFirstPage || isFetching}
-                onClick={() => {
-                  if (!isFirstPage && !isFetching)
-                    void navigate({
-                      search: (prev) => ({ ...prev, page: page - 1 }),
-                      replace: true,
-                      resetScroll: false
-                    });
-                }}
-                aria-label="Página anterior">
-                <CaretLeftIcon weight="bold" />
-              </Button>
-              <div className="flex min-w-20 items-center justify-center border-y border-input bg-background px-3 tabular-nums">
-                {isFetching ? (
-                  <SpinnerIcon className="size-4 animate-spin text-muted-foreground" />
-                ) : (
-                  <span className="text-sm">{hasResults ? `${page} de ${totalPages}` : "—"}</span>
-                )}
-              </div>
-              <Button
-                variant="outline"
-                size="icon"
-                className="rounded-l-none"
-                disabled={isLastPage || isFetching}
-                onClick={() => {
-                  if (!isLastPage && !isFetching)
-                    void navigate({
-                      search: (prev) => ({ ...prev, page: page + 1 }),
-                      replace: true,
-                      resetScroll: false
-                    });
-                }}
-                aria-label="Página siguiente">
-                <CaretRightIcon weight="bold" />
-              </Button>
-            </nav>
+            <Select
+              value={sort}
+              items={SORT_OPTIONS}
+              onValueChange={(value) => handleSortChange(value as StationSort)}>
+              <SelectTrigger
+                aria-label="Ordenar estaciones"
+                className="w-full sm:w-44">
+                <ArrowsDownUpIcon className="size-4 shrink-0 text-muted-foreground" />
+                <SelectValue placeholder="Ordenar por" />
+              </SelectTrigger>
+              <SelectPopup>
+                {SORT_OPTIONS.map(({ value, label }) => (
+                  <SelectItem
+                    key={value}
+                    value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
           </div>
         </div>
+
+        {!showSkeleton ? (
+          <div className="flex min-h-6 items-center justify-between gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 tabular-nums">
+              <span>{formatResultSummary(total, status, q)}</span>
+              {isUpdatingQuery ? <SpinnerIcon className="size-3.5 animate-spin" /> : null}
+            </div>
+            {hasActiveFilters ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
+                onClick={handleResetFilters}>
+                Limpiar filtros
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
 
         {showSkeleton ? (
           <StationsListSkeleton />
         ) : showEmptyState ? (
-          <StationsEmptyState />
+          <StationsEmptyState
+            query={q}
+            status={status}
+            onSearchAll={() => handleStatusChange("all")}
+            onReset={handleResetFilters}
+          />
         ) : (
-          <StationsList stations={stations} />
+          <>
+            <StationsList
+              stations={stations}
+              isUpdating={isUpdatingQuery}
+            />
+            {hasNextPage ? (
+              <div
+                ref={loadMoreRef}
+                role="status"
+                aria-label="Cargando más estaciones"
+                className="flex h-12 items-center justify-center">
+                {isFetchingNextPage ? (
+                  <SpinnerIcon className="size-5 animate-spin text-muted-foreground" />
+                ) : null}
+              </div>
+            ) : null}
+          </>
         )}
       </section>
     </div>
   );
 }
 
-function StationsList({ stations }: { stations: StationListItem[] }) {
+function StationsList({
+  stations,
+  isUpdating
+}: {
+  stations: StationListItem[];
+  isUpdating: boolean;
+}) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <AnimatePresence mode="popLayout">
-        {stations.map((station, index) => (
-          <motion.div
-            key={station.stationKey}
-            layout
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: 0.2,
-              delay: index * 0.03
-            }}>
-            <StationCard station={station} />
-          </motion.div>
-        ))}
-      </AnimatePresence>
+    <div
+      className={cn(
+        "grid grid-cols-1 gap-4 transition-opacity duration-150 sm:grid-cols-2 lg:grid-cols-3",
+        isUpdating && "opacity-60"
+      )}>
+      {stations.map((station) => (
+        <StationCard
+          key={station.stationKey}
+          station={station}
+        />
+      ))}
     </div>
   );
 }
 
-function StationsEmptyState() {
+function StationsEmptyState({
+  query,
+  status,
+  onSearchAll,
+  onReset
+}: {
+  query?: string;
+  status: StationStatus;
+  onSearchAll: () => void;
+  onReset: () => void;
+}) {
+  const trimmedQuery = query?.trim();
+  const canBroadenScope = Boolean(trimmedQuery) && status !== "all";
+
   return (
-    <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed bg-muted/40 text-center">
-      <MagnifyingGlassIcon className="size-10 text-muted-foreground/50" />
-      <h3 className="mt-4 text-lg font-semibold">No se encontraron estaciones</h3>
-      <p className="text-sm text-muted-foreground">Intenta con otros términos de búsqueda.</p>
-    </div>
+    <Empty className="rounded-2xl border border-dashed bg-muted/30">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <MagnifyingGlassIcon />
+        </EmptyMedia>
+        <EmptyTitle>No se encontraron estaciones</EmptyTitle>
+        <EmptyDescription>
+          {trimmedQuery
+            ? canBroadenScope
+              ? `No hay estaciones ${status === "operative" ? "operativas" : "no operativas"} que coincidan con «${trimmedQuery}».`
+              : `No hay resultados para «${trimmedQuery}».`
+            : "No hay estaciones disponibles con el filtro actual."}
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent className="flex-row justify-center gap-2">
+        {canBroadenScope ? (
+          <Button
+            type="button"
+            variant="default"
+            size="sm"
+            onClick={onSearchAll}>
+            Buscar en todas
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onReset}>
+          Limpiar filtros
+        </Button>
+      </EmptyContent>
+    </Empty>
   );
 }
 

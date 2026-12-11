@@ -38,7 +38,7 @@ interface SelectedIncidentProps {
 
 /**
  * Apple Maps Web-style Place Card header:
- * 2-line clamped bold title + subtle subtitle on the left, circular × button aligned top-right.
+ * 3-line clamped bold title + subtle subtitle on the left, circular × button aligned top-right.
  */
 export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentProps) {
   const subtitleParts = [
@@ -49,7 +49,7 @@ export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentPr
   return (
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1">
-        <h2 className="line-clamp-2 text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
+        <h2 className="line-clamp-3 text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
           {incident.title}
         </h2>
         <p
@@ -79,10 +79,13 @@ export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentPr
  * 2-column action buttons, horizontal hairline stats strip, and grouped detail cards.
  */
 export function SelectedIncidentBody({ incident }: { incident: IncidentListItem }) {
-  const lat = Number.parseFloat(incident.latitude);
-  const lng = Number.parseFloat(incident.longitude);
+  const lat = Number(incident.latitude);
+  const lng = Number(incident.longitude);
   const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
-  const mapsUrl = hasCoords ? getDirectionsUrl(lat, lng, incident.title) : null;
+  const mapsUrl =
+    hasCoords && !incident.isTemporaryCoordinates
+      ? getDirectionsUrl(lat, lng, incident.title)
+      : null;
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-3 pb-4">
@@ -100,7 +103,17 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
           <span className="text-xs font-semibold">Ver detalles</span>
         </Link>
 
-        {mapsUrl ? (
+        {incident.isTemporaryCoordinates ? (
+          <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-border/50 bg-muted/50 px-3 py-2.5 text-center text-muted-foreground">
+            <MapPinIcon
+              className="size-4 shrink-0 opacity-75"
+              aria-hidden="true"
+            />
+            <span className="text-[11px] leading-tight font-medium">
+              Coordenadas exactas aún no disponibles
+            </span>
+          </div>
+        ) : mapsUrl ? (
           <a
             href={mapsUrl}
             target="_blank"
@@ -171,7 +184,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
       <div className="flex flex-col gap-3">
         <h3 className="text-base font-bold tracking-tight text-foreground">Detalles</h3>
 
-        {incident.isApproximateLocation && (
+        {incident.isTemporaryCoordinates && (
           <div className="flex items-start gap-2.5 rounded-2xl border border-warning/30 bg-warning/10 p-3.5 text-xs leading-relaxed text-warning-foreground dark:text-warning">
             <WarningIcon
               className="mt-0.5 size-4 shrink-0"

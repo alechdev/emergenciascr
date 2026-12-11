@@ -4,9 +4,13 @@ import { motion, useReducedMotion } from "motion/react";
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
 
 export function formatIncidentMapLabel(incident: {
+  shortTitle?: string | null;
   generalTypeLabel?: string | null;
   typeLabel?: string | null;
 }): string {
+  const shortTitle = incident.shortTitle?.trim();
+  if (shortTitle) return shortTitle;
+
   const general = incident.generalTypeLabel?.trim() || "";
   const specific =
     incident.typeLabel && incident.typeLabel !== "Tipo no disponible"

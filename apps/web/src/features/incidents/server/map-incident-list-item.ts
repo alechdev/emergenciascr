@@ -7,6 +7,7 @@ import { getIncidentTitle } from "@emergenciascr/lib/incidents/formatters";
 import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 import {
   formatAddress,
+  formatIncidentDetails,
   formatStationName,
   formatTypeLabel,
   getIncidentHeadline
@@ -77,6 +78,12 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
       incident.specificIncidentType,
       incident.incidentType,
       location
+    ),
+    shortTitle: formatIncidentDetails(
+      incident.importantDetails ||
+        incident.specificIncidentType ||
+        incident.incidentType ||
+        "Incidente"
     ),
     address: formatAddress(incident.address),
     responsibleStationName: incident.responsibleStation

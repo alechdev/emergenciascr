@@ -46,6 +46,7 @@ const COVERAGE_GEOJSON_URL = "/assets/costa-rica-coverage.geojson";
 const CLUSTER_LAYER_ID = "incidents-clusters";
 const CLUSTER_COUNT_LAYER_ID = "incidents-cluster-count";
 const POINT_HALO_LAYER_ID = "incidents-point-halo";
+const POINT_LABEL_LAYER_ID = "incidents-point-label";
 const POINT_LAYER_ID = "incidents-point";
 const USER_LOCATION_SOURCE_ID = "user-location-source";
 const USER_LOCATION_HALO_LAYER_ID = "user-location-halo";
@@ -270,6 +271,12 @@ type MapboxGeoJSONSource = {
     clusterId: number,
     callback: (error: unknown, zoom?: number | null) => void
   ) => void;
+  getClusterLeaves: (
+    clusterId: number,
+    limit: number,
+    offset: number,
+    callback: (error: unknown, features?: MapboxQueryFeature[] | null) => void
+  ) => void;
 };
 
 type MapboxQueryFeature = {
@@ -310,6 +317,10 @@ type MapboxMap = {
   queryRenderedFeatures: (
     geometry: [[number, number], [number, number]],
     options?: { layers?: string[] }
+  ) => MapboxQueryFeature[];
+  querySourceFeatures: (
+    sourceId: string,
+    parameters?: { sourceLayer?: string; filter?: unknown }
   ) => MapboxQueryFeature[];
   remove: () => void;
   resize: () => void;
@@ -394,8 +405,8 @@ function toFeatureCollection(incidents: IncidentListItem[]): IncidentFeatureColl
   const features: IncidentPointFeature[] = [];
 
   for (const incident of incidents) {
-    const longitude = Number.parseFloat(incident.longitude);
-    const latitude = Number.parseFloat(incident.latitude);
+    const longitude = Number(incident.longitude);
+    const latitude = Number(incident.latitude);
     if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) continue;
 
     features.push({
@@ -451,6 +462,48 @@ function isContainedInBounds(inner: MapBounds, outer: MapBounds): boolean {
     inner.east <= outer.east &&
     inner.west >= outer.west
   );
+}
+
+type ScreenBox = {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+};
+
+function circleIntersectsBox(cx: number, cy: number, radius: number, box: ScreenBox): boolean {
+  const nearestX = Math.max(box.left, Math.min(cx, box.right));
+  const nearestY = Math.max(box.top, Math.min(cy, box.bottom));
+  const dx = cx - nearestX;
+  const dy = cy - nearestY;
+  return dx * dx + dy * dy <= radius * radius;
+}
+
+function getSelectedExclusionBoxes(
+  anchorPt: { x: number; y: number },
+  label: string
+): [ScreenBox, ScreenBox] {
+  // SelectedMapPin balloon bubble (56px circle + stem) above anchorPt
+  const balloonBox: ScreenBox = {
+    left: anchorPt.x - 36,
+    right: anchorPt.x + 36,
+    top: anchorPt.y - 76,
+    bottom: anchorPt.y + 8
+  };
+
+  // SelectedMapPin centered multi-line label below anchorPt
+  const chars = label.length;
+  const lines = Math.min(3, Math.max(1, Math.ceil(chars / 22)));
+  const halfWidth = Math.min(88, Math.max(48, Math.ceil((chars / lines) * 3.8) + 12));
+  const height = lines * 16 + 12;
+  const labelBox: ScreenBox = {
+    left: anchorPt.x - halfWidth,
+    right: anchorPt.x + halfWidth,
+    top: anchorPt.y + 4,
+    bottom: anchorPt.y + 4 + height
+  };
+
+  return [balloonBox, labelBox];
 }
 
 function ensureIncidentLayers(
@@ -533,6 +586,83 @@ function ensureIncidentLayers(
     map.getSource(INCIDENTS_SOURCE_ID)?.setData(data);
   }
 
+  // Hover halo behind a hovered sidebar incident (non-selected)
+  if (!map.getLayer(POINT_HALO_LAYER_ID)) {
+    map.addLayer({
+      id: POINT_HALO_LAYER_ID,
+      type: "circle",
+      source: INCIDENTS_SOURCE_ID,
+      filter: [
+        "all",
+        ["!", ["has", "point_count"]],
+        ["==", ["get", "id"], hoveredId ?? -1],
+        ["!=", ["get", "id"], selectedId ?? -1]
+      ],
+      paint: {
+        "circle-radius": 20,
+        "circle-color": "#f59e0b",
+        "circle-opacity": 0.3,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#fbbf24",
+        "circle-emissive-strength": 1
+      }
+    });
+  }
+
+  // Layer order matters for Mapbox symbol placement (placed top-to-bottom):
+  // 1. Cluster counts (top) & incident icons place first and register their collision boxes.
+  // 2. Incident labels (below icons) only appear when their centered-below box doesn't collide
+  //    with ANY icon, cluster, or other label — matching Apple Maps' progressive label reveal.
+  const isDarkMap = styleMode === "satellite";
+  if (!map.getLayer(POINT_LABEL_LAYER_ID)) {
+    map.addLayer({
+      id: POINT_LABEL_LAYER_ID,
+      type: "symbol",
+      source: INCIDENTS_SOURCE_ID,
+      filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], selectedId ?? -1]],
+      layout: {
+        "text-field": ["get", "mapLabel"],
+        "text-font": ["Inter Medium", "Open Sans Semibold", "Arial Unicode MS Regular"],
+        "text-size": 11.5,
+        "text-max-width": 10,
+        "text-anchor": "top",
+        "text-offset": [0, 1.8],
+        "text-justify": "center",
+        "text-padding": 2,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false
+      },
+      paint: {
+        "text-color": isDarkMap ? "#f5f5f4" : "#1c1917",
+        "text-halo-color": isDarkMap ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
+        "text-halo-width": 1.75,
+        "text-emissive-strength": 1
+      }
+    });
+  }
+
+  // Unselected POI icons: allowed to overlap each other slightly, but still block labels behind them
+  // (At icon-size 1.05 the 64px @2x canvas is 33.6px / 16.8px half-height; text-offset 1.8em with
+  // text-padding 2 starts at 18.7px so a marker's own label never self-collides.)
+  if (!map.getLayer(POINT_LAYER_ID)) {
+    map.addLayer({
+      id: POINT_LAYER_ID,
+      type: "symbol",
+      source: INCIDENTS_SOURCE_ID,
+      filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], selectedId ?? -1]],
+      layout: {
+        "icon-image": ["get", "iconId"],
+        "icon-size": 1.05,
+        "icon-padding": 0,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": false
+      },
+      paint: {
+        "icon-emissive-strength": 1
+      }
+    });
+  }
+
   if (!map.getLayer(CLUSTER_LAYER_ID)) {
     map.addLayer({
       id: CLUSTER_LAYER_ID,
@@ -559,65 +689,13 @@ function ensureIncidentLayers(
       layout: {
         "text-field": ["get", "point_count_abbreviated"],
         "text-size": 12,
-        "text-font": ["Inter Bold", "Open Sans Bold", "Arial Unicode MS Bold"]
+        "text-font": ["Inter Bold", "Open Sans Bold", "Arial Unicode MS Bold"],
+        "text-padding": 16,
+        "text-allow-overlap": true,
+        "text-ignore-placement": false
       },
       paint: {
         "text-color": "#ffffff",
-        "text-emissive-strength": 1
-      }
-    });
-  }
-
-  // Hover halo behind a hovered sidebar incident (non-selected)
-  if (!map.getLayer(POINT_HALO_LAYER_ID)) {
-    map.addLayer({
-      id: POINT_HALO_LAYER_ID,
-      type: "circle",
-      source: INCIDENTS_SOURCE_ID,
-      filter: [
-        "all",
-        ["!", ["has", "point_count"]],
-        ["==", ["get", "id"], hoveredId ?? -1],
-        ["!=", ["get", "id"], selectedId ?? -1]
-      ],
-      paint: {
-        "circle-radius": 20,
-        "circle-color": "#f59e0b",
-        "circle-opacity": 0.3,
-        "circle-stroke-width": 2,
-        "circle-stroke-color": "#fbbf24",
-        "circle-emissive-strength": 1
-      }
-    });
-  }
-
-  // Apple Maps-style unselected POI badges: circular type icon + auto-placed outlined type label
-  const isDarkMap = styleMode === "satellite";
-  if (!map.getLayer(POINT_LAYER_ID)) {
-    map.addLayer({
-      id: POINT_LAYER_ID,
-      type: "symbol",
-      source: INCIDENTS_SOURCE_ID,
-      filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], selectedId ?? -1]],
-      layout: {
-        "icon-image": ["get", "iconId"],
-        "icon-size": 0.78,
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-        "text-field": ["get", "mapLabel"],
-        "text-font": ["Inter Medium", "Open Sans Semibold", "Arial Unicode MS Regular"],
-        "text-size": 11.5,
-        "text-max-width": 10,
-        "text-variable-anchor": ["left", "right", "top", "bottom"],
-        "text-radial-offset": 1.25,
-        "text-justify": "auto",
-        "text-optional": true
-      },
-      paint: {
-        "icon-emissive-strength": 1,
-        "text-color": isDarkMap ? "#f5f5f4" : "#1c1917",
-        "text-halo-color": isDarkMap ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
-        "text-halo-width": 1.75,
         "text-emissive-strength": 1
       }
     });
@@ -723,8 +801,10 @@ export function IncidentsMap({
   const userCoordsRef = useRef<[number, number] | null>(null);
 
   const selectedIncidentId = selectedIncident?.id ?? null;
+  const selectedIncidentRef = useRef<IncidentListItem | null>(selectedIncident);
   const selectedIncidentIdRef = useRef<number | null>(selectedIncidentId);
   const hoveredIncidentIdRef = useRef<number | null>(highlightedIncidentId);
+  const clusterCheckSeqRef = useRef(0);
 
   const hasSearchBounds = searchBounds !== null;
 
@@ -785,33 +865,187 @@ export function IncidentsMap({
     mapRef.current?.setStyle(MAP_STYLE_URLS[nextStyle]);
   }, [search.map]);
 
-  // Update hovered halo & hide the selected pin from the WebGL symbol layer (replaced by animated balloon)
+  const applyClusterFilter = (map: MapboxMap, hiddenClusterIds: number[]) => {
+    const filter =
+      hiddenClusterIds.length > 0
+        ? [
+            "all",
+            ["has", "point_count"],
+            ["!", ["in", ["get", "cluster_id"], ["literal", hiddenClusterIds]]]
+          ]
+        : ["has", "point_count"];
+    try {
+      if (map.getLayer(CLUSTER_LAYER_ID)) {
+        map.setFilter(CLUSTER_LAYER_ID, filter);
+      }
+      if (map.getLayer(CLUSTER_COUNT_LAYER_ID)) {
+        map.setFilter(CLUSTER_COUNT_LAYER_ID, filter);
+      }
+    } catch {
+      // Ignore while style is reloading
+    }
+  };
+
+  const applyPointFilters = (
+    map: MapboxMap,
+    hoveredId: number | null,
+    hiddenPointIds: number[]
+  ) => {
+    const pointFilter =
+      hiddenPointIds.length > 0
+        ? [
+            "all",
+            ["!", ["has", "point_count"]],
+            ["!", ["in", ["get", "id"], ["literal", hiddenPointIds]]]
+          ]
+        : ["!", ["has", "point_count"]];
+
+    const haloFilter =
+      hiddenPointIds.length > 0
+        ? [
+            "all",
+            ["!", ["has", "point_count"]],
+            ["==", ["get", "id"], hoveredId ?? -1],
+            ["!", ["in", ["get", "id"], ["literal", hiddenPointIds]]]
+          ]
+        : ["all", ["!", ["has", "point_count"]], ["==", ["get", "id"], hoveredId ?? -1]];
+
+    try {
+      if (map.getLayer(POINT_HALO_LAYER_ID)) {
+        map.setFilter(POINT_HALO_LAYER_ID, haloFilter);
+      }
+      if (map.getLayer(POINT_LAYER_ID)) {
+        map.setFilter(POINT_LAYER_ID, pointFilter);
+      }
+      if (map.getLayer(POINT_LABEL_LAYER_ID)) {
+        map.setFilter(POINT_LABEL_LAYER_ID, pointFilter);
+      }
+    } catch {
+      // Ignore while style is reloading
+    }
+  };
+
+  const syncHiddenClusterRef = useRef<(map: MapboxMap, incident: IncidentListItem | null) => void>(
+    () => {}
+  );
+  syncHiddenClusterRef.current = (map: MapboxMap, incident: IncidentListItem | null) => {
+    const seq = ++clusterCheckSeqRef.current;
+
+    if (!incident) {
+      applyPointFilters(map, hoveredIncidentIdRef.current, []);
+      applyClusterFilter(map, []);
+      return;
+    }
+
+    const lng = Number(incident.longitude);
+    const lat = Number(incident.latitude);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+      applyPointFilters(map, hoveredIncidentIdRef.current, [incident.id]);
+      applyClusterFilter(map, []);
+      return;
+    }
+
+    const targetPt = map.project([lng, lat]);
+    const [balloonBox, labelBox] = getSelectedExclusionBoxes(
+      targetPt,
+      formatIncidentMapLabel(incident)
+    );
+
+    // 1. Hide the selected pin AND any nearby unselected pins that visually collide with its balloon or label
+    const hiddenPointIds: number[] = [incident.id];
+    for (const feature of featureCollectionRef.current.features) {
+      const id = feature.properties.id;
+      if (id === incident.id) continue;
+      const pt = map.project(feature.geometry.coordinates);
+      if (
+        circleIntersectsBox(pt.x, pt.y, 20, balloonBox) ||
+        circleIntersectsBox(pt.x, pt.y, 20, labelBox)
+      ) {
+        hiddenPointIds.push(id);
+      }
+    }
+    applyPointFilters(map, hoveredIncidentIdRef.current, hiddenPointIds);
+
+    // 2. Hide any clusters colliding with the balloon/label AND the cluster containing the selected incident
+    const source = map.getSource(INCIDENTS_SOURCE_ID);
+    if (!source || map.getZoom() > 12) {
+      applyClusterFilter(map, []);
+      return;
+    }
+
+    let rawClusters: MapboxQueryFeature[] = [];
+    try {
+      rawClusters = map.querySourceFeatures(INCIDENTS_SOURCE_ID, {
+        filter: ["has", "point_count"]
+      });
+    } catch {
+      return;
+    }
+
+    const collidingClusterIds = new Set<number>();
+    const nonCollidingCandidates: Array<{ clusterId: number; pointCount: number; distSq: number }> =
+      [];
+    const seenIds = new Set<number>();
+
+    for (const cluster of rawClusters) {
+      const clusterId = Number(cluster.properties?.cluster_id);
+      const pointCount = Number(cluster.properties?.point_count ?? 0);
+      const coords = cluster.geometry?.coordinates;
+      if (!Number.isFinite(clusterId) || pointCount <= 0 || !coords || seenIds.has(clusterId)) {
+        continue;
+      }
+      seenIds.add(clusterId);
+
+      const pt = map.project(coords);
+      const radius = pointCount >= 30 ? 28 : pointCount >= 10 ? 24 : 20;
+      if (
+        circleIntersectsBox(pt.x, pt.y, radius, balloonBox) ||
+        circleIntersectsBox(pt.x, pt.y, radius, labelBox)
+      ) {
+        collidingClusterIds.add(clusterId);
+      } else {
+        const dx = pt.x - targetPt.x;
+        const dy = pt.y - targetPt.y;
+        nonCollidingCandidates.push({ clusterId, pointCount, distSq: dx * dx + dy * dy });
+      }
+    }
+
+    // Immediately hide visually colliding clusters without waiting for async leaf checks
+    const baseHidden = Array.from(collidingClusterIds);
+    applyClusterFilter(map, baseHidden);
+
+    // Also check closest remaining clusters in case the containing cluster's centroid sits just outside the box
+    const candidates = nonCollidingCandidates.sort((a, b) => a.distSq - b.distSq).slice(0, 4);
+    if (candidates.length === 0) return;
+
+    const checkCandidate = (index: number) => {
+      if (clusterCheckSeqRef.current !== seq) return;
+      const candidate = candidates[index];
+      if (!candidate) return;
+
+      source.getClusterLeaves(candidate.clusterId, candidate.pointCount, 0, (err, leaves) => {
+        if (clusterCheckSeqRef.current !== seq) return;
+        if (!err && leaves?.some((leaf) => Number(leaf.properties?.id) === incident.id)) {
+          applyClusterFilter(map, [...baseHidden, candidate.clusterId]);
+          return;
+        }
+        checkCandidate(index + 1);
+      });
+    };
+
+    checkCandidate(0);
+  };
+
+  // Update hovered halo & hide the selected pin + colliding nearby pins/clusters
   useEffect(() => {
+    selectedIncidentRef.current = selectedIncident;
     selectedIncidentIdRef.current = selectedIncidentId;
     hoveredIncidentIdRef.current = highlightedIncidentId;
     const map = mapRef.current;
     if (!map || !mapReady) return;
 
-    try {
-      if (map.getLayer(POINT_HALO_LAYER_ID)) {
-        map.setFilter(POINT_HALO_LAYER_ID, [
-          "all",
-          ["!", ["has", "point_count"]],
-          ["==", ["get", "id"], highlightedIncidentId ?? -1],
-          ["!=", ["get", "id"], selectedIncidentId ?? -1]
-        ]);
-      }
-      if (map.getLayer(POINT_LAYER_ID)) {
-        map.setFilter(POINT_LAYER_ID, [
-          "all",
-          ["!", ["has", "point_count"]],
-          ["!=", ["get", "id"], selectedIncidentId ?? -1]
-        ]);
-      }
-    } catch {
-      // Ignore while style is reloading
-    }
-  }, [mapReady, highlightedIncidentId, selectedIncidentId]);
+    syncHiddenClusterRef.current(map, selectedIncident);
+  }, [mapReady, highlightedIncidentId, selectedIncident, selectedIncidentId]);
 
   // Mount a single Mapbox Marker for the selected incident's animated Apple Maps balloon pin
   useEffect(() => {
@@ -836,6 +1070,7 @@ export function IncidentsMap({
 
     const container = document.createElement("div");
     container.style.pointerEvents = "none";
+    container.style.zIndex = "10";
 
     selectedMarkerRef.current?.remove();
     const marker = new mapboxgl.Marker({
@@ -848,6 +1083,19 @@ export function IncidentsMap({
 
     selectedMarkerRef.current = marker;
     setSelectedMarkerEl(container);
+
+    // Ease the selected incident into the visible map region (above the half mobile drawer or beside the desktop sidebar)
+    const isMobileViewport = window.innerWidth < 640;
+    const offset: [number, number] = isMobileViewport
+      ? [0, -Math.round(window.innerHeight * 0.24)]
+      : [208, 0];
+
+    suppressNextMoveEndRef.current = true;
+    map.easeTo({
+      center: [lng, lat],
+      offset,
+      duration: prefersReducedMotion() ? 0 : 400
+    });
 
     return () => {
       marker.remove();
@@ -906,6 +1154,7 @@ export function IncidentsMap({
             styleModeRef.current,
             userCoordsRef.current
           );
+          syncHiddenClusterRef.current(map, selectedIncidentRef.current);
         };
 
         map.on("styleimagemissing", (event: { id?: string }) => {
@@ -1008,6 +1257,18 @@ export function IncidentsMap({
             layers: [POINT_LAYER_ID, CLUSTER_LAYER_ID].filter((id) => Boolean(map.getLayer(id)))
           });
           map.getCanvas().style.cursor = hits.length > 0 ? "pointer" : "";
+        });
+
+        map.on("idle", () => {
+          if (selectedIncidentRef.current) {
+            syncHiddenClusterRef.current(map, selectedIncidentRef.current);
+          }
+        });
+
+        map.on("zoomend", () => {
+          if (selectedIncidentRef.current) {
+            syncHiddenClusterRef.current(map, selectedIncidentRef.current);
+          }
         });
 
         map.on("dragstart", () => {

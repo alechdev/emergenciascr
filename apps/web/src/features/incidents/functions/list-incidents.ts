@@ -42,6 +42,7 @@ export type IncidentsListInput = z.input<typeof incidentsListInputSchema>;
 export type IncidentsListParams = z.output<typeof incidentsListInputSchema>;
 
 export type IncidentListItem = IncidentCardItem & {
+  shortTitle: string;
   isOpen: boolean;
   latitude: number;
   longitude: number;

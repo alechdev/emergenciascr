@@ -244,6 +244,7 @@ function IncidentesPage() {
                   isPending={isPending}
                   isError={isError}
                   onIncidentHoverChange={setHoveredIncidentId}
+                  onSelectIncident={handleSelectIncident}
                 />
               </div>
             </>
@@ -303,6 +304,7 @@ function IncidentesPage() {
           incidents={incidents}
           isPending={isPending}
           isError={isError}
+          onSelectIncident={handleSelectIncident}
         />
       </MobileBottomSheet>
 

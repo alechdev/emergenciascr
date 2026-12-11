@@ -12,13 +12,15 @@ interface IncidentsFeedRowsProps {
   isPending: boolean;
   isError: boolean;
   onIncidentHoverChange?: (incidentId: number | null) => void;
+  onSelectIncident?: (incident: IncidentListItem) => void;
 }
 
 export function IncidentsFeedRows({
   incidents,
   isPending,
   isError,
-  onIncidentHoverChange
+  onIncidentHoverChange,
+  onSelectIncident
 }: IncidentsFeedRowsProps) {
   const navigate = Route.useNavigate();
 
@@ -88,91 +90,118 @@ export function IncidentsFeedRows({
 
   return (
     <div className="divide-y divide-border/50">
-      {incidents.map((incident) => (
-        <Link
-          key={incident.id}
-          to="/incidentes/$slug"
-          params={{ slug: incident.slug }}
-          onMouseEnter={() => onIncidentHoverChange?.(incident.id)}
-          onMouseLeave={() => onIncidentHoverChange?.(null)}
-          onFocus={() => onIncidentHoverChange?.(incident.id)}
-          onBlur={() => onIncidentHoverChange?.(null)}
-          className="group flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-accent/40 active:bg-accent/60">
-          {incident.imageUrl && (
-            <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/65 p-1.5 shadow-(--shadow-tactile-recessed)">
-              <img
-                src={incident.imageUrl}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                className="size-full object-contain"
-              />
-            </div>
-          )}
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-              <div className="flex min-w-0 items-center gap-1.5">
-                {incident.isOpen && (
-                  <span
-                    role="img"
-                    aria-label="Incidente en curso"
-                    className="size-1.5 shrink-0 rounded-full bg-success"
-                  />
-                )}
-                <span
-                  className="truncate first-letter:uppercase"
-                  suppressHydrationWarning>
-                  {formatRelativeTime(incident.incidentTimestamp)}
-                </span>
-                {incident.responsibleStationName && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="truncate">{incident.responsibleStationName}</span>
-                  </>
-                )}
+      {incidents.map((incident) => {
+        const rowContent = (
+          <>
+            {incident.imageUrl && (
+              <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/65 p-1.5 shadow-(--shadow-tactile-recessed)">
+                <img
+                  src={incident.imageUrl}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="size-full object-contain"
+                />
               </div>
-
-              <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
-                <span className="inline-flex items-center gap-1">
-                  <GarageIcon
-                    className="size-3.5"
-                    aria-hidden="true"
-                  />
-                  <span>{incident.dispatchedStationsCount}</span>
-                  <span className="sr-only">
-                    {incident.dispatchedStationsCount === 1
-                      ? "estación despachada"
-                      : "estaciones despachadas"}
-                  </span>
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <FireTruckIcon
-                    className="size-3.5"
-                    aria-hidden="true"
-                  />
-                  <span>{incident.dispatchedVehiclesCount}</span>
-                  <span className="sr-only">
-                    {incident.dispatchedVehiclesCount === 1
-                      ? "unidad despachada"
-                      : "unidades despachadas"}
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            <h3 className="mt-1 line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
-              {incident.title}
-            </h3>
-
-            {incident.address && (
-              <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
-                {incident.address}
-              </p>
             )}
-          </div>
-        </Link>
-      ))}
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  {incident.isOpen && (
+                    <span
+                      role="img"
+                      aria-label="Incidente en curso"
+                      className="size-1.5 shrink-0 rounded-full bg-success"
+                    />
+                  )}
+                  <span
+                    className="truncate first-letter:uppercase"
+                    suppressHydrationWarning>
+                    {formatRelativeTime(incident.incidentTimestamp)}
+                  </span>
+                  {incident.responsibleStationName && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">{incident.responsibleStationName}</span>
+                    </>
+                  )}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
+                  <span className="inline-flex items-center gap-1">
+                    <GarageIcon
+                      className="size-3.5"
+                      aria-hidden="true"
+                    />
+                    <span>{incident.dispatchedStationsCount}</span>
+                    <span className="sr-only">
+                      {incident.dispatchedStationsCount === 1
+                        ? "estación despachada"
+                        : "estaciones despachadas"}
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <FireTruckIcon
+                      className="size-3.5"
+                      aria-hidden="true"
+                    />
+                    <span>{incident.dispatchedVehiclesCount}</span>
+                    <span className="sr-only">
+                      {incident.dispatchedVehiclesCount === 1
+                        ? "unidad despachada"
+                        : "unidades despachadas"}
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <h3 className="mt-1 line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
+                {incident.title}
+              </h3>
+
+              {incident.address && (
+                <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
+                  {incident.address}
+                </p>
+              )}
+            </div>
+          </>
+        );
+
+        const rowClassName =
+          "group flex w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-accent/40 active:bg-accent/60";
+
+        if (onSelectIncident) {
+          return (
+            <button
+              key={incident.id}
+              type="button"
+              onClick={() => onSelectIncident(incident)}
+              onMouseEnter={() => onIncidentHoverChange?.(incident.id)}
+              onMouseLeave={() => onIncidentHoverChange?.(null)}
+              onFocus={() => onIncidentHoverChange?.(incident.id)}
+              onBlur={() => onIncidentHoverChange?.(null)}
+              className={rowClassName}>
+              {rowContent}
+            </button>
+          );
+        }
+
+        return (
+          <Link
+            key={incident.id}
+            to="/incidentes/$slug"
+            params={{ slug: incident.slug }}
+            onMouseEnter={() => onIncidentHoverChange?.(incident.id)}
+            onMouseLeave={() => onIncidentHoverChange?.(null)}
+            onFocus={() => onIncidentHoverChange?.(incident.id)}
+            onBlur={() => onIncidentHoverChange?.(null)}
+            className={rowClassName}>
+            {rowContent}
+          </Link>
+        );
+      })}
     </div>
   );
 }

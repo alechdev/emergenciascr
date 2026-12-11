@@ -1,7 +1,7 @@
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import z from "zod";
 
 import { IncidentsFeedRows } from "@/features/incidents/components/incidents-feed-rows";
@@ -58,11 +58,22 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
     open: z.boolean().optional().catch(undefined),
     map: mapStyleSearchParam,
     center: mapCenterSearchParam,
-    span: mapSpanSearchParam
+    span: mapSpanSearchParam,
+    incidente: z.coerce.number().int().positive().optional().catch(undefined)
   }),
   ssr: false,
   staleTime: Infinity,
-  loaderDeps: ({ search }) => search,
+  loaderDeps: ({ search }) => ({
+    sort: search.sort,
+    q: search.q,
+    start: search.start,
+    end: search.end,
+    stations: search.stations,
+    incidentCodes: search.incidentCodes,
+    open: search.open,
+    center: search.center,
+    span: search.span
+  }),
   loader: async ({ context, deps }) => {
     void context.queryClient.prefetchQuery(getIncidentsQueryOptions(deps));
 
@@ -96,6 +107,7 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
 function IncidentesPage() {
   const { stations, incidentTypes } = Route.useLoaderData();
   const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const { data, isPending, isFetching, isError } = useIncidentsQuery(search);
   const incidents = data?.data ?? [];
   const shouldFetchTotal = !isPending && incidents.length >= INCIDENTS_PAGE_SIZE;
@@ -104,7 +116,6 @@ function IncidentesPage() {
   const isMobile = useIsMobile();
 
   const [hoveredIncidentId, setHoveredIncidentId] = useState<number | null>(null);
-  const [selectedIncident, setSelectedIncident] = useState<IncidentListItem | null>(null);
   const [placeDrawerIncident, setPlaceDrawerIncident] = useState<IncidentListItem | null>(null);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobileSnap, setMobileSnap] = useState<SheetSnap>("half");
@@ -112,6 +123,20 @@ function IncidentesPage() {
   const [placePeekHeightPx, setPlacePeekHeightPx] = useState(196);
   const snapBeforeSearchRef = useRef<SheetSnap>("half");
   const placeOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectedCacheRef = useRef<Map<number, IncidentListItem>>(new Map());
+  const mobileSnapRef = useRef<SheetSnap>(mobileSnap);
+  mobileSnapRef.current = mobileSnap;
+  const prevSelectedIdRef = useRef<number | null>(null);
+
+  const selectedIncident = useMemo(() => {
+    if (search.incidente == null) return null;
+    const fromList = incidents.find((item) => item.id === search.incidente);
+    if (fromList) {
+      selectedCacheRef.current.set(fromList.id, fromList);
+      return fromList;
+    }
+    return selectedCacheRef.current.get(search.incidente) ?? null;
+  }, [search.incidente, incidents]);
 
   useEffect(() => {
     return () => {
@@ -119,59 +144,86 @@ function IncidentesPage() {
     };
   }, []);
 
-  const handleClosePlaceCard = useCallback(() => {
+  // Sync the Place Card drawer and mobile snap reactively with the URL `incidente` param
+  // so browser Back/Forward works across selections, closes, and page navigations.
+  useEffect(() => {
+    const nextId = selectedIncident?.id ?? null;
+    const prevId = prevSelectedIdRef.current;
+
+    if (nextId === prevId) {
+      if (selectedIncident) {
+        setPlaceDrawerIncident(selectedIncident);
+      }
+      return;
+    }
+
+    prevSelectedIdRef.current = nextId;
+
     if (placeOpenTimerRef.current) {
       clearTimeout(placeOpenTimerRef.current);
       placeOpenTimerRef.current = null;
     }
+
     setPlaceDragY(null);
-    setSelectedIncident(null);
-    setPlaceDrawerIncident(null);
-    if (isMobile) {
-      setMobileSnap("half");
+
+    if (!selectedIncident) {
+      setPlaceDrawerIncident(null);
+      if (isMobile && prevId !== null) {
+        setMobileSnap("half");
+      }
+      return;
     }
-  }, [isMobile]);
+
+    if (!isMobile) {
+      setPlaceDrawerIncident(selectedIncident);
+      setDesktopPanelOpen(true);
+      return;
+    }
+
+    // On mobile: reset base drawer to medium (half) first; once it settles, slide the Place Card up from the bottom
+    if (mobileSnapRef.current !== "half") {
+      setPlaceDrawerIncident(null);
+      setMobileSnap("half");
+      placeOpenTimerRef.current = setTimeout(() => {
+        setPlaceDrawerIncident(selectedIncident);
+        placeOpenTimerRef.current = null;
+      }, 230);
+    } else {
+      setPlaceDrawerIncident(selectedIncident);
+    }
+  }, [selectedIncident, isMobile]);
+
+  const handleClosePlaceCard = useCallback(() => {
+    if (search.incidente == null) return;
+    void navigate({
+      search: (prev) => ({ ...prev, incidente: undefined }),
+      replace: false,
+      resetScroll: false
+    });
+  }, [navigate, search.incidente]);
 
   const handleSelectIncident = useCallback(
     (incident: IncidentListItem | null) => {
-      if (placeOpenTimerRef.current) {
-        clearTimeout(placeOpenTimerRef.current);
-        placeOpenTimerRef.current = null;
-      }
-
-      setPlaceDragY(null);
-
       if (!incident) {
-        const hadIncidentOpen = Boolean(selectedIncident || placeDrawerIncident);
-        setSelectedIncident(null);
-        setPlaceDrawerIncident(null);
-        if (isMobile && hadIncidentOpen) {
-          setMobileSnap("half");
-        }
+        if (search.incidente == null) return;
+        void navigate({
+          search: (prev) => ({ ...prev, incidente: undefined }),
+          replace: false,
+          resetScroll: false
+        });
         return;
       }
 
-      setSelectedIncident(incident);
+      selectedCacheRef.current.set(incident.id, incident);
+      if (search.incidente === incident.id) return;
 
-      if (!isMobile) {
-        setPlaceDrawerIncident(incident);
-        setDesktopPanelOpen(true);
-        return;
-      }
-
-      // On mobile: reset base drawer to medium (half) first; once it settles, slide the Place Card up from the bottom
-      if (mobileSnap !== "half") {
-        setPlaceDrawerIncident(null);
-        setMobileSnap("half");
-        placeOpenTimerRef.current = setTimeout(() => {
-          setPlaceDrawerIncident(incident);
-          placeOpenTimerRef.current = null;
-        }, 230);
-      } else {
-        setPlaceDrawerIncident(incident);
-      }
+      void navigate({
+        search: (prev) => ({ ...prev, incidente: incident.id }),
+        replace: false,
+        resetScroll: false
+      });
     },
-    [isMobile, mobileSnap, selectedIncident, placeDrawerIncident]
+    [navigate, search.incidente]
   );
 
   // Panning the map collapses both drawers to peek only when an incident Place Card is open

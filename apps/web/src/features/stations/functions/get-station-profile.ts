@@ -47,7 +47,7 @@ export const getStationProfile = createServerFn({ method: "GET" })
       phoneNumber: station.phoneNumber,
       email: station.email,
       isOperative: station.isOperative,
-      imageUrl: buildStationImageUrl(station.name)
+      imageUrl: buildStationImageUrl(station.name, station.stationKey)
     };
   });
 

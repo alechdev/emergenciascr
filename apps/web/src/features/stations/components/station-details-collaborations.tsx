@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
+import { StationBannerImage } from "@/features/stations/components/station-banner-image";
 import { stationCollaborationsQueryOptions } from "@/features/stations/functions/get-station-collaborations";
 import { Route } from "@/routes/_dashboard/estaciones/$name";
 
@@ -16,9 +17,8 @@ export function StationDetailsCollaborations() {
   }
 
   return (
-    <section className="my-6 flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Colaboraciones con otras estaciones</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="flex flex-col gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {data.collaborations.map((station) => (
           <CollaborationCard
             key={station.id}
@@ -39,16 +39,17 @@ function CollaborationCard({ station }: CollaborationCardProps) {
     <Link
       to="/estaciones/$name"
       params={{ name: encodeURIComponent(station.name) }}
-      className="group block overflow-hidden rounded-xl bg-card shadow-md hover:shadow-xl">
+      className="group block overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface) transition-shadow hover:shadow-md">
       <div className="relative aspect-2/1 w-full bg-muted">
-        <img
+        <StationBannerImage
           src={station.imageUrl}
           alt={station.displayName}
+          variant="mobile"
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute bottom-0 left-5 flex h-10 w-10 translate-y-1/2 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-primary-foreground ring-4 ring-card">
+        <div className="absolute bottom-0 left-5 flex h-10 w-10 translate-y-1/2 items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/18 to-transparent font-mono text-xs font-bold text-primary-foreground shadow-(--shadow-tactile-primary) ring-4 ring-card">
           {station.stationKey}
         </div>
       </div>
@@ -68,10 +69,9 @@ function CollaborationCard({ station }: CollaborationCardProps) {
 
 export function StationDetailsCollaborationsSkeleton() {
   return (
-    <section className="my-6 flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Colaboraciones con otras estaciones</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 5 }, (_, i) => (
+    <section className="flex flex-col gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {Array.from({ length: 4 }, (_, i) => (
           <CollaborationCardSkeleton key={i} />
         ))}
       </div>

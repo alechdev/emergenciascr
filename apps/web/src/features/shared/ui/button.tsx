@@ -30,17 +30,17 @@ const buttonVariants = cva(
       },
       variant: {
         default:
-          "border-primary bg-primary text-primary-foreground shadow-xs shadow-primary/24 not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)] [:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)] [:disabled,:active,[data-pressed]]:shadow-none [:hover,[data-pressed]]:bg-primary/90",
+          "border-primary bg-primary bg-linear-to-b from-white/14 to-transparent text-primary-foreground shadow-(--shadow-tactile-primary) [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-primary/90",
         destructive:
-          "border-destructive bg-destructive text-white shadow-xs shadow-destructive/24 not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)] [:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)] [:disabled,:active,[data-pressed]]:shadow-none [:hover,[data-pressed]]:bg-destructive/90",
+          "border-destructive bg-destructive bg-linear-to-b from-white/12 to-transparent text-white shadow-(--shadow-tactile-destructive) [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-destructive/90",
         "destructive-outline":
-          "border-input bg-transparent text-destructive-foreground shadow-xs/5 not-dark:bg-clip-padding not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/6%)] dark:bg-input/32 dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)] dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] [:disabled,:active,[data-pressed]]:shadow-none [:hover,[data-pressed]]:border-destructive/32 [:hover,[data-pressed]]:bg-destructive/4",
+          "border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent text-destructive-foreground shadow-(--shadow-tactile) not-dark:bg-clip-padding [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:border-destructive/32 [:hover,[data-pressed]]:bg-destructive/8",
         ghost: "border-transparent data-pressed:bg-accent [:hover,[data-pressed]]:bg-accent",
         link: "border-transparent underline-offset-4 [:hover,[data-pressed]]:underline",
         outline:
-          "border-input bg-background shadow-xs/5 not-dark:bg-clip-padding not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/6%)] dark:bg-input/32 dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)] dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] [:disabled,:active,[data-pressed]]:shadow-none [:hover,[data-pressed]]:bg-accent/50 dark:[:hover,[data-pressed]]:bg-input/64",
+          "border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile) not-dark:bg-clip-padding [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-accent/70",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground [:active,[data-pressed]]:bg-secondary/80 [:hover,[data-pressed]]:bg-secondary/90"
+          "border-border/60 bg-secondary bg-linear-to-b from-white/[0.05] to-transparent text-secondary-foreground shadow-(--shadow-tactile) [:active,[data-pressed]]:bg-secondary/80 [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-secondary/90"
       }
     }
   }

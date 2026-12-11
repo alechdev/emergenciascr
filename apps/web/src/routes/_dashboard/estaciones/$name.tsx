@@ -1,7 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import * as React from "react";
 import { Suspense } from "react";
 
+import {
+  MobileHeaderShareButton,
+  MobilePageHeader
+} from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/features/shared/ui/tabs";
+import { NonOperativeStationPage } from "@/features/stations/components/non-operative-station-page";
 import {
   StationDetailsCollaborations,
   StationDetailsCollaborationsSkeleton
@@ -23,9 +30,16 @@ import {
   StationDetailsRecentIncidentsSkeleton
 } from "@/features/stations/components/station-details-recent-incidents";
 import {
+  StationDetailsAlliesWidget,
+  StationDetailsAlliesWidgetSkeleton,
+  StationDetailsUnitsWidget,
+  StationDetailsUnitsWidgetSkeleton
+} from "@/features/stations/components/station-details-sidebar-widgets";
+import {
   StationDetailsVehicles,
   StationDetailsVehiclesSkeleton
 } from "@/features/stations/components/station-details-vehicles";
+import { nonOperativeStationSummaryQueryOptions } from "@/features/stations/functions/get-non-operative-station-summary";
 import { stationCollaborationsQueryOptions } from "@/features/stations/functions/get-station-collaborations";
 import { stationHeatmapQueryOptions } from "@/features/stations/functions/get-station-heatmap";
 import { stationHighlightedIncidentsQueryOptions } from "@/features/stations/functions/get-station-highlighted-incidents";
@@ -37,6 +51,8 @@ import { stationPageToMarkdown } from "@/features/stations/lib/to-markdown";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
 import { buildFireStationJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
+
+import type { StationProfileTab } from "@/features/stations/components/station-details-profile-header";
 
 export const Route = createFileRoute("/_dashboard/estaciones/$name")({
   ssr: true,
@@ -51,17 +67,23 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
       throw notFound();
     }
 
-    void context.queryClient.prefetchQuery(
-      stationHighlightedIncidentsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(stationHeatmapQueryOptions({ name: station.name }));
-    void context.queryClient.prefetchQuery(
-      stationRecentIncidentsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(
-      stationCollaborationsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(stationVehiclesQueryOptions({ name: station.name }));
+    if (station.isOperative === true) {
+      void context.queryClient.prefetchQuery(
+        stationHighlightedIncidentsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(stationHeatmapQueryOptions({ name: station.name }));
+      void context.queryClient.prefetchQuery(
+        stationRecentIncidentsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(
+        stationCollaborationsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(stationVehiclesQueryOptions({ name: station.name }));
+    } else {
+      await context.queryClient.ensureQueryData(
+        nonOperativeStationSummaryQueryOptions({ name: station.name })
+      );
+    }
 
     return {
       station
@@ -97,7 +119,11 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
           });
         }
 
-        return markdownResponse(stationPageToMarkdown(page));
+        const response = markdownResponse(stationPageToMarkdown(page));
+        if (page.station.isOperative !== true) {
+          response.headers.set("X-Robots-Tag", "noindex, nofollow");
+        }
+        return response;
       }
     }
   },
@@ -105,6 +131,17 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
     const stationName =
       loaderData?.station?.name ?? decodeURIComponent(params.name).replace(/-/g, " ");
     const displayName = loaderData?.station?.displayName ?? stationName;
+
+    if (loaderData?.station && loaderData.station.isOperative !== true) {
+      return {
+        meta: [
+          { title: `${displayName} | Emergencias CR` },
+          { name: "robots", content: "noindex, nofollow" },
+          { name: "googlebot", content: "noindex, nofollow" }
+        ]
+      };
+    }
+
     const stationAddress = loaderData?.station?.address?.trim() || null;
     const title = `Estación de Bomberos ${displayName} | Emergencias CR`;
     const description = stationAddress
@@ -135,6 +172,16 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
 
 function EstacionDetailPage() {
   const { station } = Route.useLoaderData();
+  const [activeTab, setActiveTab] = React.useState<StationProfileTab>("actividad");
+
+  React.useEffect(() => {
+    setActiveTab("actividad");
+  }, [station.id]);
+
+  if (station.isOperative !== true) {
+    return <NonOperativeStationPage station={station} />;
+  }
+
   const stationUrl = `${SITE_URL}/estaciones/${encodeURIComponent(station.name)}`;
 
   const jsonLd = buildFireStationJsonLd({
@@ -150,52 +197,117 @@ function EstacionDetailPage() {
     isOperative: station.isOperative
   });
 
+  function handleSelectTab(tab: StationProfileTab) {
+    setActiveTab(tab);
+  }
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 pb-8">
       <JsonLdScript data={jsonLd} />
-      <div className="grid w-full grid-cols-1 gap-6 md:gap-8 lg:grid-cols-3">
-        <aside className="top-[calc(var(--app-top-offset)+2rem)] self-start lg:sticky">
-          <StationDetailsProfileHeader station={station} />
-        </aside>
 
-        <div className="flex flex-col gap-6 lg:col-span-2">
-          <Suspense fallback={<StationDetailsHighlightedIncidentsSkeleton />}>
-            <StationDetailsHighlightedIncidents />
-          </Suspense>
-          <Suspense fallback={<StationDetailsHeatmapSectionSkeleton />}>
-            <StationDetailsHeatmapSection />
-          </Suspense>
-          <Suspense fallback={<StationDetailsRecentIncidentsSkeleton />}>
-            <StationDetailsRecentIncidents />
-          </Suspense>
+      <MobilePageHeader
+        backTo="/estaciones"
+        title={station.displayName}
+        trailing={<MobileHeaderShareButton title={`Estación de Bomberos ${station.displayName}`} />}
+      />
+
+      <StationDetailsProfileHeader
+        station={station}
+        onSelectTab={handleSelectTab}
+      />
+
+      <Tabs
+        value={activeTab}
+        onValueChange={(value) => setActiveTab(value as StationProfileTab)}
+        className="gap-0">
+        <div className="overflow-x-auto overflow-y-hidden border-b border-border/60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <TabsList
+            variant="underline"
+            className="w-full justify-between gap-x-0.5 pb-0.5 sm:justify-start sm:gap-x-2">
+            <TabsTab
+              value="actividad"
+              className="h-10 grow-0 px-1.5 text-[13px] sm:px-4 sm:text-sm">
+              Actividad
+            </TabsTab>
+            <TabsTab
+              value="destacados"
+              className="h-10 grow-0 px-1.5 text-[13px] sm:px-4 sm:text-sm">
+              Destacados
+            </TabsTab>
+            <TabsTab
+              value="unidades"
+              className="h-10 grow-0 px-1.5 text-[13px] sm:px-4 sm:text-sm">
+              Unidades
+            </TabsTab>
+            <TabsTab
+              value="colaboraciones"
+              className="h-10 grow-0 px-1.5 text-[13px] sm:px-4 sm:text-sm">
+              Colaboraciones
+            </TabsTab>
+          </TabsList>
         </div>
-      </div>
 
-      <Suspense fallback={<StationDetailsCollaborationsSkeleton />}>
-        <StationDetailsCollaborations />
-      </Suspense>
-      <Suspense fallback={<StationDetailsVehiclesSkeleton />}>
-        <StationDetailsVehicles />
-      </Suspense>
+        <div className="grid w-full grid-cols-1 gap-8 pt-5 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 lg:col-span-8">
+            <TabsPanel
+              value="actividad"
+              className="flex flex-col gap-4">
+              <Suspense fallback={<StationDetailsHeatmapSectionSkeleton />}>
+                <StationDetailsHeatmapSection />
+              </Suspense>
+              <Suspense fallback={<StationDetailsRecentIncidentsSkeleton />}>
+                <StationDetailsRecentIncidents />
+              </Suspense>
+            </TabsPanel>
+
+            <TabsPanel value="destacados">
+              <Suspense fallback={<StationDetailsHighlightedIncidentsSkeleton />}>
+                <StationDetailsHighlightedIncidents />
+              </Suspense>
+            </TabsPanel>
+
+            <TabsPanel value="unidades">
+              <Suspense fallback={<StationDetailsVehiclesSkeleton />}>
+                <StationDetailsVehicles />
+              </Suspense>
+            </TabsPanel>
+
+            <TabsPanel value="colaboraciones">
+              <Suspense fallback={<StationDetailsCollaborationsSkeleton />}>
+                <StationDetailsCollaborations />
+              </Suspense>
+            </TabsPanel>
+          </div>
+
+          <aside className="flex flex-col gap-5 border-t border-border/60 pt-5 lg:sticky lg:top-[calc(var(--app-top-offset)+1.5rem)] lg:col-span-4 lg:border-t-0 lg:border-l lg:border-border/60 lg:pt-4 lg:pl-6">
+            <Suspense fallback={<StationDetailsUnitsWidgetSkeleton />}>
+              <StationDetailsUnitsWidget onSelectTab={handleSelectTab} />
+            </Suspense>
+            <Suspense fallback={<StationDetailsAlliesWidgetSkeleton />}>
+              <StationDetailsAlliesWidget onSelectTab={handleSelectTab} />
+            </Suspense>
+          </aside>
+        </div>
+      </Tabs>
     </div>
   );
 }
 
 function PageSkeleton() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid w-full grid-cols-1 gap-6 md:gap-8 lg:grid-cols-3">
-        <aside className="top-(--app-top-offset) self-start lg:sticky">
-          <StationDetailsProfileHeaderSkeleton />
-        </aside>
-        <div className="flex flex-col gap-6 lg:col-span-2">
-          <StationDetailsHighlightedIncidentsSkeleton />
+    <div className="flex flex-col gap-6 pb-8">
+      <StationDetailsProfileHeaderSkeleton />
+
+      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-4 lg:col-span-8">
           <StationDetailsHeatmapSectionSkeleton />
           <StationDetailsRecentIncidentsSkeleton />
         </div>
+        <aside className="flex flex-col gap-4 lg:col-span-4">
+          <StationDetailsUnitsWidgetSkeleton />
+          <StationDetailsAlliesWidgetSkeleton />
+        </aside>
       </div>
-      <StationDetailsCollaborationsSkeleton />
-      <StationDetailsVehiclesSkeleton />
     </div>
   );
 }

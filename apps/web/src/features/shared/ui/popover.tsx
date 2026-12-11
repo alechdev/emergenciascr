@@ -49,9 +49,8 @@ function PopoverPopup({
         sideOffset={sideOffset}>
         <PopoverPrimitive.Popup
           className={cn(
-            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-lg border bg-popover text-popover-foreground shadow-lg/5 transition-[width,height,scale,opacity] not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/6%)] data-starting-style:scale-98 data-starting-style:opacity-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
-            tooltipStyle &&
-              "w-fit rounded-md text-xs text-balance shadow-md/5 before:rounded-[calc(var(--radius-md)-1px)]",
+            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-xl border border-border/80 bg-popover bg-linear-to-b from-white/[0.04] to-transparent text-popover-foreground shadow-(--shadow-tactile-surface) transition-[width,height,scale,opacity] not-dark:bg-clip-padding data-starting-style:scale-98 data-starting-style:opacity-0",
+            tooltipStyle && "w-fit rounded-lg text-xs text-balance",
             className
           )}
           data-slot="popover-popup"

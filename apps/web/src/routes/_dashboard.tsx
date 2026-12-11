@@ -9,8 +9,8 @@ export const Route = createFileRoute("/_dashboard")({
 function DashboardLayout() {
   return (
     <>
-      <main className="pt-(--app-header-height)">
-        <div className="mx-auto min-h-[calc(100dvh-var(--app-header-height))] max-w-6xl px-8 pt-8 xl:px-0">
+      <main className="sm:pt-(--app-header-height)">
+        <div className="mx-auto min-h-dvh max-w-6xl px-4 pt-2 sm:min-h-[calc(100dvh-var(--app-header-height))] sm:px-6 sm:pt-8 xl:px-0">
           <Outlet />
         </div>
       </main>

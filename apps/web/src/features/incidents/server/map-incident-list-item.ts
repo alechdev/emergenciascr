@@ -7,6 +7,7 @@ import { getIncidentTitle } from "@emergenciascr/lib/incidents/formatters";
 import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 import {
   formatAddress,
+  formatIncidentDetails,
   formatStationName,
   formatTypeLabel,
   getIncidentHeadline
@@ -55,6 +56,7 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     fallbackLongitude: fallbackCoordinates?.longitude
   });
 
+  const generalActualType = buildIncidentType(incident.incidentTypeCode, incident.incidentType);
   const specificActualType = buildIncidentType(
     incident.specificIncidentTypeCode,
     incident.specificIncidentType
@@ -77,6 +79,12 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
       incident.incidentType,
       location
     ),
+    shortTitle: formatIncidentDetails(
+      incident.importantDetails ||
+        incident.specificIncidentType ||
+        incident.incidentType ||
+        "Incidente"
+    ),
     address: formatAddress(incident.address),
     responsibleStationName: incident.responsibleStation
       ? formatStationName(incident.responsibleStation)
@@ -87,12 +95,14 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     imageUrl:
       specificActualType?.imageUrl ??
       specificDispatchType?.imageUrl ??
+      generalActualType?.imageUrl ??
       dispatchType?.imageUrl ??
       null,
     isOpen: incident.isOpen,
     latitude: coordinates.latitude,
     longitude: coordinates.longitude,
     isTemporaryCoordinates: coordinates.isTemporaryCoordinates,
+    generalTypeLabel: generalActualType?.name ?? dispatchType?.name ?? null,
     typeLabel: specificActualType?.name ?? specificDispatchType?.name ?? "Tipo no disponible"
   };
 }

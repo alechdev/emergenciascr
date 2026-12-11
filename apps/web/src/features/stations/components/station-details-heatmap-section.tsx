@@ -13,10 +13,12 @@ export function StationDetailsHeatmapSection() {
   const { data } = useSuspenseQuery(stationHeatmapQueryOptions({ name: station.name }));
 
   return (
-    <section className="flex flex-col gap-4">
-      <header className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Actividad del último año</h2>
-        <span className="text-sm text-muted-foreground">{data.totalIncidents} incidentes</span>
+    <section className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent p-4 shadow-(--shadow-tactile-surface) sm:p-5">
+      <header className="flex items-baseline justify-between gap-2">
+        <h2 className="text-sm font-semibold text-foreground">Actividad del último año</h2>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {data.totalIncidents.toLocaleString("es-CR")} incidentes
+        </span>
       </header>
       <StationDetailsIncidentsHeatmap data={data.data} />
     </section>
@@ -25,10 +27,10 @@ export function StationDetailsHeatmapSection() {
 
 export function StationDetailsHeatmapSectionSkeleton() {
   return (
-    <section className="flex flex-col gap-4">
-      <header className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Actividad del último año</h2>
-        <Skeleton className="h-5 w-24" />
+    <section className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-(--shadow-tactile-surface) sm:p-5">
+      <header className="flex items-baseline justify-between gap-2">
+        <h2 className="text-sm font-semibold text-foreground">Actividad del último año</h2>
+        <Skeleton className="h-4 w-24" />
       </header>
       <StationDetailsIncidentsHeatmapSkeleton />
     </section>

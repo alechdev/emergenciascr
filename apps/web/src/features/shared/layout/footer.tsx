@@ -27,7 +27,7 @@ export function Footer() {
   const enabledNavItems = navItems.filter((item) => item.enabled);
 
   return (
-    <footer className="app-footer rail-divider-top mt-20 bg-background">
+    <footer className="app-footer rail-divider-top mt-20 bg-background pb-24 sm:pb-0">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-8 py-14 text-center xl:px-0">
         <Link to="/">
           <LogoIcon className="size-7" />

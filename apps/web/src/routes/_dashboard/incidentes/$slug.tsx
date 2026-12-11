@@ -21,6 +21,10 @@ import {
 } from "@/features/incidents/components/details/vehicle-response-times";
 import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";
 import { incidentPageToMarkdown } from "@/features/incidents/lib/to-markdown";
+import {
+  MobileHeaderShareButton,
+  MobilePageHeader
+} from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { markdownResponse, prefersMarkdown, splitMarkdownPathSlug } from "@/lib/accepts-markdown";
 import { buildIncidentDescription } from "@/lib/incident-description";
@@ -148,14 +152,19 @@ const columnClassName = "mx-auto flex w-full max-w-2xl flex-col gap-16";
 
 function IncidentDetailSkeleton() {
   return (
-    <div className={pageClassName}>
-      <IncidentHeaderSkeleton />
-      <div className={columnClassName}>
-        <IncidentStorySkeleton />
-        <VehicleResponseTimesSkeleton />
-        <DispatchedStationsSkeleton />
+    <>
+      {/* Match the settled page's mobile header footprint so resolving the loader
+          does not shift the content down by the header height. */}
+      <MobilePageHeader backTo="/incidentes" />
+      <div className={pageClassName}>
+        <IncidentHeaderSkeleton />
+        <div className={columnClassName}>
+          <IncidentStorySkeleton />
+          <VehicleResponseTimesSkeleton />
+          <DispatchedStationsSkeleton />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -181,6 +190,11 @@ function IncidenteDetailPage() {
   return (
     <>
       <JsonLdScript data={jsonLd} />
+      <MobilePageHeader
+        backTo="/incidentes"
+        title={incident.headline}
+        trailing={<MobileHeaderShareButton title={incident.headline} />}
+      />
       <article className={pageClassName}>
         <IncidentHeader />
         <div className={columnClassName}>

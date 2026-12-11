@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 function Card({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col gap-6 rounded-2xl border bg-card py-6 text-card-foreground shadow-xs/5 not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-2xl)-1px)] before:shadow-[0_1px_--theme(--color-black/6%)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+      "relative flex flex-col gap-6 rounded-2xl border border-border/80 bg-card bg-linear-to-b from-white/[0.03] to-transparent py-6 text-card-foreground shadow-(--shadow-tactile-surface) not-dark:bg-clip-padding",
       className
     ),
     "data-slot": "card"

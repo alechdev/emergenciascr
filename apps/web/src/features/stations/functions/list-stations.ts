@@ -1,6 +1,6 @@
 import { getStationsList } from "@emergenciascr/db/queries/stations";
 import { formatAddress, formatStationName } from "@emergenciascr/lib/spelling/incident-text";
-import { queryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -71,7 +71,7 @@ export const listStations = createServerFn({ method: "GET" })
           displayName: formatStationName(station.name),
           stationKey: station.stationKey,
           address: station.address ? formatAddress(station.address) : null,
-          imageUrl: buildStationImageUrl(station.name)
+          imageUrl: buildStationImageUrl(station.name, station.stationKey)
         })
       ),
       meta
@@ -82,4 +82,12 @@ export const stationsListQueryOptions = (input: StationsListInput = {}) =>
   queryOptions({
     queryKey: ["stations", "list", input] as const,
     queryFn: () => listStations({ data: input })
+  });
+
+export const stationsInfiniteListQueryOptions = (input: Omit<StationsListInput, "page"> = {}) =>
+  infiniteQueryOptions({
+    queryKey: ["stations", "infinite-list", input] as const,
+    initialPageParam: 1,
+    queryFn: ({ pageParam }) => listStations({ data: { ...input, page: pageParam } }),
+    getNextPageParam: (lastPage) => (lastPage.meta.hasNextPage ? lastPage.meta.page + 1 : undefined)
   });

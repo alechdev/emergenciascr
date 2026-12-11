@@ -14,7 +14,7 @@ export function StatCard({ title, value, icon: Icon, className }: StatCardProps)
   return (
     <div
       className={cn(
-        "relative flex h-32 flex-col justify-between overflow-hidden rounded-xl border bg-card p-6 text-card-foreground shadow-sm transition-all hover:shadow-md",
+        "relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card bg-linear-to-b from-white/[0.03] to-transparent p-6 text-card-foreground shadow-(--shadow-tactile-surface) transition-shadow",
         className
       )}>
       <div className="z-10 flex justify-start">
@@ -37,7 +37,7 @@ export function StatCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-32 flex-col justify-between overflow-hidden rounded-xl border bg-card p-6 text-card-foreground shadow-sm",
+        "relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 text-card-foreground shadow-(--shadow-tactile-surface)",
         className
       )}>
       <div className="z-10 flex justify-start">

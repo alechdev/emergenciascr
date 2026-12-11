@@ -46,7 +46,7 @@ export const getStationCollaborations = createServerFn({ method: "GET" })
         name: collaboration.name,
         displayName: formatStationName(collaboration.name),
         stationKey: collaboration.stationKey,
-        imageUrl: buildStationImageUrl(collaboration.name),
+        imageUrl: buildStationImageUrl(collaboration.name, collaboration.stationKey),
         collaborationCount: collaboration.collaborationCount
       }))
     };

@@ -1,4 +1,4 @@
-import { FireTruckIcon, GarageIcon, WarningIcon } from "@phosphor-icons/react";
+import { FireTruckIcon, GarageIcon, MapTrifoldIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
@@ -10,71 +10,62 @@ interface StationDetailsIncidentCardProps {
   incident: StationIncident;
 }
 
-function getHeatGradient(heat: number): string {
-  if (heat >= 10) return "from-red-500 to-orange-500";
-  if (heat >= 5) return "from-orange-500 to-yellow-500";
-  return "from-yellow-500 to-green-500";
-}
-
 export function StationDetailsIncidentCard({ incident }: StationDetailsIncidentCardProps) {
-  const heat = incident.dispatchedStationsCount + incident.dispatchedVehiclesCount;
-
   return (
     <Link
       to="/incidentes/$slug"
       params={{ slug: incident.slug }}
-      className="flex overflow-hidden rounded-lg bg-card hover:bg-accent/10">
-      <div className="relative flex aspect-square w-24 shrink-0 items-center justify-center p-1.5">
-        {incident.mapImageUrl ? (
-          <div className="h-full w-full overflow-hidden rounded-lg">
-            <img
-              src={incident.mapImageUrl}
-              alt={`Mapa del incidente ${incident.importantDetails ?? ""}`}
-              className="h-full w-full rounded-lg object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        ) : (
-          <div className="relative h-full w-full overflow-hidden rounded-lg">
-            <div
-              className={cn("absolute inset-0 rounded-lg bg-linear-to-r", getHeatGradient(heat))}
-            />
-            <div className="relative flex h-full w-full items-center justify-center">
-              <div className="w-fit rounded-md bg-background/60 px-2 py-1.5 backdrop-blur-3xl">
-                <WarningIcon
-                  className="size-4 text-amber-500"
-                  aria-hidden="true"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 py-2 pr-3 pl-1.5">
-        <h3 className="line-clamp-1 text-sm leading-snug font-medium">
-          {incident.importantDetails ?? "Sin detalles"}
-        </h3>
-        {incident.address && (
-          <p className="line-clamp-1 text-xs text-muted-foreground">{incident.address}</p>
-        )}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 text-muted-foreground">
-              <GarageIcon className="size-3.5" />
-              <span className="text-xs font-medium">{incident.dispatchedStationsCount}</span>
-            </div>
-            <div className="flex items-center gap-1 text-muted-foreground">
-              <FireTruckIcon className="size-3.5" />
-              <span className="text-xs font-medium">{incident.dispatchedVehiclesCount}</span>
-            </div>
-          </div>
+      className="group block px-4 py-4 transition-colors hover:bg-accent/35 sm:px-5 sm:py-5">
+      {/* Top meta row: timestamp + dispatch counts */}
+      <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+        <span
+          className="first-letter:uppercase"
+          suppressHydrationWarning>
+          {formatRelativeTime(incident.incidentTimestamp)}
+        </span>
+
+        <div className="flex shrink-0 items-center gap-3 tabular-nums">
           <span
-            className="shrink-0 text-xs whitespace-nowrap text-muted-foreground first-letter:uppercase"
-            suppressHydrationWarning>
-            {formatRelativeTime(incident.incidentTimestamp)}
+            className="inline-flex items-center gap-1"
+            title={`${incident.dispatchedStationsCount} ${incident.dispatchedStationsCount === 1 ? "estación" : "estaciones"}`}>
+            <GarageIcon className="size-3.5" />
+            {incident.dispatchedStationsCount}
+          </span>
+          <span
+            className="inline-flex items-center gap-1"
+            title={`${incident.dispatchedVehiclesCount} ${incident.dispatchedVehiclesCount === 1 ? "unidad" : "unidades"}`}>
+            <FireTruckIcon className="size-3.5" />
+            {incident.dispatchedVehiclesCount}
           </span>
         </div>
+      </div>
+
+      {/* Incident copy */}
+      <h3 className="mt-1.5 text-base leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
+        {incident.importantDetails || "Sin detalles"}
+      </h3>
+
+      {incident.address && <p className="mt-1 text-sm text-muted-foreground">{incident.address}</p>}
+
+      {/* Map attachment — keeps the skeleton geometry even when no preview exists */}
+      <div className="mt-3 aspect-21/9 w-full overflow-hidden rounded-xl border border-border/50 bg-muted sm:aspect-2/1">
+        {incident.mapImageUrl ? (
+          <img
+            src={incident.mapImageUrl}
+            alt={`Mapa del incidente ${incident.importantDetails ?? ""}`}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-muted-foreground">
+            <MapTrifoldIcon
+              className="size-5"
+              aria-hidden="true"
+            />
+            <span className="text-xs">Mapa no disponible</span>
+          </div>
+        )}
       </div>
     </Link>
   );
@@ -82,21 +73,17 @@ export function StationDetailsIncidentCard({ incident }: StationDetailsIncidentC
 
 export function StationDetailsIncidentCardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn("flex overflow-hidden rounded-lg bg-card", className)}>
-      <div className="relative aspect-square w-24 shrink-0 p-1.5">
-        <Skeleton className="h-full w-full rounded-lg" />
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 py-2 pr-3 pl-1.5">
-        <Skeleton className="h-4 w-3/4" />
-        <Skeleton className="h-3 w-1/2" />
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-4 w-8" />
-            <Skeleton className="h-4 w-8" />
-          </div>
-          <Skeleton className="h-4 w-16" />
+    <div className={cn("px-4 py-4 sm:px-5 sm:py-5", className)}>
+      <div className="flex items-center justify-between gap-3">
+        <Skeleton className="h-3.5 w-24" />
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-3.5 w-8" />
+          <Skeleton className="h-3.5 w-8" />
         </div>
       </div>
+      <Skeleton className="mt-2 h-5 w-4/5" />
+      <Skeleton className="mt-1.5 h-4 w-2/3" />
+      <Skeleton className="mt-3 aspect-21/9 w-full rounded-xl sm:aspect-2/1" />
     </div>
   );
 }

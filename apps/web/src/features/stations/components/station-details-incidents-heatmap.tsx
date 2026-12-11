@@ -81,7 +81,7 @@ export function StationDetailsIncidentsHeatmap({ data }: StationDetailsIncidents
   return (
     <div className="flex flex-col gap-4">
       <TooltipProvider delay={0}>
-        <div className="w-full overflow-x-auto">
+        <div className="w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="min-w-max">
             <div className="relative mb-2 h-4 text-xs text-muted-foreground">
               {months.map(({ index, label }) => (
@@ -109,7 +109,7 @@ export function StationDetailsIncidentsHeatmap({ data }: StationDetailsIncidents
                     className="group block p-[2px]">
                     <div
                       className={cn(
-                        "h-2.5 w-2.5 rounded-sm transition-colors group-data-[popup-open]:ring-2 group-data-[popup-open]:ring-primary/20",
+                        "h-2.5 w-2.5 rounded-[3px] transition-colors group-data-[popup-open]:ring-2 group-data-[popup-open]:ring-primary/20",
                         intensityColor[intensity as keyof typeof intensityColor]
                       )}
                     />
@@ -138,11 +138,11 @@ export function StationDetailsIncidentsHeatmap({ data }: StationDetailsIncidents
       <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
         <span>Menos</span>
         <div className="flex gap-1">
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[0])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[1])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[2])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[3])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[4])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[0])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[1])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[2])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[3])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[4])} />
         </div>
         <span>Más</span>
       </div>
@@ -171,11 +171,11 @@ export function StationDetailsIncidentsHeatmapSkeleton() {
       <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
         <span>Menos</span>
         <div className="flex gap-1">
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[0])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[1])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[2])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[3])} />
-          <div className={cn("h-2.5 w-2.5 rounded-sm", intensityColor[4])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[0])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[1])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[2])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[3])} />
+          <div className={cn("h-2.5 w-2.5 rounded-[3px]", intensityColor[4])} />
         </div>
         <span>Más</span>
       </div>

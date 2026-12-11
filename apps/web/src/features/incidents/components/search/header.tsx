@@ -1,5 +1,4 @@
 import { CaretDownIcon } from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -14,8 +13,6 @@ import {
   StationFilterContent,
   StationFilterPopover
 } from "@/features/incidents/components/search/station-filter";
-import { LogoIcon } from "@/features/shared/layout/logo-icon";
-import { MobileHeaderNav } from "@/features/shared/layout/mobile-header-nav";
 import { Button } from "@/features/shared/ui/button";
 import { Input } from "@/features/shared/ui/input";
 import {
@@ -40,7 +37,6 @@ export function IncidentsSearchHeader({
   stations: FilterStation[];
   incidentTypes: IncidentTypeListItem[];
 }) {
-  const [autoAnimating, setAutoAnimating] = useState(false);
   const search = Route.useSearch();
   const { q } = search;
   const navigate = Route.useNavigate();
@@ -52,29 +48,6 @@ export function IncidentsSearchHeader({
     (search.incidentCodes?.length ?? 0) +
     (search.start || search.end ? 1 : 0) +
     (search.open != null ? 1 : 0);
-
-  useEffect(() => {
-    let startTimeout: number;
-    let stopTimeout: number;
-
-    const scheduleNext = () => {
-      const delay = 4000 + Math.random() * 8000;
-      startTimeout = window.setTimeout(() => {
-        setAutoAnimating(true);
-        stopTimeout = window.setTimeout(() => {
-          setAutoAnimating(false);
-          scheduleNext();
-        }, 1500);
-      }, delay);
-    };
-
-    scheduleNext();
-
-    return () => {
-      window.clearTimeout(startTimeout);
-      window.clearTimeout(stopTimeout);
-    };
-  }, []);
 
   useEffect(() => {
     setSearchInputValue(q ?? "");
@@ -112,14 +85,11 @@ export function IncidentsSearchHeader({
   const handleResetFilters = () => {
     void navigate({
       search: (prev) => ({
-        view: prev.view,
         q: prev.q,
         sort: prev.sort,
-        zoom: prev.zoom,
-        northBound: prev.northBound,
-        southBound: prev.southBound,
-        eastBound: prev.eastBound,
-        westBound: prev.westBound
+        map: prev.map,
+        center: prev.center,
+        span: prev.span
       }),
       replace: true,
       resetScroll: false
@@ -127,16 +97,7 @@ export function IncidentsSearchHeader({
   };
 
   return (
-    <div className="flex items-center gap-4 max-md:justify-between max-md:p-4 md:px-4 md:py-2">
-      <Link
-        to="/"
-        aria-label="Inicio"
-        className="shrink-0 md:hidden">
-        <LogoIcon
-          className="size-6"
-          autoAnimating={autoAnimating}
-        />
-      </Link>
+    <div className="flex items-center gap-3 max-md:justify-between max-md:p-3 md:gap-4 md:px-4 md:py-2">
       <Input
         className="min-w-0 flex-1 md:max-w-lg"
         placeholder="Buscar incidente..."
@@ -173,7 +134,6 @@ export function IncidentsSearchHeader({
           />
         </div>
       </div>
-      <MobileHeaderNav className="md:hidden" />
     </div>
   );
 }

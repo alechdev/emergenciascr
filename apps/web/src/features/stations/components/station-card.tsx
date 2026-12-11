@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
+import { StationBannerImage } from "@/features/stations/components/station-banner-image";
 import { cn } from "@/lib/utils";
 
 import type { StationListItem } from "@/features/stations/functions/list-stations";
@@ -11,18 +12,19 @@ export function StationCard({ station }: { station: StationListItem }) {
       to="/estaciones/$name"
       params={{ name: station.name }}
       className="group flex h-full">
-      <article className="flex w-full flex-col rounded-xl bg-card shadow-md hover:shadow-xl">
+      <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface) transition-shadow group-hover:shadow-md">
         <div className="relative flex-shrink-0">
-          <div className="aspect-3/2 w-full overflow-hidden rounded-t-xl bg-muted">
-            <img
+          <div className="aspect-3/2 w-full overflow-hidden bg-muted">
+            <StationBannerImage
               src={station.imageUrl}
               alt={`Estación ${station.displayName}`}
+              variant="mobile"
               className="h-full w-full object-cover"
               loading="lazy"
               decoding="async"
             />
           </div>
-          <div className="absolute bottom-0 left-5 flex h-10 w-10 translate-y-1/2 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-primary-foreground ring-4 ring-card">
+          <div className="absolute bottom-0 left-5 flex h-10 w-10 translate-y-1/2 items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/18 to-transparent font-mono text-xs font-bold text-primary-foreground shadow-(--shadow-tactile-primary) ring-4 ring-card">
             {station.stationKey}
           </div>
         </div>

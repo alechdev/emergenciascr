@@ -3,6 +3,10 @@ import * as React from "react";
 import { Suspense } from "react";
 
 import {
+  DesktopPageToolbar,
+  DesktopPageToolbarSkeleton
+} from "@/features/shared/layout/desktop-page-toolbar";
+import {
   MobileHeaderShareButton,
   MobilePageHeader
 } from "@/features/shared/layout/mobile-page-header";
@@ -211,6 +215,12 @@ function EstacionDetailPage() {
         trailing={<MobileHeaderShareButton title={`Estación de Bomberos ${station.displayName}`} />}
       />
 
+      <DesktopPageToolbar
+        backTo="/estaciones"
+        backLabel="Estaciones"
+        className="-mb-2"
+      />
+
       <StationDetailsProfileHeader
         station={station}
         onSelectTab={handleSelectTab}
@@ -296,6 +306,7 @@ function EstacionDetailPage() {
 function PageSkeleton() {
   return (
     <div className="flex flex-col gap-6 pb-8">
+      <DesktopPageToolbarSkeleton className="-mb-2" />
       <StationDetailsProfileHeaderSkeleton />
 
       <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">

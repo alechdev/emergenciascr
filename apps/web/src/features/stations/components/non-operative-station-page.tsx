@@ -6,6 +6,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 
+import { DesktopPageToolbar } from "@/features/shared/layout/desktop-page-toolbar";
 import { MobilePageHeader } from "@/features/shared/layout/mobile-page-header";
 import { nonOperativeStationSummaryQueryOptions } from "@/features/stations/functions/get-non-operative-station-summary";
 
@@ -38,6 +39,11 @@ export function NonOperativeStationPage({ station }: NonOperativeStationPageProp
 
       <article className="mx-auto flex w-full max-w-2xl flex-col gap-10 pt-6 pb-28 sm:pt-10">
         <header>
+          <DesktopPageToolbar
+            backTo="/estaciones"
+            backLabel="Estaciones"
+            className="mb-8"
+          />
           <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-balance sm:text-5xl">
             {station.displayName}
           </h1>

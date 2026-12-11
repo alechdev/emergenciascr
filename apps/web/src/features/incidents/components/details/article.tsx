@@ -7,6 +7,10 @@ import {
 import { isKnownDate } from "@emergenciascr/lib/missing-date";
 import { Link } from "@tanstack/react-router";
 
+import {
+  DesktopPageToolbar,
+  DesktopPageToolbarSkeleton
+} from "@/features/shared/layout/desktop-page-toolbar";
 import { RelativeTime } from "@/features/shared/ui/relative-time";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import { buildIncidentDeck, getAttentionSeconds } from "@/lib/incident-editorial";
@@ -67,6 +71,11 @@ export function IncidentHeader() {
 
   return (
     <header>
+      <DesktopPageToolbar
+        backTo="/incidentes"
+        backLabel="Incidentes"
+        className="mb-8"
+      />
       <IncidentOpenStatus />
       <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
         {incident.headline}
@@ -388,6 +397,7 @@ function StatisticsParagraph() {
 export function IncidentHeaderSkeleton() {
   return (
     <header>
+      <DesktopPageToolbarSkeleton className="mb-8" />
       <div className="space-y-3">
         <Skeleton className="h-9 w-full sm:h-14" />
         <Skeleton className="h-9 w-2/3 sm:h-14" />

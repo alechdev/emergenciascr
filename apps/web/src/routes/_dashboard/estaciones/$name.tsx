@@ -8,6 +8,7 @@ import {
 } from "@/features/shared/layout/mobile-page-header";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/features/shared/ui/tabs";
+import { NonOperativeStationPage } from "@/features/stations/components/non-operative-station-page";
 import {
   StationDetailsCollaborations,
   StationDetailsCollaborationsSkeleton
@@ -39,6 +40,7 @@ import {
   StationDetailsVehicles,
   StationDetailsVehiclesSkeleton
 } from "@/features/stations/components/station-details-vehicles";
+import { nonOperativeStationSummaryQueryOptions } from "@/features/stations/functions/get-non-operative-station-summary";
 import { stationCollaborationsQueryOptions } from "@/features/stations/functions/get-station-collaborations";
 import { stationHeatmapQueryOptions } from "@/features/stations/functions/get-station-heatmap";
 import { stationHighlightedIncidentsQueryOptions } from "@/features/stations/functions/get-station-highlighted-incidents";
@@ -66,17 +68,23 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
       throw notFound();
     }
 
-    void context.queryClient.prefetchQuery(
-      stationHighlightedIncidentsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(stationHeatmapQueryOptions({ name: station.name }));
-    void context.queryClient.prefetchQuery(
-      stationRecentIncidentsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(
-      stationCollaborationsQueryOptions({ name: station.name })
-    );
-    void context.queryClient.prefetchQuery(stationVehiclesQueryOptions({ name: station.name }));
+    if (station.isOperative === true) {
+      void context.queryClient.prefetchQuery(
+        stationHighlightedIncidentsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(stationHeatmapQueryOptions({ name: station.name }));
+      void context.queryClient.prefetchQuery(
+        stationRecentIncidentsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(
+        stationCollaborationsQueryOptions({ name: station.name })
+      );
+      void context.queryClient.prefetchQuery(stationVehiclesQueryOptions({ name: station.name }));
+    } else {
+      await context.queryClient.ensureQueryData(
+        nonOperativeStationSummaryQueryOptions({ name: station.name })
+      );
+    }
 
     return {
       station
@@ -112,7 +120,11 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
           });
         }
 
-        return markdownResponse(stationPageToMarkdown(page));
+        const response = markdownResponse(stationPageToMarkdown(page));
+        if (page.station.isOperative !== true) {
+          response.headers.set("X-Robots-Tag", "noindex, nofollow");
+        }
+        return response;
       }
     }
   },
@@ -120,6 +132,17 @@ export const Route = createFileRoute("/_dashboard/estaciones/$name")({
     const stationName =
       loaderData?.station?.name ?? decodeURIComponent(params.name).replace(/-/g, " ");
     const displayName = loaderData?.station?.displayName ?? stationName;
+
+    if (loaderData?.station && loaderData.station.isOperative !== true) {
+      return {
+        meta: [
+          { title: `${displayName} | Emergencias CR` },
+          { name: "robots", content: "noindex, nofollow" },
+          { name: "googlebot", content: "noindex, nofollow" }
+        ]
+      };
+    }
+
     const stationAddress = loaderData?.station?.address?.trim() || null;
     const title = `Estación de Bomberos ${displayName} | Emergencias CR`;
     const description = stationAddress
@@ -155,6 +178,10 @@ function EstacionDetailPage() {
   React.useEffect(() => {
     setActiveTab("actividad");
   }, [station.id]);
+
+  if (station.isOperative !== true) {
+    return <NonOperativeStationPage station={station} />;
+  }
 
   const stationUrl = `${SITE_URL}/estaciones/${encodeURIComponent(station.name)}`;
 

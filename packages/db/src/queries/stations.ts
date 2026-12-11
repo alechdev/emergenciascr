@@ -3,6 +3,7 @@ import {
   dispatchedStations,
   dispatchedVehicles,
   incidents,
+  incidentTypes,
   stations,
   vehicles
 } from "@emergenciascr/db/schema";
@@ -467,5 +468,59 @@ export async function getStationsOverview(
     operativeStationsCount: operativeStationsResult[0]?.count ?? 0,
     operativeVehiclesCount: operativeVehiclesResult[0]?.count ?? 0,
     averageResponseTimeSeconds: avgResult.rows?.[0]?.avg_response_time_seconds ?? null
+  };
+}
+
+export async function getNonOperativeStationStats(
+  {
+    stationId,
+    days = 365,
+    now = new Date()
+  }: {
+    stationId: number;
+    days?: number;
+    now?: Date;
+  },
+  database: Database = db
+) {
+  const cutoffDate = startOfCostaRicaDay(now, -days);
+  const effectiveIncidentCode = sql<string>`COALESCE(${incidents.specificIncidentCode}, ${incidents.incidentCode})`;
+
+  const [incidentCountsResult, vehicleCountResult, topTypeResult] = await Promise.all([
+    database
+      .select({
+        totalIncidentCount: sql<number>`count(distinct ${dispatchedStations.incidentId})::int`,
+        yearIncidentCount: sql<number>`count(distinct ${dispatchedStations.incidentId}) filter (where ${incidents.incidentTimestamp} >= ${cutoffDate})::int`
+      })
+      .from(dispatchedStations)
+      .innerJoin(incidents, eq(dispatchedStations.incidentId, incidents.id))
+      .where(eq(dispatchedStations.stationId, stationId)),
+
+    database
+      .select({
+        count: sql<number>`count(*)::int`
+      })
+      .from(vehicles)
+      .where(eq(vehicles.stationId, stationId)),
+
+    database
+      .select({
+        name: incidentTypes.name,
+        count: sql<number>`count(distinct ${dispatchedStations.incidentId})::int`
+      })
+      .from(dispatchedStations)
+      .innerJoin(incidents, eq(dispatchedStations.incidentId, incidents.id))
+      .innerJoin(incidentTypes, eq(incidentTypes.incidentCode, effectiveIncidentCode))
+      .where(eq(dispatchedStations.stationId, stationId))
+      .groupBy(incidentTypes.name)
+      .orderBy(desc(sql`count(distinct ${dispatchedStations.incidentId})`))
+      .limit(1)
+  ]);
+
+  return {
+    yearIncidentCount: incidentCountsResult[0]?.yearIncidentCount ?? 0,
+    totalIncidentCount: incidentCountsResult[0]?.totalIncidentCount ?? 0,
+    vehicleCount: vehicleCountResult[0]?.count ?? 0,
+    mostCommonIncidentType: topTypeResult[0]?.name ?? null
   };
 }

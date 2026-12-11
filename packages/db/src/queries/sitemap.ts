@@ -64,6 +64,7 @@ export async function getSitemapStations() {
       name: stations.name
     })
     .from(stations)
+    .where(eq(stations.isOperative, true))
     .orderBy(stations.name);
 }
 

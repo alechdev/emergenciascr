@@ -361,8 +361,8 @@ export function IncidentsQuickChips({
     cn(
       "h-8 shrink-0 rounded-full px-3 text-xs font-medium shadow-none",
       active
-        ? "border-primary/40 bg-primary text-primary-foreground hover:bg-primary/90"
-        : "border-border/70 bg-secondary/70 text-foreground/90 hover:bg-accent"
+        ? "border-primary/40 bg-primary text-primary-foreground [:hover,[data-pressed]]:bg-primary/90"
+        : "border-border/70 bg-secondary/70 text-foreground/90 [:hover,[data-pressed]]:bg-accent"
     );
 
   const handleResetFilters = () => {

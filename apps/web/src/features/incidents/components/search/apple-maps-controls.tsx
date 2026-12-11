@@ -1,5 +1,4 @@
 import {
-  CalendarBlankIcon,
   CaretDownIcon,
   GarageIcon,
   MagnifyingGlassIcon,
@@ -10,7 +9,8 @@ import {
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import {
-  DateRangeFilterContent,
+  DateRangeCalendar,
+  DateRangeFilterMenu,
   DateRangeFilterPopover
 } from "@/features/incidents/components/search/date-range-filter";
 import {
@@ -332,13 +332,16 @@ export function IncidentsQuickChips({
     [stations]
   );
 
-  const isOpenActive = search.open === true;
   const stationsCount = search.stations?.length ?? 0;
   const typesCount = search.incidentCodes?.length ?? 0;
   const hasCustomDates = Boolean(search.start || search.end);
 
   const hasAnyFilter =
-    isOpenActive || stationsCount > 0 || typesCount > 0 || hasCustomDates || Boolean(search.q);
+    search.open === true ||
+    stationsCount > 0 ||
+    typesCount > 0 ||
+    hasCustomDates ||
+    Boolean(search.q);
 
   // 40px touch targets on mobile (HIG), compact 32px pills on desktop
   const chipBase =
@@ -362,14 +365,6 @@ export function IncidentsQuickChips({
         : "border-border/70 bg-secondary/70 text-foreground/90 hover:bg-accent"
     );
 
-  const toggleOpen = () => {
-    void navigate({
-      search: (prev) => ({ ...prev, open: prev.open === true ? undefined : true }),
-      replace: true,
-      resetScroll: false
-    });
-  };
-
   const handleResetFilters = () => {
     void navigate({
       search: (prev) => ({
@@ -382,12 +377,24 @@ export function IncidentsQuickChips({
     });
   };
 
+  const handleResetDates = () => {
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        start: undefined,
+        end: undefined
+      }),
+      replace: true,
+      resetScroll: false
+    });
+  };
+
   const mobileSheetTitle =
     mobileSheet === "stations"
       ? "Estaciones"
       : mobileSheet === "types"
         ? "Tipo de incidente"
-        : "Fechas";
+        : "Rango personalizado";
 
   return (
     <div
@@ -395,23 +402,13 @@ export function IncidentsQuickChips({
         "flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className
       )}>
-      <button
-        type="button"
-        onClick={toggleOpen}
-        aria-pressed={isOpenActive}
-        className={cn(chipBase, isOpenActive ? chipActive : chipInactive)}>
-        <span
-          aria-hidden="true"
-          className={cn(
-            "size-1.5 rounded-full",
-            isOpenActive ? "bg-primary-foreground" : "bg-success"
-          )}
-        />
-        En curso
-      </button>
-
       {useMobileFilterSheet ? (
         <>
+          <DateRangeFilterMenu
+            onSelectCustom={() => setMobileSheet("dates")}
+            triggerClassName={cn(chipBase, hasCustomDates ? chipActive : chipInactive)}
+          />
+
           <button
             type="button"
             onClick={() => setMobileSheet("stations")}
@@ -444,21 +441,6 @@ export function IncidentsQuickChips({
             />
           </button>
 
-          <button
-            type="button"
-            onClick={() => setMobileSheet("dates")}
-            className={cn(chipBase, hasCustomDates ? chipActive : chipInactive)}>
-            <CalendarBlankIcon
-              className="size-3.5"
-              aria-hidden="true"
-            />
-            <span>Fechas</span>
-            <CaretDownIcon
-              className="size-3 opacity-70"
-              aria-hidden="true"
-            />
-          </button>
-
           <Sheet
             open={mobileSheet !== null}
             onOpenChange={(open) => {
@@ -485,17 +467,21 @@ export function IncidentsQuickChips({
                         inputId="incident-types-select-mobile"
                       />
                     )}
-                    {mobileSheet === "dates" && <DateRangeFilterContent />}
+                    {mobileSheet === "dates" && <DateRangeCalendar />}
                   </div>
                 </SheetPanel>
               </div>
               <SheetFooter className="flex-row gap-2 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-                {hasAnyFilter && (
+                {(mobileSheet === "dates" ? hasCustomDates : hasAnyFilter) && (
                   <Button
                     className="flex-1"
                     variant="outline"
                     onClick={() => {
-                      handleResetFilters();
+                      if (mobileSheet === "dates") {
+                        handleResetDates();
+                      } else {
+                        handleResetFilters();
+                      }
                       setMobileSheet(null);
                     }}>
                     Limpiar
@@ -508,6 +494,7 @@ export function IncidentsQuickChips({
         </>
       ) : (
         <>
+          <DateRangeFilterPopover triggerClassName={desktopPopoverChipClass(hasCustomDates)} />
           <StationFilterPopover
             stationItems={stationItems}
             triggerClassName={desktopPopoverChipClass(stationsCount > 0)}
@@ -516,7 +503,6 @@ export function IncidentsQuickChips({
             incidentTypes={incidentTypes}
             triggerClassName={desktopPopoverChipClass(typesCount > 0)}
           />
-          <DateRangeFilterPopover triggerClassName={desktopPopoverChipClass(hasCustomDates)} />
         </>
       )}
 

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export type SheetSnap = "peek" | "half" | "full";
 
-const PEEK_BASE_PX = 168;
+const PEEK_BASE_PX = 180;
 const HALF_RATIO = 0.52;
 const FULL_RATIO = 0.88;
 
@@ -64,6 +64,9 @@ const SNAP_LABELS: Record<SheetSnap, string> = {
 interface MobileBottomSheetProps {
   snap: SheetSnap;
   onSnapChange: (snap: SheetSnap) => void;
+  onDragYChange?: (y: number | null) => void;
+  externalDragY?: number | null;
+  showScrim?: boolean;
   header: React.ReactNode;
   children: React.ReactNode;
   ariaLabel?: string;
@@ -77,6 +80,9 @@ interface MobileBottomSheetProps {
 export function MobileBottomSheet({
   snap,
   onSnapChange,
+  onDragYChange,
+  externalDragY = null,
+  showScrim = true,
   header,
   children,
   ariaLabel = "Resultados de incidentes",
@@ -88,17 +94,20 @@ export function MobileBottomSheet({
   const reducedMotion = useReducedMotion();
   const [viewportHeight, setViewportHeight] = React.useState(844);
   const [dragY, setDragY] = React.useState<number | null>(null);
-  const suppressHandleClickRef = React.useRef(false);
+  const suppressHeaderClickRef = React.useRef(false);
+  const headerRef = React.useRef<HTMLDivElement | null>(null);
   const scrollBodyRef = React.useRef<HTMLDivElement | null>(null);
 
   const dragStateRef = React.useRef<{
+    pointerId: number;
+    startX: number;
     startY: number;
-    startTranslateY: number;
     currentTranslateY: number;
     lastY: number;
     lastTime: number;
     velocityY: number;
     moved: boolean;
+    capturing: boolean;
   } | null>(null);
 
   React.useEffect(() => {
@@ -116,45 +125,54 @@ export function MobileBottomSheet({
   }, []);
 
   const fullHeight = getMobileSheetHeight("full", viewportHeight);
+  const yPeek = getTranslateY("peek", viewportHeight, peekHeightPx, fullHeight);
   const targetY = getTranslateY(snap, viewportHeight, peekHeightPx, fullHeight);
-  const currentY = dragY ?? targetY;
+  const effectiveDragY = dragY ?? externalDragY;
+  const currentY = effectiveDragY ?? targetY;
 
-  const beginDrag = (clientY: number) => {
+  const latestRef = React.useRef({
+    snap,
+    targetY,
+    yPeek,
+    viewportHeight,
+    peekHeightPx,
+    fullHeight,
+    onSnapChange,
+    onDragYChange
+  });
+  latestRef.current = {
+    snap,
+    targetY,
+    yPeek,
+    viewportHeight,
+    peekHeightPx,
+    fullHeight,
+    onSnapChange,
+    onDragYChange
+  };
+
+  React.useEffect(() => {
+    return () => {
+      onDragYChange?.(null);
+    };
+  }, [onDragYChange]);
+
+  const beginHeaderDrag = (pointerId: number, clientX: number, clientY: number) => {
     const now = performance.now();
     dragStateRef.current = {
+      pointerId,
+      startX: clientX,
       startY: clientY,
-      startTranslateY: targetY,
       currentTranslateY: targetY,
       lastY: clientY,
       lastTime: now,
       velocityY: 0,
-      moved: false
+      moved: false,
+      capturing: false
     };
   };
 
-  const updateDrag = (clientY: number) => {
-    const state = dragStateRef.current;
-    if (!state) return;
-
-    const deltaY = clientY - state.startY;
-    if (Math.abs(deltaY) > 6) {
-      state.moved = true;
-    }
-
-    const now = performance.now();
-    const dt = Math.max(1, now - state.lastTime);
-    state.velocityY = (clientY - state.lastY) / dt;
-    state.lastY = clientY;
-    state.lastTime = now;
-
-    const maxY = getTranslateY("peek", viewportHeight, peekHeightPx, fullHeight) + 24;
-    const minY = -16;
-    const nextY = Math.min(maxY, Math.max(minY, state.startTranslateY + deltaY));
-    state.currentTranslateY = nextY;
-    setDragY(nextY);
-  };
-
-  const finishDrag = () => {
+  const finishHeaderDrag = () => {
     const state = dragStateRef.current;
     if (!state) return;
 
@@ -163,83 +181,256 @@ export function MobileBottomSheet({
     const didMove = state.moved;
     dragStateRef.current = null;
     setDragY(null);
+    onDragYChange?.(null);
 
     if (didMove) {
-      suppressHandleClickRef.current = true;
+      suppressHeaderClickRef.current = true;
       window.setTimeout(() => {
-        suppressHandleClickRef.current = false;
-      }, 100);
-      onSnapChange(nearestSnapFromY(finalY, velocityY, viewportHeight, peekHeightPx, fullHeight));
+        suppressHeaderClickRef.current = false;
+      }, 120);
+
+      const active = document.activeElement as HTMLElement | null;
+      if (active && headerRef.current?.contains(active)) {
+        active.blur();
+      }
+
+      const scrollTop = scrollBodyRef.current?.scrollTop ?? 0;
+      if (finalY <= 0 && scrollTop > 0) {
+        onSnapChange("full");
+      } else {
+        onSnapChange(nearestSnapFromY(finalY, velocityY, viewportHeight, peekHeightPx, fullHeight));
+      }
     }
   };
 
   const handleHeaderPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement;
-    const isHandle = Boolean(target.closest("[data-sheet-handle]"));
-
-    if (!isHandle && target.closest("input, button, select, a, [role='combobox']")) {
-      return;
-    }
-
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      // Ignore synthetic or already-released pointer IDs
-    }
-    beginDrag(event.clientY);
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    beginHeaderDrag(event.pointerId, event.clientX, event.clientY);
   };
 
   const handleHeaderPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    updateDrag(event.clientY);
+    const state = dragStateRef.current;
+    if (!state || state.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    const stepY = event.clientY - state.lastY;
+
+    if (!state.capturing) {
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+
+      // Let horizontal gestures (e.g. scrolling filter chips or text selection) pass through untouched
+      if (Math.abs(dx) > Math.abs(dy)) {
+        dragStateRef.current = null;
+        return;
+      }
+
+      state.capturing = true;
+      state.moved = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignore synthetic or already-released pointer IDs
+      }
+
+      const active = document.activeElement as HTMLElement | null;
+      if (active && headerRef.current?.contains(active)) {
+        active.blur();
+      }
+    }
+
+    const now = performance.now();
+    const dt = Math.max(1, now - state.lastTime);
+    state.velocityY = stepY / dt;
+    state.lastY = event.clientY;
+    state.lastTime = now;
+
+    const scrollEl = scrollBodyRef.current;
+    if (stepY < 0) {
+      const upward = -stepY;
+      const moveSheet = Math.min(state.currentTranslateY, upward);
+      state.currentTranslateY -= moveSheet;
+      const leftoverScroll = upward - moveSheet;
+      if (leftoverScroll > 0 && scrollEl) {
+        scrollEl.scrollTop += leftoverScroll;
+      }
+    } else if (stepY > 0) {
+      const downward = stepY;
+      const scrollBack = scrollEl ? Math.min(scrollEl.scrollTop, downward) : 0;
+      if (scrollBack > 0 && scrollEl) {
+        scrollEl.scrollTop -= scrollBack;
+      }
+      const moveSheetDown = downward - scrollBack;
+      if (moveSheetDown > 0) {
+        state.currentTranslateY = Math.min(yPeek, state.currentTranslateY + moveSheetDown);
+      }
+    }
+
+    setDragY(state.currentTranslateY);
+    onDragYChange?.(state.currentTranslateY);
   };
 
   const handleHeaderPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
-    finishDrag();
+    finishHeaderDrag();
   };
 
-  // Scroll-linked dragging on the body:
-  // - At peek/half: dragging anywhere on the body expands/collapses the sheet directly
-  // - At full: dragging down when scrollTop === 0 hands off smoothly to collapsing the sheet
-  const bodyTouchStartYRef = React.useRef<number | null>(null);
-  const handleBodyTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement;
-    if (target.closest("input, select, [role='combobox']")) {
-      bodyTouchStartYRef.current = null;
-      return;
-    }
-    bodyTouchStartYRef.current = event.touches[0]?.clientY ?? null;
-  };
+  // Continuous scroll-linked dragging on the body (non-passive touch listeners):
+  // - At peek/half: dragging up glides the sheet to full (y = 0) and seamlessly continues scrolling the body without lifting your finger
+  // - At full: native scrolling works normally; dragging down once scrollTop === 0 seamlessly hands off to collapsing the sheet
+  React.useEffect(() => {
+    const el = scrollBodyRef.current;
+    if (!el) return;
 
-  const handleBodyTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
-    const startY = bodyTouchStartYRef.current;
-    const touchY = event.touches[0]?.clientY;
-    if (startY == null || touchY == null) return;
+    let touchStartX: number | null = null;
+    let touchStartY: number | null = null;
+    let lastTouchY: number | null = null;
+    let lastTime = 0;
+    let velocityY = 0;
+    let sheetY = 0;
+    let mode: "idle" | "sheet" | "native" = "idle";
 
-    const deltaY = touchY - startY;
-    const scrollTop = scrollBodyRef.current?.scrollTop ?? 0;
-
-    if (!dragStateRef.current) {
-      if (snap !== "full" && Math.abs(deltaY) > 6) {
-        beginDrag(startY);
-      } else if (snap === "full" && deltaY > 10 && scrollTop <= 0) {
-        beginDrag(startY);
-      } else {
+    const handleTouchStart = (event: TouchEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, select, [role='combobox']")) {
+        touchStartY = null;
+        mode = "idle";
         return;
       }
-    }
 
-    updateDrag(touchY);
-  };
+      const touch = event.touches[0];
+      if (!touch) return;
 
-  const handleBodyTouchEnd = () => {
-    bodyTouchStartYRef.current = null;
-    if (dragStateRef.current) {
-      finishDrag();
-    }
-  };
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      lastTouchY = touch.clientY;
+      lastTime = performance.now();
+      velocityY = 0;
+      sheetY = latestRef.current.targetY;
+      mode = "idle";
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch || touchStartX == null || touchStartY == null || lastTouchY == null) return;
+
+      const {
+        snap: currentSnap,
+        yPeek: currentYPeek,
+        onDragYChange: notifyDragY
+      } = latestRef.current;
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      const stepY = touch.clientY - lastTouchY;
+
+      if (mode === "idle") {
+        // Ignore tiny jitter and let horizontal gestures pass through untouched
+        if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          mode = "native";
+          return;
+        }
+
+        if (currentSnap !== "full") {
+          mode = "sheet";
+        } else if (dy > 0 && el.scrollTop <= 0) {
+          mode = "sheet";
+        } else {
+          mode = "native";
+          return;
+        }
+      }
+
+      if (mode === "native") {
+        // Hand off mid-gesture when scrolling down at full reaches scrollTop === 0
+        if (currentSnap === "full" && stepY > 0 && el.scrollTop <= 0) {
+          mode = "sheet";
+          sheetY = 0;
+        } else {
+          lastTouchY = touch.clientY;
+          return;
+        }
+      }
+
+      // Sheet-controlled gesture: prevent browser scroll/rubber-band and route delta seamlessly between sheetY and scrollTop
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTime);
+      velocityY = stepY / dt;
+      lastTouchY = touch.clientY;
+      lastTime = now;
+
+      if (stepY < 0) {
+        // Moving finger UP: move sheet toward 0 first, then seamlessly scroll content
+        const upward = -stepY;
+        const moveSheet = Math.min(sheetY, upward);
+        sheetY -= moveSheet;
+        const leftoverScroll = upward - moveSheet;
+        if (leftoverScroll > 0) {
+          el.scrollTop += leftoverScroll;
+        }
+      } else if (stepY > 0) {
+        // Moving finger DOWN: scroll content back to 0 first, then pull sheet down
+        const downward = stepY;
+        const scrollBack = Math.min(el.scrollTop, downward);
+        if (scrollBack > 0) {
+          el.scrollTop -= scrollBack;
+        }
+        const moveSheetDown = downward - scrollBack;
+        if (moveSheetDown > 0) {
+          sheetY = Math.min(currentYPeek, sheetY + moveSheetDown);
+        }
+      }
+
+      setDragY(sheetY);
+      notifyDragY?.(sheetY);
+    };
+
+    const handleTouchEnd = () => {
+      const wasSheet = mode === "sheet";
+      touchStartX = null;
+      touchStartY = null;
+      lastTouchY = null;
+      mode = "idle";
+
+      if (!wasSheet) return;
+
+      const {
+        viewportHeight: vh,
+        peekHeightPx: peekPx,
+        fullHeight: fh,
+        onSnapChange: notifySnap,
+        onDragYChange: notifyDragY
+      } = latestRef.current;
+
+      setDragY(null);
+      notifyDragY?.(null);
+
+      // If the user dragged all the way up and continued scrolling into the list, lock at full
+      if (sheetY <= 0 && el.scrollTop > 0) {
+        notifySnap("full");
+      } else {
+        notifySnap(nearestSnapFromY(sheetY, velocityY, vh, peekPx, fh));
+      }
+    };
+
+    el.addEventListener("touchstart", handleTouchStart, { passive: true });
+    el.addEventListener("touchmove", handleTouchMove, { passive: false });
+    el.addEventListener("touchend", handleTouchEnd, { passive: true });
+    el.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+
+    return () => {
+      el.removeEventListener("touchstart", handleTouchStart);
+      el.removeEventListener("touchmove", handleTouchMove);
+      el.removeEventListener("touchend", handleTouchEnd);
+      el.removeEventListener("touchcancel", handleTouchEnd);
+    };
+  }, []);
 
   const wheelCooldownRef = React.useRef(0);
   const handleBodyWheel = (event: React.WheelEvent<HTMLDivElement>) => {
@@ -257,23 +448,23 @@ export function MobileBottomSheet({
   };
 
   const cycleSnap = () => {
-    if (suppressHandleClickRef.current) return;
+    if (suppressHeaderClickRef.current) return;
     if (snap === "peek") onSnapChange("half");
     else if (snap === "half") onSnapChange("full");
     else onSnapChange("peek");
   };
 
-  // Pure GPU-composited transform transition (zero layout/height thrashing)
+  // Pure GPU-composited transform transition (zero layout/height thrashing; critically damped so y never overshoots < 0)
   const transition =
-    dragY !== null
+    effectiveDragY !== null
       ? { duration: 0 }
       : reducedMotion
         ? { duration: 0.14 }
-        : { type: "spring" as const, stiffness: 380, damping: 36, mass: 0.85 };
+        : { type: "spring" as const, stiffness: 400, damping: 42, mass: 0.9 };
 
   return (
     <>
-      {snap === "full" && (
+      {showScrim && snap === "full" && (
         <button
           type="button"
           aria-label="Contraer panel"
@@ -299,13 +490,20 @@ export function MobileBottomSheet({
           "fixed inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-3xl border-t border-border/80 bg-card bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) will-change-transform sm:hidden",
           className
         )}>
-        {/* Draggable header area */}
+        {/* Draggable header area — vertical drags work everywhere (including starting from inputs/chips), horizontal panning passes through */}
         <div
+          ref={headerRef}
           onPointerDown={handleHeaderPointerDown}
           onPointerMove={handleHeaderPointerMove}
           onPointerUp={handleHeaderPointerEnd}
           onPointerCancel={handleHeaderPointerEnd}
-          className="shrink-0 touch-none select-none">
+          onClickCapture={(event) => {
+            if (suppressHeaderClickRef.current) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}
+          className="shrink-0 touch-pan-x select-none">
           <button
             type="button"
             data-sheet-handle
@@ -318,21 +516,11 @@ export function MobileBottomSheet({
           <div className="px-4 pb-3">{header}</div>
         </div>
 
-        {/* Scrollable body — drags sheet directly at peek/half, scrolls freely at full */}
+        {/* Scrollable body — always visible (viewport clips below the fold at peek/half) with continuous drag-to-scroll handoff */}
         <div
           ref={scrollBodyRef}
-          onTouchStart={handleBodyTouchStart}
-          onTouchMove={handleBodyTouchMove}
-          onTouchEnd={handleBodyTouchEnd}
           onWheel={handleBodyWheel}
-          className={
-            snap === "peek"
-              ? "pointer-events-none min-h-0 flex-1 overflow-hidden opacity-0"
-              : cn(
-                  "min-h-0 flex-1 overscroll-contain border-t border-border/50 pb-[calc(6rem+env(safe-area-inset-bottom))]",
-                  snap === "full" ? "overflow-y-auto" : "touch-none overflow-hidden"
-                )
-          }>
+          className="min-h-0 flex-1 overflow-y-auto overscroll-y-none border-t border-border/50 pb-[calc(6rem+env(safe-area-inset-bottom))]">
           {children}
         </div>
       </motion.section>

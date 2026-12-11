@@ -108,7 +108,7 @@ function IncidentesPage() {
   const [placeDrawerIncident, setPlaceDrawerIncident] = useState<IncidentListItem | null>(null);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobileSnap, setMobileSnap] = useState<SheetSnap>("half");
-  const [placeSnap, setPlaceSnap] = useState<SheetSnap>("half");
+  const [placeDragY, setPlaceDragY] = useState<number | null>(null);
   const snapBeforeSearchRef = useRef<SheetSnap>("half");
   const placeOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -123,6 +123,7 @@ function IncidentesPage() {
       clearTimeout(placeOpenTimerRef.current);
       placeOpenTimerRef.current = null;
     }
+    setPlaceDragY(null);
     setSelectedIncident(null);
     setPlaceDrawerIncident(null);
   }, []);
@@ -134,6 +135,7 @@ function IncidentesPage() {
         placeOpenTimerRef.current = null;
       }
 
+      setPlaceDragY(null);
       setSelectedIncident(incident);
 
       if (!incident) {
@@ -148,7 +150,6 @@ function IncidentesPage() {
       }
 
       // On mobile: reset base drawer to medium (half) first; once it settles, slide the Place Card up from the bottom
-      setPlaceSnap("half");
       if (mobileSnap !== "half") {
         setPlaceDrawerIncident(null);
         setMobileSnap("half");
@@ -166,16 +167,13 @@ function IncidentesPage() {
   // Panning the map collapses both drawers to peek only when an incident Place Card is open
   const handleMapInteract = useCallback(() => {
     if (!isMobile || !placeDrawerIncident) return;
-    if (placeSnap !== "peek") {
-      setPlaceSnap("peek");
-    }
     if (mobileSnap !== "peek") {
       setMobileSnap("peek");
     }
-  }, [isMobile, placeDrawerIncident, placeSnap, mobileSnap]);
+  }, [isMobile, placeDrawerIncident, mobileSnap]);
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden sm:h-[calc(100dvh-var(--app-header-height))]">
+    <div className="relative h-dvh w-full overflow-hidden overscroll-none sm:h-[calc(100dvh-var(--app-header-height))]">
       <JsonLdScript
         data={buildCollectionPageJsonLd({
           name: title,
@@ -265,8 +263,13 @@ function IncidentesPage() {
       <MobileBottomSheet
         snap={mobileSnap}
         onSnapChange={setMobileSnap}
+        externalDragY={placeDragY}
+        showScrim={!placeDrawerIncident}
         header={
           <div className="flex flex-col gap-2.5">
+            <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
+              Incidentes
+            </h1>
             <IncidentsSearchInput
               stations={stations}
               incidentTypes={incidentTypes}
@@ -281,23 +284,19 @@ function IncidentesPage() {
                 setMobileSnap(snapBeforeSearchRef.current);
               }}
             />
-            {mobileSnap !== "peek" && (
-              <>
-                <IncidentsQuickChips
-                  stations={stations}
-                  incidentTypes={incidentTypes}
-                  variant="inline"
-                  useMobileFilterSheet
-                  className="-mx-4 px-4"
-                />
-                <IncidentsSummaryBar
-                  count={incidents.length}
-                  totalCount={totalCount}
-                  isPending={isPending}
-                  isFetching={isFetching}
-                />
-              </>
-            )}
+            <IncidentsQuickChips
+              stations={stations}
+              incidentTypes={incidentTypes}
+              variant="inline"
+              useMobileFilterSheet
+              className="-mx-4 px-4"
+            />
+            <IncidentsSummaryBar
+              count={incidents.length}
+              totalCount={totalCount}
+              isPending={isPending}
+              isFetching={isFetching}
+            />
           </div>
         }>
         <IncidentsFeedRows
@@ -312,8 +311,9 @@ function IncidentesPage() {
         {placeDrawerIncident && (
           <MobileBottomSheet
             key={placeDrawerIncident.id}
-            snap={placeSnap}
-            onSnapChange={setPlaceSnap}
+            snap={mobileSnap}
+            onSnapChange={setMobileSnap}
+            onDragYChange={setPlaceDragY}
             animateFromBottom
             ariaLabel={`Detalle de ${placeDrawerIncident.title}`}
             className="z-40"
@@ -329,6 +329,12 @@ function IncidentesPage() {
           </MobileBottomSheet>
         )}
       </AnimatePresence>
+
+      {/* Soft bottom fade behind the floating MobileTabBar so sheet items don't bleed around its rounded corners */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-45 h-[calc(5.75rem+env(safe-area-inset-bottom))] bg-linear-to-t from-card via-card/95 via-68% to-transparent sm:hidden"
+      />
     </div>
   );
 }

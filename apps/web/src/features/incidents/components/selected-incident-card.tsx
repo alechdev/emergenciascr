@@ -1,9 +1,9 @@
 import {
-  ArrowUpRightIcon,
+  ArrowBendUpLeftIcon,
   FireTruckIcon,
   GarageIcon,
+  InfoIcon,
   MapPinIcon,
-  NavigationArrowIcon,
   WarningIcon,
   XIcon
 } from "@phosphor-icons/react";
@@ -12,6 +12,24 @@ import { Link } from "@tanstack/react-router";
 import { formatRelativeTime } from "@/lib/utils";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
+
+function isAppleDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)) {
+    return true;
+  }
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+    navigator.platform;
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
+function getDirectionsUrl(lat: number, lng: number, label: string): string {
+  if (isAppleDevice()) {
+    return `https://maps.apple.com/?daddr=${lat},${lng}&q=${encodeURIComponent(label)}`;
+  }
+  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
 
 interface SelectedIncidentProps {
   incident: IncidentListItem;
@@ -64,9 +82,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
   const lat = Number.parseFloat(incident.latitude);
   const lng = Number.parseFloat(incident.longitude);
   const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
-  const mapsUrl = hasCoords
-    ? `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(incident.title)}`
-    : null;
+  const mapsUrl = hasCoords ? getDirectionsUrl(lat, lng, incident.title) : null;
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-3 pb-4">
@@ -76,7 +92,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
           to="/incidentes/$slug"
           params={{ slug: incident.slug }}
           className="flex flex-col items-center justify-center gap-1 rounded-xl border border-primary bg-primary bg-linear-to-b from-white/14 to-transparent px-3 py-2.5 text-primary-foreground shadow-(--shadow-tactile-primary) transition-opacity hover:opacity-95 active:shadow-(--shadow-tactile-pressed)">
-          <ArrowUpRightIcon
+          <InfoIcon
             className="size-4.5"
             weight="bold"
             aria-hidden="true"
@@ -90,16 +106,16 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center gap-1 rounded-xl border border-border/70 bg-secondary/85 bg-linear-to-b from-white/[0.05] to-transparent px-3 py-2.5 text-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent active:shadow-(--shadow-tactile-pressed)">
-            <NavigationArrowIcon
+            <ArrowBendUpLeftIcon
               className="size-4.5"
-              weight="fill"
+              weight="bold"
               aria-hidden="true"
             />
             <span className="text-xs font-semibold">Cómo llegar</span>
           </a>
         ) : (
           <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-border/50 bg-muted/50 px-3 py-2.5 text-muted-foreground opacity-60">
-            <NavigationArrowIcon
+            <ArrowBendUpLeftIcon
               className="size-4.5"
               aria-hidden="true"
             />

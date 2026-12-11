@@ -130,11 +130,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="es-CR"
-      className={theme}>
+      className={`${theme}${isIncidentesPage ? " overflow-hidden overscroll-none" : ""}`}>
       <head>
         <HeadContent />
       </head>
-      <body className={`font-sans antialiased${isIncidentesPage ? " no-page-rails" : ""}`}>
+      <body
+        className={`font-sans antialiased${isIncidentesPage ? " no-page-rails overflow-hidden overscroll-none" : ""}`}>
         <ThemeContext value={themeContext}>
           <Header />
           <main>{children}</main>

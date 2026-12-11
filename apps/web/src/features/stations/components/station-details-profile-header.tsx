@@ -119,8 +119,15 @@ export function StationDetailsProfileHeader({
     };
   }, []);
 
-  const handleCopy = (field: "phone" | "email", value: string) => {
-    void navigator.clipboard?.writeText(value);
+  const handleCopy = async (field: "phone" | "email", value: string) => {
+    if (!navigator.clipboard) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
+
     setCopiedField(field);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     copyTimerRef.current = setTimeout(() => {
@@ -196,7 +203,7 @@ export function StationDetailsProfileHeader({
                         kind="phone"
                         value={station.phoneNumber}
                         copied={copiedField === "phone"}
-                        onCopy={() => handleCopy("phone", station.phoneNumber!)}
+                        onCopy={() => void handleCopy("phone", station.phoneNumber!)}
                         align="start"
                         trigger={
                           <button
@@ -222,7 +229,7 @@ export function StationDetailsProfileHeader({
                         kind="email"
                         value={station.email}
                         copied={copiedField === "email"}
-                        onCopy={() => handleCopy("email", station.email!)}
+                        onCopy={() => void handleCopy("email", station.email!)}
                         align="start"
                         trigger={
                           <button
@@ -250,7 +257,7 @@ export function StationDetailsProfileHeader({
             ) : (
               <Skeleton className="inline-block h-4 w-12 align-middle" />
             )}
-            <span className="text-muted-foreground">incidentes este año</span>
+            <span className="text-muted-foreground">incidentes en el último año</span>
           </div>
 
           <button
@@ -311,7 +318,7 @@ export function StationDetailsProfileHeader({
                 kind="phone"
                 value={station.phoneNumber}
                 copied={copiedField === "phone"}
-                onCopy={() => handleCopy("phone", station.phoneNumber!)}
+                onCopy={() => void handleCopy("phone", station.phoneNumber!)}
                 trigger={
                   <button
                     type="button"
@@ -342,7 +349,7 @@ export function StationDetailsProfileHeader({
                 kind="email"
                 value={station.email}
                 copied={copiedField === "email"}
-                onCopy={() => handleCopy("email", station.email!)}
+                onCopy={() => void handleCopy("email", station.email!)}
                 align="end"
                 trigger={
                   <button

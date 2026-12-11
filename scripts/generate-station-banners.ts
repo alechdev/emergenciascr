@@ -90,17 +90,42 @@ function parseArgs() {
   return { only, force, workers, geojsonPath };
 }
 
+const MAPBOX_TOKEN_ENV_KEYS = [
+  "VITE_MAPBOX_TOKEN",
+  "MAPBOX_ACCESS_TOKEN",
+  "MAPBOX_API_KEY"
+] as const;
+
+// `.agents/setup` writes this placeholder; treating it as a token only makes every
+// render time out on Mapbox's side.
+const MAPBOX_TOKEN_PLACEHOLDER = "local-development";
+
+function normalizeMapboxToken(value: string | undefined): string | null {
+  const token = value?.trim();
+  if (!token || token === MAPBOX_TOKEN_PLACEHOLDER) return null;
+  return token;
+}
+
+function readMapboxTokenFromEnvFile(text: string, key: string): string | null {
+  const match = text.match(new RegExp(`^\\s*${key}\\s*=\\s*['"]?([^'"\\s]+)`, "m"));
+  return normalizeMapboxToken(match?.[1]);
+}
+
 function getMapboxToken(): string {
-  for (const key of ["MAPBOX_ACCESS_TOKEN", "MAPBOX_API_KEY"]) {
-    const val = process.env[key]?.trim();
-    if (val) return val;
+  for (const key of MAPBOX_TOKEN_ENV_KEYS) {
+    const token = normalizeMapboxToken(process.env[key]);
+    if (token) return token;
   }
   if (fs.existsSync(WEB_ENV)) {
     const text = fs.readFileSync(WEB_ENV, "utf8");
-    const m = text.match(/^\s*MAPBOX_(?:ACCESS_TOKEN|API_KEY)\s*=\s*['"]?([^'"\s]+)/m);
-    if (m) return m[1];
+    for (const key of MAPBOX_TOKEN_ENV_KEYS) {
+      const token = readMapboxTokenFromEnvFile(text, key);
+      if (token) return token;
+    }
   }
-  throw new Error("Missing MAPBOX_ACCESS_TOKEN or MAPBOX_API_KEY in environment or apps/web/.env");
+  throw new Error(
+    "Missing VITE_MAPBOX_TOKEN (or MAPBOX_ACCESS_TOKEN/MAPBOX_API_KEY) in the environment or apps/web/.env"
+  );
 }
 
 async function loadGeojson(overridePath: string | null): Promise<Buffer> {
@@ -135,7 +160,8 @@ const RENDER_HTML = `<!DOCTYPE html>
   #map { position: absolute; inset: 0; }
   #comp { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
   #overlay { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
-  .mapboxgl-ctrl-logo, .mapboxgl-ctrl-attrib { display: none !important; }
+  /* Keep Mapbox's logo and attribution visible above the composited map. */
+  .mapboxgl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-right { z-index: 20; }
 </style>
 </head>
 <body>
@@ -361,8 +387,13 @@ function boxesOverlap(a, b) {
     bearing: 0,
     interactive: false,
     fadeDuration: 0,
+    attributionControl: false,
     preserveDrawingBuffer: true
   });
+
+  // Rendered banners ship Mapbox Streets/terrain imagery, so the credit has to be
+  // burned into the image rather than hidden.
+  map.addControl(new mapboxgl.AttributionControl({ compact: false }), "bottom-right");
 
   map.on("style.load", () => {
     const styleLayers = map.getStyle().layers || [];

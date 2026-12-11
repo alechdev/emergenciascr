@@ -219,7 +219,7 @@ export async function getStationById({ id }: { id: number }, database: Database 
   );
 }
 
-/** Incidents per Costa Rica day, from Costa Rica midnight `days` days before today. */
+/** Incidents per Costa Rica day, from Costa Rica midnight `days` days before `now` up to `now`. */
 export async function getStationIncidentsPerDay(
   {
     stationId,
@@ -243,7 +243,11 @@ export async function getStationIncidentsPerDay(
     .from(dispatchedStations)
     .innerJoin(incidents, eq(dispatchedStations.incidentId, incidents.id))
     .where(
-      and(eq(dispatchedStations.stationId, stationId), gte(incidents.incidentTimestamp, cutoffDate))
+      and(
+        eq(dispatchedStations.stationId, stationId),
+        gte(incidents.incidentTimestamp, cutoffDate),
+        lte(incidents.incidentTimestamp, now)
+      )
     )
     .groupBy(incidentDay)
     .orderBy(incidentDay);
@@ -485,12 +489,13 @@ export async function getNonOperativeStationStats(
 ) {
   const cutoffDate = startOfCostaRicaDay(now, -days);
   const effectiveIncidentCode = sql<string>`COALESCE(${incidents.specificIncidentCode}, ${incidents.incidentCode})`;
+  const yearIncidentFilter = between(incidents.incidentTimestamp, cutoffDate, now);
 
   const [incidentCountsResult, vehicleCountResult, topTypeResult] = await Promise.all([
     database
       .select({
         totalIncidentCount: sql<number>`count(distinct ${dispatchedStations.incidentId})::int`,
-        yearIncidentCount: sql<number>`count(distinct ${dispatchedStations.incidentId}) filter (where ${incidents.incidentTimestamp} >= ${cutoffDate})::int`
+        yearIncidentCount: sql<number>`count(distinct ${dispatchedStations.incidentId}) filter (where ${yearIncidentFilter})::int`
       })
       .from(dispatchedStations)
       .innerJoin(incidents, eq(dispatchedStations.incidentId, incidents.id))

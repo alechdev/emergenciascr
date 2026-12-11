@@ -64,7 +64,9 @@ export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentPr
 export function SelectedIncidentBody({ incident }: { incident: IncidentListItem }) {
   const lat = Number(incident.latitude);
   const lng = Number(incident.longitude);
-  const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
+  // The incident mapper emits (0, 0) when no usable coordinates exist, so a finite
+  // pair alone is not enough to build a directions link.
+  const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0;
   const mapsUrl =
     hasCoords && !incident.isTemporaryCoordinates
       ? getDirectionsUrl(lat, lng, incident.title)

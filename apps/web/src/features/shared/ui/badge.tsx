@@ -22,7 +22,7 @@ const badgeVariants = cva(
         default:
           "bg-primary bg-linear-to-b from-white/14 to-transparent text-primary-foreground shadow-(--shadow-tactile-primary) [button,a&]:hover:bg-primary/90",
         destructive:
-          "bg-destructive bg-linear-to-b from-white/12 to-transparent text-white shadow-(--shadow-tactile-primary) [button,a&]:hover:bg-destructive/90",
+          "bg-destructive bg-linear-to-b from-white/12 to-transparent text-white shadow-(--shadow-tactile-destructive) [button,a&]:hover:bg-destructive/90",
         error: "bg-destructive/10 text-destructive-foreground dark:bg-destructive/18",
         info: "bg-info/10 text-info-foreground dark:bg-info/18",
         outline:

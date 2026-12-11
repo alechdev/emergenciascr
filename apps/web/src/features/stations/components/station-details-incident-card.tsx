@@ -1,4 +1,4 @@
-import { FireTruckIcon, GarageIcon } from "@phosphor-icons/react";
+import { FireTruckIcon, GarageIcon, MapTrifoldIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { Skeleton } from "@/features/shared/ui/skeleton";
@@ -47,9 +47,9 @@ export function StationDetailsIncidentCard({ incident }: StationDetailsIncidentC
 
       {incident.address && <p className="mt-1 text-sm text-muted-foreground">{incident.address}</p>}
 
-      {/* Map attachment — only rendered when a real preview exists */}
-      {incident.mapImageUrl && (
-        <div className="mt-3 aspect-21/9 w-full overflow-hidden rounded-xl border border-border/50 bg-muted sm:aspect-2/1">
+      {/* Map attachment — keeps the skeleton geometry even when no preview exists */}
+      <div className="mt-3 aspect-21/9 w-full overflow-hidden rounded-xl border border-border/50 bg-muted sm:aspect-2/1">
+        {incident.mapImageUrl ? (
           <img
             src={incident.mapImageUrl}
             alt={`Mapa del incidente ${incident.importantDetails ?? ""}`}
@@ -57,8 +57,16 @@ export function StationDetailsIncidentCard({ incident }: StationDetailsIncidentC
             loading="lazy"
             decoding="async"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-muted-foreground">
+            <MapTrifoldIcon
+              className="size-5"
+              aria-hidden="true"
+            />
+            <span className="text-xs">Mapa no disponible</span>
+          </div>
+        )}
+      </div>
     </Link>
   );
 }

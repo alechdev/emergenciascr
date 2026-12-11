@@ -32,7 +32,7 @@ const buttonVariants = cva(
         default:
           "border-primary bg-primary bg-linear-to-b from-white/14 to-transparent text-primary-foreground shadow-(--shadow-tactile-primary) [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-primary/90",
         destructive:
-          "border-destructive bg-destructive bg-linear-to-b from-white/12 to-transparent text-white shadow-(--shadow-tactile-primary) [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-destructive/90",
+          "border-destructive bg-destructive bg-linear-to-b from-white/12 to-transparent text-white shadow-(--shadow-tactile-destructive) [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:bg-destructive/90",
         "destructive-outline":
           "border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent text-destructive-foreground shadow-(--shadow-tactile) not-dark:bg-clip-padding [:active,[data-pressed]]:shadow-(--shadow-tactile-pressed) [:disabled]:shadow-none [:hover,[data-pressed]]:border-destructive/32 [:hover,[data-pressed]]:bg-destructive/8",
         ghost: "border-transparent data-pressed:bg-accent [:hover,[data-pressed]]:bg-accent",

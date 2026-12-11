@@ -52,14 +52,14 @@ export function MobilePageHeader({
 
     return (
       <div
-        aria-hidden={!scrolled}
+        aria-hidden={!showTitle}
         className={cn(
           "fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/82 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 sm:hidden",
-          scrolled ? "opacity-100" : "pointer-events-none opacity-0"
+          showTitle ? "opacity-100" : "pointer-events-none opacity-0"
         )}>
         <button
           type="button"
-          tabIndex={scrolled ? 0 : -1}
+          tabIndex={showTitle ? 0 : -1}
           onClick={scrollToTop}
           aria-label={`Volver arriba: ${title}`}
           className="flex h-13 w-full cursor-pointer touch-manipulation items-center justify-center">
@@ -106,6 +106,7 @@ export function MobilePageHeader({
         <div className="min-w-0 text-center">
           {title && (
             <span
+              aria-hidden={!showTitle}
               className={cn(
                 "block truncate text-sm font-semibold tracking-tight text-foreground transition-opacity duration-200",
                 showTitle ? "opacity-100" : "pointer-events-none opacity-0"

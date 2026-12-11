@@ -11,7 +11,7 @@ import {
   subYears
 } from "date-fns";
 import { es } from "date-fns/locale";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   DEFAULT_INCIDENTS_RANGE_DAYS,
@@ -59,11 +59,13 @@ function toSelectedRange(
   };
 }
 
+/** Only a complete range is committed; an in-progress selection stays out of the URL. */
 function toSearchRange(range?: DateRange): { start?: string; end?: string } {
-  const from = range?.from;
-  const to = range?.to ?? range?.from;
+  if (!range?.from || !range.to) {
+    return {};
+  }
 
-  return from && to ? toIncidentsSearchRange(from, to) : {};
+  return toIncidentsSearchRange(range.from, range.to);
 }
 
 function formatDesktopRangeLabel(range: DateRange) {
@@ -194,19 +196,28 @@ function formatMobileCustomRangeLabel(range?: DateRange): string {
   return `${format(from, "d MMM", { locale: es })}–${format(to, "d MMM", { locale: es })}`;
 }
 
-export function DateRangeCalendar({ className }: { className?: string }) {
+function useIncidentRangeSelection() {
   const navigate = Route.useNavigate();
   const { start, end } = Route.useSearch();
   const today = getCostaRicaCalendarToday();
   const defaultRange = getDefaultIncidentsDateRange(today);
-  const selectedRange = toSelectedRange(start, end, defaultRange);
-  const [month, setMonth] = useState<Date>(selectedRange?.to ?? selectedRange?.from ?? today);
+  const committedRange = toSelectedRange(start, end, defaultRange);
+  const [draftRange, setDraftRange] = useState<DateRange | undefined>();
+  const [month, setMonth] = useState<Date>(committedRange?.to ?? committedRange?.from ?? today);
 
-  const applyRange = (nextRange?: DateRange) => {
-    const nextSearchRange = toSearchRange(nextRange);
-    const nextMonth = nextRange?.to ?? nextRange?.from ?? today;
+  // A committed range from the URL (presets, back/forward, reset) replaces any draft in progress.
+  useEffect(() => {
+    setDraftRange(undefined);
+  }, [start, end]);
 
+  const commitRange = (
+    nextRange?: DateRange,
+    nextMonth: Date = nextRange?.to ?? nextRange?.from ?? today
+  ) => {
     setMonth(nextMonth);
+    setDraftRange(undefined);
+
+    const nextSearchRange = toSearchRange(nextRange);
 
     void navigate({
       search: (prev) => ({
@@ -219,6 +230,38 @@ export function DateRangeCalendar({ className }: { className?: string }) {
     });
   };
 
+  /** Starts a new draft on the first click and commits once the second endpoint is picked. */
+  const selectRange = (triggerDate: Date) => {
+    const draftFrom = draftRange?.from;
+
+    setMonth(triggerDate);
+
+    if (!draftFrom) {
+      setDraftRange({ from: triggerDate });
+      return;
+    }
+
+    commitRange(
+      triggerDate < draftFrom
+        ? { from: triggerDate, to: draftFrom }
+        : { from: draftFrom, to: triggerDate },
+      triggerDate
+    );
+  };
+
+  return {
+    commitRange,
+    month,
+    selectedRange: draftRange ?? committedRange,
+    selectRange,
+    setMonth,
+    today
+  };
+}
+
+export function DateRangeCalendar({ className }: { className?: string }) {
+  const { month, selectedRange, selectRange, setMonth, today } = useIncidentRangeSelection();
+
   return (
     <Calendar
       className={cn("w-full", className)}
@@ -226,7 +269,7 @@ export function DateRangeCalendar({ className }: { className?: string }) {
       mode="range"
       month={month}
       onMonthChange={setMonth}
-      onSelect={applyRange}
+      onSelect={(_range, triggerDate) => selectRange(triggerDate)}
       selected={selectedRange}
     />
   );
@@ -338,30 +381,9 @@ export function DateRangeFilterMenu({
 }
 
 export function DateRangeFilterContent({ className }: { className?: string }) {
-  const navigate = Route.useNavigate();
-  const { start, end } = Route.useSearch();
-  const today = getCostaRicaCalendarToday();
-  const defaultRange = getDefaultIncidentsDateRange(today);
-  const selectedRange = toSelectedRange(start, end, defaultRange);
-  const [month, setMonth] = useState<Date>(selectedRange?.to ?? selectedRange?.from ?? today);
+  const { commitRange, month, selectedRange, selectRange, setMonth, today } =
+    useIncidentRangeSelection();
   const presets = useMemo(() => getPresets(today), [today]);
-
-  const applyRange = (nextRange?: DateRange) => {
-    const nextSearchRange = toSearchRange(nextRange);
-    const nextMonth = nextRange?.to ?? nextRange?.from ?? today;
-
-    setMonth(nextMonth);
-
-    void navigate({
-      search: (prev) => ({
-        ...prev,
-        start: nextSearchRange.start,
-        end: nextSearchRange.end
-      }),
-      replace: true,
-      resetScroll: false
-    });
-  };
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
@@ -376,7 +398,7 @@ export function DateRangeFilterContent({ className }: { className?: string }) {
                     className="w-full justify-start"
                     size="sm"
                     variant="ghost"
-                    onClick={() => applyRange(preset.range)}>
+                    onClick={() => commitRange(preset.range)}>
                     {preset.label}
                   </Button>
                 ))}
@@ -386,7 +408,7 @@ export function DateRangeFilterContent({ className }: { className?: string }) {
                     className="w-full justify-start"
                     size="sm"
                     variant="ghost"
-                    onClick={() => applyRange(undefined)}>
+                    onClick={() => commitRange(undefined)}>
                     Reestablecer
                   </Button>
                 </div>
@@ -400,7 +422,7 @@ export function DateRangeFilterContent({ className }: { className?: string }) {
             mode="range"
             month={month}
             onMonthChange={setMonth}
-            onSelect={applyRange}
+            onSelect={(_range, triggerDate) => selectRange(triggerDate)}
             selected={selectedRange}
           />
         </div>

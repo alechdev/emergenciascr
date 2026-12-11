@@ -35,8 +35,14 @@ function parseCoordPair(value: string | undefined): [number, number] | null {
   const parts = value.split(",");
   if (parts.length !== 2) return null;
 
-  const first = Number(parts[0]);
-  const second = Number(parts[1]);
+  // `Number("")` and `Number("   ")` are 0, so blank components must be rejected
+  // before numeric conversion or a malformed `center=,` would look like (0, 0).
+  const firstPart = parts[0]?.trim() ?? "";
+  const secondPart = parts[1]?.trim() ?? "";
+  if (!firstPart || !secondPart) return null;
+
+  const first = Number(firstPart);
+  const second = Number(secondPart);
   if (!Number.isFinite(first) || !Number.isFinite(second)) return null;
 
   return [first, second];

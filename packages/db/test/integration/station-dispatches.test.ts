@@ -1,9 +1,20 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { getIncidentById } from "../../src/queries/incidents";
-import { getStationVehiclesWithStats, getStationsOverview } from "../../src/queries/stations";
+import {
+  getNonOperativeStationStats,
+  getStationIncidentsPerDay,
+  getStationVehiclesWithStats,
+  getStationsOverview
+} from "../../src/queries/stations";
 import { getYearRecap } from "../../src/queries/stats";
-import { dispatchedVehicles, incidents, stations, vehicles } from "../../src/schema";
+import {
+  dispatchedStations,
+  dispatchedVehicles,
+  incidents,
+  stations,
+  vehicles
+} from "../../src/schema";
 import { TEST_DATABASE_URL, type TestDatabase, openTestDatabase, resetDatabase } from "./harness";
 
 // Mid-year, so the recap's year bounds hold in UTC and in Costa Rica time.
@@ -161,6 +172,26 @@ describe.skipIf(!TEST_DATABASE_URL)("station views follow the station of each di
       operativeVehiclesCount: 3,
       averageResponseTimeSeconds: Math.round((300 + 500 + 360 + 10 * 300) / 13)
     });
+  });
+
+  it("ignores future-dated dispatches in the rolling year summaries", async () => {
+    const future = new Date(NOW.getTime() + 30 * DAY);
+    await db.insert(incidents).values(incident(7, future));
+    await db.insert(dispatchedStations).values([
+      ...[1, 2, 3, 4].map((incidentId) => ({
+        id: incidentId,
+        incidentId,
+        stationId: STATION_A,
+        attentionOnFoot: false
+      })),
+      { id: 7, incidentId: 7, stationId: STATION_A, attentionOnFoot: false }
+    ]);
+
+    const stats = await getNonOperativeStationStats({ stationId: STATION_A, now: NOW }, db);
+    expect(stats).toMatchObject({ yearIncidentCount: 4, totalIncidentCount: 5 });
+
+    const days = await getStationIncidentsPerDay({ stationId: STATION_A, now: NOW }, db);
+    expect(days.reduce((count, day) => count + day.count, 0)).toBe(4);
   });
 
   it("the annual recap labels each vehicle with the station it served", async () => {

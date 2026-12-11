@@ -24,6 +24,10 @@ const CONTENT_TYPE_MAP: Record<ImageExtension, string> = {
   png: "image/png"
 };
 
+function isMissingFileError(error: unknown): boolean {
+  return error instanceof Error && (error as NodeJS.ErrnoException).code === "ENOENT";
+}
+
 function buildImgproxyUrl(sourceUrl: string): string {
   return buildImgproxyUrlBase(sourceUrl, IMAGE_SIZE);
 }
@@ -75,8 +79,12 @@ async function getStationBannerAsset(
   for (const candidate of candidates) {
     try {
       return await readFile(candidate);
-    } catch {
-      // Try next candidate path.
+    } catch (error) {
+      // A missing variant in this deployment layout is expected; permission and
+      // I/O failures are not, and should not silently degrade to the fallback.
+      if (!isMissingFileError(error)) {
+        throw error;
+      }
     }
   }
 

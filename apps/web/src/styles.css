@@ -83,6 +83,9 @@
   --shadow-tactile-primary:
     inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 -1px 0 oklch(0 0 0 / 18%),
     0 1px 2px oklch(0 0 0 / 16%), 0 3px 8px -2px oklch(0.67 0.16 58 / 28%);
+  --shadow-tactile-destructive:
+    inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 -1px 0 oklch(0 0 0 / 18%),
+    0 1px 2px oklch(0 0 0 / 16%), 0 3px 8px -2px oklch(0.577 0.245 27.325 / 28%);
   --shadow-tactile-pressed: inset 0 1px 2px oklch(0 0 0 / 14%), inset 0 -1px 0 oklch(1 0 0 / 50%);
   --shadow-tactile-surface:
     inset 0 1px 0 oklch(1 0 0 / 95%), 0 1px 2px oklch(0 0 0 / 5%), 0 4px 12px -4px oklch(0 0 0 / 7%);
@@ -163,6 +166,9 @@
     inset 0 1px 0 oklch(1 0 0 / 12%), inset 0 -1px 0 oklch(0 0 0 / 30%),
     0 1px 2px oklch(0 0 0 / 32%);
   --shadow-tactile-primary:
+    inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 -1px 0 oklch(0 0 0 / 24%),
+    0 1px 3px oklch(0 0 0 / 36%);
+  --shadow-tactile-destructive:
     inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 -1px 0 oklch(0 0 0 / 24%),
     0 1px 3px oklch(0 0 0 / 36%);
   --shadow-tactile-pressed: inset 0 1px 2px oklch(0 0 0 / 40%), inset 0 -1px 0 oklch(1 0 0 / 6%);

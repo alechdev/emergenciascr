@@ -152,14 +152,19 @@ const columnClassName = "mx-auto flex w-full max-w-2xl flex-col gap-16";
 
 function IncidentDetailSkeleton() {
   return (
-    <div className={pageClassName}>
-      <IncidentHeaderSkeleton />
-      <div className={columnClassName}>
-        <IncidentStorySkeleton />
-        <VehicleResponseTimesSkeleton />
-        <DispatchedStationsSkeleton />
+    <>
+      {/* Match the settled page's mobile header footprint so resolving the loader
+          does not shift the content down by the header height. */}
+      <MobilePageHeader backTo="/incidentes" />
+      <div className={pageClassName}>
+        <IncidentHeaderSkeleton />
+        <div className={columnClassName}>
+          <IncidentStorySkeleton />
+          <VehicleResponseTimesSkeleton />
+          <DispatchedStationsSkeleton />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

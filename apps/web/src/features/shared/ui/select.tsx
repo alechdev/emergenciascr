@@ -13,10 +13,17 @@ function SelectTrigger({
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default" | "lg";
 }) {
+  // The top-lit gradient belongs to the default filled surface. A caller that asks for a
+  // transparent trigger should stay flat instead of keeping a faint white wash from the base
+  // gradient, which `bg-transparent` cannot clear because it only sets `background-color`.
+  const isTransparentTrigger =
+    typeof className === "string" && className.split(/\s+/).includes("bg-transparent");
+
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "relative inline-flex min-h-9 w-full min-w-36 items-center justify-center gap-2 rounded-lg border border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent px-[calc(--spacing(3)-1px)] text-left text-base shadow-(--shadow-tactile) ring-ring/24 transition-shadow outline-none select-none not-dark:bg-clip-padding focus-visible:border-ring focus-visible:ring-[3px] aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/16 data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8 sm:text-sm dark:aria-invalid:ring-destructive/24 pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [[data-disabled]]:shadow-none [[data-pressed]]:shadow-(--shadow-tactile-pressed)",
+        "relative inline-flex min-h-9 w-full min-w-36 items-center justify-center gap-2 rounded-lg border border-input bg-card px-[calc(--spacing(3)-1px)] text-left text-base shadow-(--shadow-tactile) ring-ring/24 transition-shadow outline-none select-none not-dark:bg-clip-padding focus-visible:border-ring focus-visible:ring-[3px] aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/16 data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8 sm:text-sm dark:aria-invalid:ring-destructive/24 pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [[data-disabled]]:shadow-none [[data-pressed]]:shadow-(--shadow-tactile-pressed)",
+        !isTransparentTrigger && "bg-linear-to-b from-white/[0.04] to-transparent",
         size === "sm" && "min-h-8 gap-1.5 px-[calc(--spacing(2.5)-1px)] sm:min-h-7",
         size === "lg" && "min-h-10 sm:min-h-9",
         className

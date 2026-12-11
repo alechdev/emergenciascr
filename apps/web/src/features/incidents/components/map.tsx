@@ -401,13 +401,22 @@ function loadMapboxScript(): Promise<MapboxNamespace> {
   });
 }
 
+/** Rejects non-finite pairs and the mapper's `(0, 0)` "no coordinates" sentinel. */
+function hasMappableCoordinates(longitude: number, latitude: number): boolean {
+  return (
+    Number.isFinite(longitude) && Number.isFinite(latitude) && longitude !== 0 && latitude !== 0
+  );
+}
+
 function toFeatureCollection(incidents: IncidentListItem[]): IncidentFeatureCollection {
   const features: IncidentPointFeature[] = [];
 
   for (const incident of incidents) {
     const longitude = Number(incident.longitude);
     const latitude = Number(incident.latitude);
-    if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) continue;
+    // The incident mapper emits (0, 0) when no usable coordinates exist, so a finite
+    // pair alone would plot it in the Gulf of Guinea.
+    if (!hasMappableCoordinates(longitude, latitude)) continue;
 
     features.push({
       type: "Feature",
@@ -470,6 +479,10 @@ type ScreenBox = {
   top: number;
   bottom: number;
 };
+
+function isPointInBox(point: { x: number; y: number }, box: ScreenBox): boolean {
+  return point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom;
+}
 
 function circleIntersectsBox(cx: number, cy: number, radius: number, box: ScreenBox): boolean {
   const nearestX = Math.max(box.left, Math.min(cx, box.right));
@@ -769,7 +782,7 @@ export function IncidentsMap({
 }) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data, isPending, isError } = useIncidentsQuery(search);
+  const { data, isPending, isError, isPlaceholderData } = useIncidentsQuery(search);
   const onSelectIncidentRef = useRef(onSelectIncident);
   const onMapInteractRef = useRef(onMapInteract);
 
@@ -844,17 +857,20 @@ export function IncidentsMap({
   useEffect(() => {
     incidentsByIdRef.current = incidentsById;
     featureCollectionRef.current = featureCollection;
+  }, [incidentsById, featureCollection]);
+
+  useEffect(() => {
+    lastViewportRef.current = { center: search.center, span: search.span };
+  }, [search.center, search.span]);
+
+  // `keepPreviousData` leaves the previous page on screen while the new viewport query
+  // is in flight. Only record bounds/count once the data belongs to the current query,
+  // otherwise a fast second pan can be skipped as if this viewport were already fetched.
+  useEffect(() => {
+    if (isPlaceholderData || !data) return;
     fetchedCountRef.current = incidents.length;
     lastQueriedBoundsRef.current = searchBounds;
-    lastViewportRef.current = { center: search.center, span: search.span };
-  }, [
-    incidentsById,
-    featureCollection,
-    incidents.length,
-    searchBounds,
-    search.center,
-    search.span
-  ]);
+  }, [data, incidents.length, isPlaceholderData, searchBounds]);
 
   // Sync map style if `map` search param changes externally (e.g. browser back/forward)
   useEffect(() => {
@@ -939,7 +955,7 @@ export function IncidentsMap({
 
     const lng = Number(incident.longitude);
     const lat = Number(incident.latitude);
-    if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+    if (!hasMappableCoordinates(lng, lat)) {
       applyPointFilters(map, hoveredIncidentIdRef.current, [incident.id]);
       applyClusterFilter(map, []);
       return;
@@ -1061,7 +1077,7 @@ export function IncidentsMap({
 
     const lng = Number(selectedIncident.longitude);
     const lat = Number(selectedIncident.latitude);
-    if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+    if (!hasMappableCoordinates(lng, lat)) {
       selectedMarkerRef.current?.remove();
       selectedMarkerRef.current = null;
       setSelectedMarkerEl(null);
@@ -1187,6 +1203,24 @@ export function IncidentsMap({
 
         // Tap/click handler for clusters, incident pins, and incident label text
         map.on("click", (event: { point: { x: number; y: number } }) => {
+          // The selected balloon pin is a DOM marker that is hidden from Mapbox hit
+          // testing. Taps on its visible balloon or label must keep the selection
+          // instead of falling through to the empty-map close path.
+          const selected = selectedIncidentRef.current;
+          if (selected) {
+            const selectedLng = Number(selected.longitude);
+            const selectedLat = Number(selected.latitude);
+            if (hasMappableCoordinates(selectedLng, selectedLat)) {
+              const [balloonBox, labelBox] = getSelectedExclusionBoxes(
+                map.project([selectedLng, selectedLat]),
+                formatIncidentMapLabel(selected)
+              );
+              if (isPointInBox(event.point, balloonBox) || isPointInBox(event.point, labelBox)) {
+                return;
+              }
+            }
+          }
+
           const interactiveLayers = [POINT_LAYER_ID, POINT_LABEL_LAYER_ID, CLUSTER_LAYER_ID].filter(
             (id) => Boolean(map.getLayer(id))
           );

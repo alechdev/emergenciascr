@@ -21,6 +21,7 @@ import {
   StationFilterContent,
   StationFilterPopover
 } from "@/features/incidents/components/search/station-filter";
+import { normalizeSearchText } from "@/features/incidents/lib/search-text";
 import { Button } from "@/features/shared/ui/button";
 import {
   Select,
@@ -117,11 +118,11 @@ export function IncidentsSearchInput({
   };
 
   const suggestions = useMemo(() => {
-    const query = value.trim().toLowerCase();
+    const query = normalizeSearchText(value.trim());
     if (query.length < 2) return [];
 
     const matchedStations = stations
-      .filter((s) => s.displayName.toLowerCase().includes(query))
+      .filter((s) => normalizeSearchText(s.displayName).includes(query))
       .slice(0, 2)
       .map((s) => ({
         kind: "station" as const,
@@ -130,7 +131,7 @@ export function IncidentsSearchInput({
       }));
 
     const matchedTypes = incidentTypes
-      .filter((t) => t.name.toLowerCase().includes(query))
+      .filter((t) => normalizeSearchText(t.name).includes(query))
       .slice(0, 2)
       .map((t) => ({
         kind: "type" as const,
@@ -434,9 +435,13 @@ export function IncidentsQuickChips({
   const handleResetFilters = () => {
     void navigate({
       search: (prev) => ({
-        map: prev.map,
-        center: prev.center,
-        span: prev.span
+        ...prev,
+        q: undefined,
+        open: undefined,
+        stations: undefined,
+        incidentCodes: undefined,
+        start: undefined,
+        end: undefined
       }),
       replace: true,
       resetScroll: false

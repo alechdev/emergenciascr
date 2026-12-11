@@ -14,10 +14,19 @@ const SHIELD_PATH =
 const INNER_BEVEL_PATH =
   "M42 13 L69 21.5 C70 22 70.5 22.8 70.5 23.8 L70.5 47 C70.5 61.5 56.5 71 42 76.5 C27.5 71 13.5 61.5 13.5 47 L13.5 23.8 C13.5 22.8 14 22 15 21.5 Z";
 
+/** Widest key that still fits inside the shield's inner bevel, in viewBox units. */
+const CREST_TEXT_MAX_WIDTH = 54;
+/** Monospace glyphs advance roughly 0.6em, so the key width scales with the font size. */
+const CREST_MONOSPACE_GLYPH_WIDTH = 0.6;
+const CREST_MAX_FONT_SIZE = 25;
+
 export function StationCrestEmblem({ stationKey, className }: StationCrestEmblemProps) {
   const gradientId = useId();
   const keyText = stationKey.trim();
-  const fontSize = keyText.length >= 4 ? 22 : 25;
+  const fontSize = Math.min(
+    CREST_MAX_FONT_SIZE,
+    CREST_TEXT_MAX_WIDTH / (keyText.length * CREST_MONOSPACE_GLYPH_WIDTH)
+  );
 
   return (
     <div

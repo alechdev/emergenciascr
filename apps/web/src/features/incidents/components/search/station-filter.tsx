@@ -1,6 +1,8 @@
 import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
+import { useSearchListbox } from "@/features/incidents/components/search/use-search-listbox";
+import { normalizeSearchText } from "@/features/incidents/lib/search-text";
 import { Button } from "@/features/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/features/shared/ui/popover";
 import { cn } from "@/lib/utils";
@@ -10,13 +12,6 @@ export type StationOption = {
   value: string;
   label: string;
 };
-
-function normalizeSearchText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-}
 
 export function StationFilterContent({
   stationItems,
@@ -51,24 +46,54 @@ export function StationFilterContent({
     return stationItems.filter((item) => normalizeSearchText(item.label).includes(normalized));
   }, [query, stationItems]);
 
-  const updateStations = (nextStations: string[]) => {
+  const toggleStation = (stationId: string) => {
     void navigate({
-      search: (prev) => ({
-        ...prev,
-        stations: nextStations.length > 0 ? nextStations : undefined
-      }),
+      search: (prev) => {
+        const current = prev.stations ?? [];
+        const next = current.includes(stationId)
+          ? current.filter((id) => id !== stationId)
+          : [...current, stationId];
+        return { ...prev, stations: next.length > 0 ? next : undefined };
+      },
       replace: true,
       resetScroll: false
     });
   };
 
-  const toggleStation = (stationId: string) => {
-    const current = stations ?? [];
-    const next = selectedSet.has(stationId)
-      ? current.filter((id) => id !== stationId)
-      : [...current, stationId];
-    updateStations(next);
+  const clearStations = () => {
+    void navigate({
+      search: (prev) => ({ ...prev, stations: undefined }),
+      replace: true,
+      resetScroll: false
+    });
   };
+
+  const {
+    activeIndex,
+    activeDescendantId,
+    getOptionId,
+    handleKeyDown,
+    listboxId,
+    resetActiveIndex
+  } = useSearchListbox({
+    itemCount: filteredItems.length,
+    onActivate: (index) => {
+      const item = filteredItems[index];
+      if (item) toggleStation(item.value);
+    },
+    onEscape: () => setQuery("")
+  });
+
+  const handleQueryChange = (nextQuery: string) => {
+    setQuery(nextQuery);
+    resetActiveIndex();
+  };
+
+  const hasMatches = filteredItems.length > 0;
+  const listClasses = cn(
+    "max-h-72 overflow-y-auto overscroll-contain border-t border-border/60 p-1.5",
+    listClassName
+  );
 
   return (
     <div className={cn("flex flex-col", className)}>
@@ -81,9 +106,16 @@ export function StationFilterContent({
           <input
             id={inputId}
             type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={hasMatches}
+            aria-controls={hasMatches ? listboxId : undefined}
+            aria-activedescendant={activeDescendantId}
             autoFocus={autoFocus}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onBlur={resetActiveIndex}
             placeholder="Buscar estación..."
             aria-label="Buscar estaciones"
             className="h-9 w-full min-w-0 bg-transparent px-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground/75 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
@@ -91,7 +123,7 @@ export function StationFilterContent({
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => handleQueryChange("")}
               aria-label="Limpiar búsqueda de estaciones"
               className="mr-1.5 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
               <XIcon className="size-3.5" />
@@ -106,6 +138,7 @@ export function StationFilterContent({
                 key={item.value}
                 type="button"
                 onClick={() => toggleStation(item.value)}
+                aria-label={`Quitar estación ${item.label}`}
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-primary/30 bg-primary/14 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/22">
                 <span className="max-w-40 truncate">{item.label}</span>
                 <XIcon
@@ -117,7 +150,7 @@ export function StationFilterContent({
             {selectedItems.length > 1 && (
               <button
                 type="button"
-                onClick={() => updateStations([])}
+                onClick={clearStations}
                 className="cursor-pointer px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
                 Limpiar
               </button>
@@ -126,33 +159,30 @@ export function StationFilterContent({
         )}
       </div>
 
-      <div
-        role="listbox"
-        aria-label="Estaciones"
-        aria-multiselectable="true"
-        className={cn(
-          "max-h-72 overflow-y-auto overscroll-contain border-t border-border/60 p-1.5",
-          listClassName
-        )}>
-        {filteredItems.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">
-            No se encontraron estaciones.
-          </p>
-        ) : (
-          filteredItems.map((item) => {
+      {hasMatches ? (
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label="Estaciones"
+          aria-multiselectable="true"
+          className={listClasses}>
+          {filteredItems.map((item, index) => {
             const selected = selectedSet.has(item.value);
             return (
               <button
                 key={item.value}
+                id={getOptionId(index)}
                 type="button"
                 role="option"
                 aria-selected={selected}
                 onClick={() => toggleStation(item.value)}
+                onMouseDown={(e) => e.preventDefault()}
                 className={cn(
                   "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors sm:py-1.5",
                   selected
                     ? "bg-primary/12 font-medium text-foreground hover:bg-primary/18"
-                    : "text-foreground/90 hover:bg-accent/70"
+                    : "text-foreground/90 hover:bg-accent/70",
+                  index === activeIndex && "bg-accent/80"
                 )}>
                 <span className="inline-flex size-4 shrink-0 items-center justify-center">
                   {selected && (
@@ -166,9 +196,15 @@ export function StationFilterContent({
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
               </button>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      ) : (
+        <div className={listClasses}>
+          <p className="py-6 text-center text-sm text-muted-foreground">
+            No se encontraron estaciones.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

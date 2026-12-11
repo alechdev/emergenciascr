@@ -1,6 +1,8 @@
 import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
+import { useSearchListbox } from "@/features/incidents/components/search/use-search-listbox";
+import { normalizeSearchText } from "@/features/incidents/lib/search-text";
 import { Button } from "@/features/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/features/shared/ui/popover";
 import { cn } from "@/lib/utils";
@@ -21,13 +23,6 @@ type IncidentTypeGroup = {
   label: string;
   items: IncidentTypeOption[];
 };
-
-function normalizeSearchText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-}
 
 function compareIncidentCodes(a: string, b: string) {
   const aParts = a.split(".").map((part) => Number.parseInt(part, 10));
@@ -169,22 +164,63 @@ export function IncidentTypeFilterContent({
     return results;
   }, [query, groupedItems]);
 
-  const updateCodes = (nextCodes: string[]) => {
+  const filteredOptions = useMemo(
+    () => filteredGroups.flatMap((group) => group.items),
+    [filteredGroups]
+  );
+  const optionIndexes = useMemo(
+    () => new Map(filteredOptions.map((item, index) => [item.value, index])),
+    [filteredOptions]
+  );
+
+  const toggleCode = (code: string) => {
     void navigate({
-      search: (prev) => ({
-        ...prev,
-        incidentCodes: nextCodes.length > 0 ? nextCodes : undefined
-      }),
+      search: (prev) => {
+        const current = prev.incidentCodes ?? [];
+        const next = current.includes(code)
+          ? current.filter((currentCode) => currentCode !== code)
+          : [...current, code];
+        return { ...prev, incidentCodes: next.length > 0 ? next : undefined };
+      },
       replace: true,
       resetScroll: false
     });
   };
 
-  const toggleCode = (code: string) => {
-    const current = incidentCodes ?? [];
-    const next = selectedSet.has(code) ? current.filter((c) => c !== code) : [...current, code];
-    updateCodes(next);
+  const clearCodes = () => {
+    void navigate({
+      search: (prev) => ({ ...prev, incidentCodes: undefined }),
+      replace: true,
+      resetScroll: false
+    });
   };
+
+  const {
+    activeIndex,
+    activeDescendantId,
+    getOptionId,
+    handleKeyDown,
+    listboxId,
+    resetActiveIndex
+  } = useSearchListbox({
+    itemCount: filteredOptions.length,
+    onActivate: (index) => {
+      const item = filteredOptions[index];
+      if (item) toggleCode(item.value);
+    },
+    onEscape: () => setQuery("")
+  });
+
+  const handleQueryChange = (nextQuery: string) => {
+    setQuery(nextQuery);
+    resetActiveIndex();
+  };
+
+  const hasMatches = filteredGroups.length > 0;
+  const listClasses = cn(
+    "max-h-80 overflow-y-auto overscroll-contain border-t border-border/60",
+    listClassName
+  );
 
   return (
     <div className={cn("flex flex-col", className)}>
@@ -197,9 +233,16 @@ export function IncidentTypeFilterContent({
           <input
             id={inputId}
             type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={hasMatches}
+            aria-controls={hasMatches ? listboxId : undefined}
+            aria-activedescendant={activeDescendantId}
             autoFocus={autoFocus}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => handleQueryChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onBlur={resetActiveIndex}
             placeholder="Buscar tipo de incidente..."
             aria-label="Buscar tipos de incidente"
             className="h-9 w-full min-w-0 bg-transparent px-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground/75 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
@@ -207,7 +250,7 @@ export function IncidentTypeFilterContent({
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => handleQueryChange("")}
               aria-label="Limpiar búsqueda de tipos"
               className="mr-1.5 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
               <XIcon className="size-3.5" />
@@ -222,6 +265,7 @@ export function IncidentTypeFilterContent({
                 key={item.value}
                 type="button"
                 onClick={() => toggleCode(item.value)}
+                aria-label={`Quitar tipo de incidente ${item.label}`}
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-primary/30 bg-primary/14 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/22">
                 <span className="max-w-44 truncate">{item.label}</span>
                 <XIcon
@@ -233,7 +277,7 @@ export function IncidentTypeFilterContent({
             {selectedItems.length > 1 && (
               <button
                 type="button"
-                onClick={() => updateCodes([])}
+                onClick={clearCodes}
                 className="cursor-pointer px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
                 Limpiar
               </button>
@@ -242,20 +286,14 @@ export function IncidentTypeFilterContent({
         )}
       </div>
 
-      <div
-        role="listbox"
-        aria-label="Tipos de incidente"
-        aria-multiselectable="true"
-        className={cn(
-          "max-h-80 overflow-y-auto overscroll-contain border-t border-border/60",
-          listClassName
-        )}>
-        {filteredGroups.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">
-            No se encontraron tipos de incidente.
-          </p>
-        ) : (
-          filteredGroups.map((group) => (
+      {hasMatches ? (
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label="Tipos de incidente"
+          aria-multiselectable="true"
+          className={listClasses}>
+          {filteredGroups.map((group) => (
             <div
               key={group.value}
               role="group"
@@ -266,18 +304,22 @@ export function IncidentTypeFilterContent({
               <div className="p-1.5">
                 {group.items.map((item) => {
                   const selected = selectedSet.has(item.value);
+                  const active = optionIndexes.get(item.value) === activeIndex;
                   return (
                     <button
                       key={item.value}
+                      id={getOptionId(optionIndexes.get(item.value) ?? 0)}
                       type="button"
                       role="option"
                       aria-selected={selected}
                       onClick={() => toggleCode(item.value)}
+                      onMouseDown={(e) => e.preventDefault()}
                       className={cn(
                         "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors sm:py-1.5",
                         selected
                           ? "bg-primary/12 font-medium text-foreground hover:bg-primary/18"
-                          : "text-foreground/90 hover:bg-accent/70"
+                          : "text-foreground/90 hover:bg-accent/70",
+                        active && "bg-accent/80"
                       )}>
                       <span className="inline-flex size-4 shrink-0 items-center justify-center">
                         {selected && (
@@ -297,9 +339,15 @@ export function IncidentTypeFilterContent({
                 })}
               </div>
             </div>
-          ))
-        )}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className={listClasses}>
+          <p className="py-6 text-center text-sm text-muted-foreground">
+            No se encontraron tipos de incidente.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

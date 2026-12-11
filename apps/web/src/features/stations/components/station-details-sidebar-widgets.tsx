@@ -108,18 +108,21 @@ export function StationDetailsUnitsWidget({ onSelectTab }: SidebarWidgetProps) {
   let availableCount = 0;
   let incidentCount = 0;
   let outOfServiceCount = 0;
+  let unknownCount = 0;
 
   for (const vehicle of data.vehicles) {
     const status = getVehicleStatus(vehicle.descriptionOperationalStatus);
     if (status === "available") availableCount++;
     else if (status === "incident") incidentCount++;
     else if (status === "out-of-service") outOfServiceCount++;
+    else unknownCount++;
   }
 
   const summaryParts: string[] = [];
   if (incidentCount > 0) summaryParts.push(`${incidentCount} en incidente`);
   summaryParts.push(`${availableCount} ${availableCount === 1 ? "disponible" : "disponibles"}`);
   if (outOfServiceCount > 0) summaryParts.push(`${outOfServiceCount} fuera`);
+  if (unknownCount > 0) summaryParts.push(`${unknownCount} sin estado`);
 
   const sortedVehicles = [...data.vehicles]
     .sort((a, b) => {
@@ -157,6 +160,9 @@ export function StationDetailsUnitsWidget({ onSelectTab }: SidebarWidgetProps) {
                   aria-hidden="true"
                   className={`size-2 shrink-0 rounded-full ${getStatusDotClass(status)}`}
                 />
+                <span className="sr-only">
+                  Estado: {vehicle.descriptionOperationalStatus ?? "Desconocido"}
+                </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">
                     {vehicle.internalNumber ?? "Sin número"}

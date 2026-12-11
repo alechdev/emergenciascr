@@ -22,6 +22,7 @@ export function StationDetailsRecentIncidents() {
   if (data.incidents.length === 0) {
     return (
       <section className="rounded-2xl border border-border/70 bg-card p-8 text-center shadow-(--shadow-tactile-surface)">
+        <h2 className="sr-only">Últimos incidentes</h2>
         <p className="text-sm text-muted-foreground">
           No hay incidentes recientes para esta estación.
         </p>
@@ -31,6 +32,7 @@ export function StationDetailsRecentIncidents() {
 
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-card bg-linear-to-b from-white/[0.03] to-transparent shadow-(--shadow-tactile-surface)">
+      <h2 className="sr-only">Últimos incidentes</h2>
       <div className="divide-y divide-border/60">
         {data.incidents.map((incident) => (
           <StationDetailsIncidentCard

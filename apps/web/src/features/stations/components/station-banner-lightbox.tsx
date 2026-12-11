@@ -22,6 +22,46 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+interface PanBounds {
+  x: number;
+  y: number;
+}
+
+const NO_PAN_BOUNDS: PanBounds = { x: 0, y: 0 };
+
+/**
+ * How far the zoomed image may travel on each axis before its edge leaves the
+ * visible stage. The image keeps its fit size and scales around its center, so
+ * the overflow is split evenly between both sides.
+ */
+function getPanBounds(
+  image: HTMLImageElement | null,
+  stage: HTMLDivElement | null,
+  scale: number
+): PanBounds {
+  if (!image || !stage || scale <= MIN_SCALE) return NO_PAN_BOUNDS;
+
+  const stageStyle = window.getComputedStyle(stage);
+  const paddingX =
+    (Number.parseFloat(stageStyle.paddingLeft) || 0) +
+    (Number.parseFloat(stageStyle.paddingRight) || 0);
+  const paddingY =
+    (Number.parseFloat(stageStyle.paddingTop) || 0) +
+    (Number.parseFloat(stageStyle.paddingBottom) || 0);
+
+  return {
+    x: Math.max(0, (image.offsetWidth * scale - (stage.clientWidth - paddingX)) / 2),
+    y: Math.max(0, (image.offsetHeight * scale - (stage.clientHeight - paddingY)) / 2)
+  };
+}
+
+function clampOffset(offset: PanBounds, bounds: PanBounds): PanBounds {
+  return {
+    x: clamp(offset.x, -bounds.x, bounds.x),
+    y: clamp(offset.y, -bounds.y, bounds.y)
+  };
+}
+
 export function StationBannerLightbox({
   src,
   alt,
@@ -43,8 +83,11 @@ export function StationBannerLightbox({
     offsetX: number;
     offsetY: number;
     moved: boolean;
+    target: EventTarget | null;
   } | null>(null);
   const lastTapRef = React.useRef<number>(0);
+  const stageRef = React.useRef<HTMLDivElement | null>(null);
+  const imageRef = React.useRef<HTMLImageElement | null>(null);
 
   const resetView = React.useCallback(() => {
     setScale(1);
@@ -69,10 +112,12 @@ export function StationBannerLightbox({
 
   const zoomTo = React.useCallback((nextScale: number) => {
     const clamped = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+    const bounds = getPanBounds(imageRef.current, stageRef.current, clamped);
     setScale(clamped);
-    if (clamped <= 1) {
-      setOffset({ x: 0, y: 0 });
-    }
+    setOffset((current) => {
+      const next = clampOffset(current, bounds);
+      return next.x === current.x && next.y === current.y ? current : next;
+    });
   }, []);
 
   React.useEffect(() => {
@@ -123,7 +168,10 @@ export function StationBannerLightbox({
         y: event.clientY,
         offsetX: offset.x,
         offsetY: offset.y,
-        moved: false
+        moved: false,
+        // Pointer capture retargets pointerup to the stage, so keep the element
+        // the gesture actually started on to recognise taps on the image.
+        target: event.target
       };
       setIsDragging(true);
     }
@@ -152,10 +200,15 @@ export function StationBannerLightbox({
     }
 
     if (scale > 1) {
-      setOffset({ x: drag.offsetX + dx, y: drag.offsetY + dy });
-    } else if (event.pointerType !== "mouse" && dy > 0) {
+      const bounds = getPanBounds(imageRef.current, stageRef.current, scale);
+      setOffset((current) => {
+        const next = clampOffset({ x: drag.offsetX + dx, y: drag.offsetY + dy }, bounds);
+        return next.x === current.x && next.y === current.y ? current : next;
+      });
+    } else if (event.pointerType !== "mouse") {
       // Apple Photos-style downward swipe to dismiss on touch when unzoomed.
-      setSwipeY(dy);
+      // Track every move so reversing the swipe cancels the dismissal.
+      setSwipeY(Math.max(0, dy));
     }
   };
 
@@ -178,7 +231,7 @@ export function StationBannerLightbox({
       setSwipeY(0);
 
       // Handle tap / double-tap on the image itself.
-      if (drag && !drag.moved && event.target instanceof HTMLImageElement) {
+      if (drag && !drag.moved && drag.target instanceof HTMLImageElement) {
         const now = Date.now();
         if (now - lastTapRef.current < 280) {
           lastTapRef.current = 0;
@@ -187,7 +240,7 @@ export function StationBannerLightbox({
           lastTapRef.current = now;
           setChromeVisible((visible) => !visible);
         }
-      } else if (drag && !drag.moved && event.target === event.currentTarget && scale <= 1) {
+      } else if (drag && !drag.moved && drag.target === event.currentTarget && scale <= 1) {
         // Clicking the dark backdrop outside the image dismisses the lightbox.
         handleOpenChange(false);
       }
@@ -277,6 +330,7 @@ export function StationBannerLightbox({
 
             {/* Interactive zoom/pan/swipe stage */}
             <div
+              ref={stageRef}
               onWheel={handleWheel}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
@@ -287,6 +341,7 @@ export function StationBannerLightbox({
                 scale > 1 ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
               )}>
               <img
+                ref={imageRef}
                 src={src}
                 alt={alt}
                 draggable={false}

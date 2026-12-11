@@ -1,4 +1,5 @@
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -20,6 +21,7 @@ import {
   SelectedIncidentCard,
   SelectedIncidentHeader
 } from "@/features/incidents/components/selected-incident-card";
+import { incidentListItemQueryOptions } from "@/features/incidents/functions/get-incident-list-item";
 import { filterStationsQueryOptions } from "@/features/incidents/functions/list-filter-stations";
 import { incidentTypesQueryOptions } from "@/features/incidents/functions/list-incident-types";
 import { incidentsSortSchema } from "@/features/incidents/functions/list-incidents";
@@ -35,7 +37,6 @@ import {
   useIncidentsQuery
 } from "@/features/incidents/lib/query-options";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 
@@ -46,6 +47,28 @@ const description =
   "Consulta el historial de incidentes atendidos por Bomberos de Costa Rica. Filtra por fecha, tipo y estación.";
 
 const isoDateTimeSearchParam = z.iso.datetime({ offset: true }).optional().catch(undefined);
+
+// The desktop panel and mobile sheet switch at Tailwind's `sm` breakpoint (640px).
+// Selection behavior must match those layouts so a tablet never hides both.
+const COMPACT_LAYOUT_MEDIA_QUERY = "(max-width: 639px)";
+
+function useIsCompactLayout(): boolean {
+  const [isCompactLayout, setIsCompactLayout] = useState(() =>
+    typeof window === "undefined" ? false : window.matchMedia(COMPACT_LAYOUT_MEDIA_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(COMPACT_LAYOUT_MEDIA_QUERY);
+    const onChange = () => setIsCompactLayout(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", onChange);
+    setIsCompactLayout(mediaQuery.matches);
+
+    return () => mediaQuery.removeEventListener("change", onChange);
+  }, []);
+
+  return isCompactLayout;
+}
 
 export const Route = createFileRoute("/_incidents/incidentes/")({
   validateSearch: z.object({
@@ -113,7 +136,7 @@ function IncidentesPage() {
   const shouldFetchTotal = !isPending && incidents.length >= INCIDENTS_PAGE_SIZE;
   const { data: countData } = useIncidentsCountQuery(search, shouldFetchTotal);
   const totalCount = shouldFetchTotal ? (countData?.total ?? null) : null;
-  const isMobile = useIsMobile();
+  const isCompactLayout = useIsCompactLayout();
 
   const [hoveredIncidentId, setHoveredIncidentId] = useState<number | null>(null);
   const [placeDrawerIncident, setPlaceDrawerIncident] = useState<IncidentListItem | null>(null);
@@ -128,15 +151,37 @@ function IncidentesPage() {
   mobileSnapRef.current = mobileSnap;
   const prevSelectedIdRef = useRef<number | null>(null);
 
+  const selectedIncidentFromList = useMemo(
+    () =>
+      search.incidente == null
+        ? null
+        : (incidents.find((item) => item.id === search.incidente) ?? null),
+    [search.incidente, incidents]
+  );
+
+  // A deep link or reload can select an incident outside the current filtered page.
+  // Fetch it by id so the Place Card still hydrates from the URL.
+  const { data: fetchedSelectedIncident } = useQuery({
+    ...incidentListItemQueryOptions(search.incidente ?? 0),
+    enabled: search.incidente != null && selectedIncidentFromList == null,
+    staleTime: 60_000
+  });
+
   const selectedIncident = useMemo(() => {
     if (search.incidente == null) return null;
-    const fromList = incidents.find((item) => item.id === search.incidente);
-    if (fromList) {
-      selectedCacheRef.current.set(fromList.id, fromList);
-      return fromList;
+
+    const incident =
+      selectedIncidentFromList ??
+      fetchedSelectedIncident ??
+      selectedCacheRef.current.get(search.incidente) ??
+      null;
+
+    if (incident) {
+      selectedCacheRef.current.set(incident.id, incident);
     }
-    return selectedCacheRef.current.get(search.incidente) ?? null;
-  }, [search.incidente, incidents]);
+
+    return incident;
+  }, [search.incidente, selectedIncidentFromList, fetchedSelectedIncident]);
 
   useEffect(() => {
     return () => {
@@ -168,13 +213,13 @@ function IncidentesPage() {
 
     if (!selectedIncident) {
       setPlaceDrawerIncident(null);
-      if (isMobile && prevId !== null) {
+      if (isCompactLayout && prevId !== null) {
         setMobileSnap("half");
       }
       return;
     }
 
-    if (!isMobile) {
+    if (!isCompactLayout) {
       setPlaceDrawerIncident(selectedIncident);
       setDesktopPanelOpen(true);
       return;
@@ -191,7 +236,7 @@ function IncidentesPage() {
     } else {
       setPlaceDrawerIncident(selectedIncident);
     }
-  }, [selectedIncident, isMobile]);
+  }, [selectedIncident, isCompactLayout]);
 
   const handleClosePlaceCard = useCallback(() => {
     if (search.incidente == null) return;
@@ -228,11 +273,11 @@ function IncidentesPage() {
 
   // Panning the map collapses both drawers to peek only when an incident Place Card is open
   const handleMapInteract = useCallback(() => {
-    if (!isMobile || !placeDrawerIncident) return;
+    if (!isCompactLayout || !placeDrawerIncident) return;
     if (mobileSnap !== "peek") {
       setMobileSnap("peek");
     }
-  }, [isMobile, placeDrawerIncident, mobileSnap]);
+  }, [isCompactLayout, placeDrawerIncident, mobileSnap]);
 
   const activeMobilePeekPx = placeDrawerIncident ? placePeekHeightPx : 180;
 

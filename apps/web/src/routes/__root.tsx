@@ -73,7 +73,7 @@ export const Route = createRootRouteWithContext<{
       ? [
           {
             defer: true,
-            src: "https://u.alech.dev/script.js",
+            src: "https://u.emergenciascr.com/script.js",
             "data-website-id": "6de5b3a0-67fc-41dd-9263-84b16e910ad7"
           }
         ]

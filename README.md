@@ -5,9 +5,9 @@
 Emergencias CR brings together real-time details, analysis, and statistics about emergencies attended by Bomberos de Costa Rica.
 
 <p align="center">
-  <a href="https://emergencias.alech.dev">Live site</a>
+  <a href="https://emergenciascr.com">Live site</a>
   ·
-  <a href="https://emergencias.alech.dev/api">API reference</a>
+  <a href="https://emergenciascr.com/api">API reference</a>
 </p>
 
 ## Screenshots

@@ -32,7 +32,6 @@ import {
 import {
   StationDetailsAlliesWidget,
   StationDetailsAlliesWidgetSkeleton,
-  StationDetailsInfoWidget,
   StationDetailsUnitsWidget,
   StationDetailsUnitsWidgetSkeleton
 } from "@/features/stations/components/station-details-sidebar-widgets";
@@ -281,7 +280,6 @@ function EstacionDetailPage() {
           </div>
 
           <aside className="flex flex-col gap-5 border-t border-border/60 pt-5 lg:sticky lg:top-[calc(var(--app-top-offset)+1.5rem)] lg:col-span-4 lg:border-t-0 lg:border-l lg:border-border/60 lg:pt-4 lg:pl-6">
-            <StationDetailsInfoWidget station={station} />
             <Suspense fallback={<StationDetailsUnitsWidgetSkeleton />}>
               <StationDetailsUnitsWidget onSelectTab={handleSelectTab} />
             </Suspense>

@@ -9,27 +9,10 @@ import {
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
+import { getDirectionsUrl } from "@/lib/maps-directions";
 import { formatRelativeTime } from "@/lib/utils";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
-
-function isAppleDevice(): boolean {
-  if (typeof navigator === "undefined") return false;
-  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)) {
-    return true;
-  }
-  const platform =
-    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
-    navigator.platform;
-  return /mac|iphone|ipad|ipod/i.test(platform);
-}
-
-function getDirectionsUrl(lat: number, lng: number, label: string): string {
-  if (isAppleDevice()) {
-    return `https://maps.apple.com/?daddr=${lat},${lng}&q=${encodeURIComponent(label)}`;
-  }
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-}
 
 interface SelectedIncidentProps {
   incident: IncidentListItem;

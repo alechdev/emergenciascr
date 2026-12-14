@@ -802,6 +802,7 @@ export function IncidentsMap({
   });
   const fetchedCountRef = useRef<number>(INCIDENTS_PAGE_SIZE);
   const selectedMarkerRef = useRef<MapboxMarker | null>(null);
+  const lastFocusedIncidentIdRef = useRef<number | null>(null);
   const [selectedMarkerEl, setSelectedMarkerEl] = useState<HTMLDivElement | null>(null);
 
   const initialStyleMode: MapStyleMode = search.map === "satellite" ? "satellite" : "standard";
@@ -1063,24 +1064,38 @@ export function IncidentsMap({
     syncHiddenClusterRef.current(map, selectedIncident);
   }, [mapReady, highlightedIncidentId, selectedIncident, selectedIncidentId]);
 
+  // Viewport refetches rebuild every incident object, so the marker and focus effects must key
+  // on the selected id/coordinates instead of the incident reference: otherwise a background
+  // data refresh re-creates the marker (replaying its animation) and yanks the map back.
+  const selectedIncidentLng = selectedIncident ? Number(selectedIncident.longitude) : null;
+  const selectedIncidentLat = selectedIncident ? Number(selectedIncident.latitude) : null;
+
+  // Keep an existing marker in place when only the incident payload changed
+  useEffect(() => {
+    const marker = selectedMarkerRef.current;
+    if (!marker || selectedIncidentLng == null || selectedIncidentLat == null) return;
+    if (!hasMappableCoordinates(selectedIncidentLng, selectedIncidentLat)) return;
+    marker.setLngLat([selectedIncidentLng, selectedIncidentLat]);
+  }, [selectedIncidentLng, selectedIncidentLat]);
+
   // Mount a single Mapbox Marker for the selected incident's animated Apple Maps balloon pin
   useEffect(() => {
     const map = mapRef.current;
     const mapboxgl = window.mapboxgl;
 
-    if (!mapReady || !map || !mapboxgl || !selectedIncident) {
-      selectedMarkerRef.current?.remove();
-      selectedMarkerRef.current = null;
-      setSelectedMarkerEl(null);
-      return;
-    }
+    const hasSelectedPin =
+      selectedIncidentId != null &&
+      selectedIncidentLng != null &&
+      selectedIncidentLat != null &&
+      hasMappableCoordinates(selectedIncidentLng, selectedIncidentLat);
 
-    const lng = Number(selectedIncident.longitude);
-    const lat = Number(selectedIncident.latitude);
-    if (!hasMappableCoordinates(lng, lat)) {
+    if (!mapReady || !map || !mapboxgl || !hasSelectedPin) {
       selectedMarkerRef.current?.remove();
       selectedMarkerRef.current = null;
       setSelectedMarkerEl(null);
+      if (selectedIncidentId == null) {
+        lastFocusedIncidentIdRef.current = null;
+      }
       return;
     }
 
@@ -1094,24 +1109,30 @@ export function IncidentsMap({
       anchor: "bottom",
       offset: [0, 4]
     })
-      .setLngLat([lng, lat])
+      .setLngLat([selectedIncidentLng, selectedIncidentLat])
       .addTo(map);
 
     selectedMarkerRef.current = marker;
     setSelectedMarkerEl(container);
 
-    // Ease the selected incident into the visible map region (above the half mobile drawer or beside the desktop sidebar)
-    const isMobileViewport = window.innerWidth < 640;
-    const offset: [number, number] = isMobileViewport
-      ? [0, -Math.round(window.innerHeight * 0.24)]
-      : [208, 0];
+    // Only ease to the pin when the selection actually changes; data refreshes for the same
+    // incident must leave the user's current map position untouched.
+    if (lastFocusedIncidentIdRef.current !== selectedIncidentId) {
+      lastFocusedIncidentIdRef.current = selectedIncidentId;
 
-    suppressNextMoveEndRef.current = true;
-    map.easeTo({
-      center: [lng, lat],
-      offset,
-      duration: prefersReducedMotion() ? 0 : 400
-    });
+      // Ease the selected incident into the visible map region (above the half mobile drawer or beside the desktop sidebar)
+      const isMobileViewport = window.innerWidth < 640;
+      const offset: [number, number] = isMobileViewport
+        ? [0, -Math.round(window.innerHeight * 0.24)]
+        : [208, 0];
+
+      suppressNextMoveEndRef.current = true;
+      map.easeTo({
+        center: [selectedIncidentLng, selectedIncidentLat],
+        offset,
+        duration: prefersReducedMotion() ? 0 : 400
+      });
+    }
 
     return () => {
       marker.remove();
@@ -1119,7 +1140,7 @@ export function IncidentsMap({
         selectedMarkerRef.current = null;
       }
     };
-  }, [mapReady, selectedIncident]);
+  }, [mapReady, selectedIncidentId, selectedIncidentLng, selectedIncidentLat]);
 
   useEffect(() => {
     const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;

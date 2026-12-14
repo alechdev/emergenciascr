@@ -14,7 +14,12 @@ assertDevDatabase(connectionString, false);
 const repoRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 const child = spawn("bun", ["run", "--cwd", "apps/web", "dev"], {
   cwd: repoRoot,
-  env: { ...process.env, DRIZZLE_POSTGRES_URL: connectionString, VITE_FAKE_LIVE: "1" },
+  env: {
+    ...process.env,
+    DRIZZLE_POSTGRES_URL: connectionString,
+    VITE_FAKE_LIVE: "1",
+    FAKE_MEDIA: "1"
+  },
   stdio: "inherit"
 }) as unknown as ChildProcessHandle;
 

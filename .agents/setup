@@ -103,6 +103,8 @@ VITE_BASE=/
 VITE_MAPBOX_TOKEN=
 # Refetch queries every 15s while developing against the fake generator.
 VITE_FAKE_LIVE=1
+# Generate simple placeholder incident type icons and map images on demand.
+FAKE_MEDIA=1
 
 # Optional services use unreachable local addresses: the app falls back to
 # placeholders instead of reaching production storage or an image proxy.

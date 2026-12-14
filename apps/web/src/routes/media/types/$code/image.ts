@@ -5,11 +5,25 @@ import {
   buildOriginalSourceUrl,
   findAvailableImageCode
 } from "@/features/incidents/server/type-image-utils";
+import {
+  buildFakeMediaResponse,
+  buildFakeTypeImageSvg,
+  isFakeMediaEnabled,
+  isValidFakeTypeCode
+} from "@/features/shared/server/fake-media";
 
 export const Route = createFileRoute("/media/types/$code/image")({
   server: {
     handlers: {
       GET: async ({ params, request }) => {
+        if (isFakeMediaEnabled()) {
+          if (!isValidFakeTypeCode(params.code)) {
+            return Response.json({ message: "Image not found" }, { status: 404 });
+          }
+
+          return buildFakeMediaResponse(buildFakeTypeImageSvg(params.code));
+        }
+
         const availableCode = await findAvailableImageCode(params.code);
 
         if (!availableCode) {

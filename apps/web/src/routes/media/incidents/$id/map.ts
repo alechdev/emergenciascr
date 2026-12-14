@@ -7,6 +7,11 @@ import {
   buildCacheControlHeader,
   ONE_MINUTE_SECONDS
 } from "@/features/shared/server/cache-control";
+import {
+  buildFakeIncidentMapSvg,
+  buildFakeMediaResponse,
+  isFakeMediaEnabled
+} from "@/features/shared/server/fake-media";
 import { buildMapImageUrl } from "@/features/shared/server/media-url";
 
 export const Route = createFileRoute("/media/incidents/$id/map")({
@@ -41,6 +46,12 @@ export const Route = createFileRoute("/media/incidents/$id/map")({
               "Cache-Control": buildCacheControlHeader(ONE_MINUTE_SECONDS)
             }
           });
+        }
+
+        if (isFakeMediaEnabled()) {
+          return buildFakeMediaResponse(
+            buildFakeIncidentMapSvg(Number(incident.latitude), Number(incident.longitude))
+          );
         }
 
         const sourceUrl = buildOriginalSourceUrl(id, version);

@@ -128,8 +128,10 @@ environment or `.env` files.
 
 The bootstrap uses dummy values for S3, imgproxy and Mapbox:
 
+- incident type icons and incident map images are generated on demand as
+  simple placeholders in development (`FAKE_MEDIA=1`; set `FAKE_MEDIA=0` to
+  use the real media services),
 - station photos fall back to DiceBear avatars,
-- incident type images may be missing,
 - the map needs a real `VITE_MAPBOX_TOKEN` in `apps/web/.env` to render tiles.
 
 Everything else (incidents, stations, stats, sitemap and API) works without

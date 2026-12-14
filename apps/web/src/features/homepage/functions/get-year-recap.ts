@@ -34,7 +34,7 @@ export type YearRecap = {
 };
 
 export const getYearRecap = createServerFn({ method: "GET" })
-  .inputValidator(yearRecapInputSchema)
+  .validator(yearRecapInputSchema)
   .handler(async (): Promise<YearRecap> => {
     const recap = await getYearRecapStats(getCostaRicaYear());
 

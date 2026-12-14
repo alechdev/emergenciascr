@@ -32,7 +32,7 @@ export type StationVehicles = {
 };
 
 export const getStationVehicles = createServerFn({ method: "GET" })
-  .inputValidator(stationNameInputSchema)
+  .validator(stationNameInputSchema)
   .handler(async ({ data }): Promise<StationVehicles> => {
     const station = await getStationIdByName({ name: data.name });
     if (!station) {

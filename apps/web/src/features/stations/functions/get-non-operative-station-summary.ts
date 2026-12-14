@@ -43,7 +43,7 @@ const EMPTY_SUMMARY: NonOperativeStationSummary = {
 };
 
 export const getNonOperativeStationSummary = createServerFn({ method: "GET" })
-  .inputValidator(stationNameInputSchema)
+  .validator(stationNameInputSchema)
   .handler(async ({ data }): Promise<NonOperativeStationSummary> => {
     const station = await getStationIdByName({ name: data.name });
     if (!station) {

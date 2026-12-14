@@ -29,7 +29,7 @@ export function resolveWebRoute(pathname: string): WebRoute {
     return { route: "/_serverFn", kind: "server_fn" };
   }
 
-  const { foundRoute, routeParams } = routeMatcher.getMatchedRoutes(pathname);
+  const [, routeParams, foundRoute] = routeMatcher.getMatchedRoutes(pathname);
 
   if (!foundRoute || routeParams["**"] !== undefined) {
     return { route: "/*", kind: "other" };

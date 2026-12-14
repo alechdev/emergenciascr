@@ -18,7 +18,7 @@ export const latestIncidentsInputSchema = z.object({}).optional();
 export type LatestIncidentItem = IncidentCardItem;
 
 export const getLatestIncidents = createServerFn({ method: "GET" })
-  .inputValidator(latestIncidentsInputSchema)
+  .validator(latestIncidentsInputSchema)
   .handler(async (): Promise<LatestIncidentItem[]> => {
     const { data: incidents } = await getIncidents({
       pageSize: LATEST_INCIDENTS_PAGE_SIZE,

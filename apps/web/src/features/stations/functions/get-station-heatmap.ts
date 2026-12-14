@@ -27,7 +27,7 @@ export type StationHeatmap = {
 export type StationHeatmapInput = z.input<typeof stationHeatmapInputSchema>;
 
 export const getStationHeatmap = createServerFn({ method: "GET" })
-  .inputValidator(stationHeatmapInputSchema)
+  .validator(stationHeatmapInputSchema)
   .handler(async ({ data }): Promise<StationHeatmap> => {
     const station = await getStationIdByName({ name: data.name });
     if (!station) {

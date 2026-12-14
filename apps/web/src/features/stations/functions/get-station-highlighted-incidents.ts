@@ -17,7 +17,7 @@ export type StationHighlightedIncidents = {
 };
 
 export const getStationHighlightedIncidents = createServerFn({ method: "GET" })
-  .inputValidator(stationNameInputSchema)
+  .validator(stationNameInputSchema)
   .handler(async ({ data }): Promise<StationHighlightedIncidents> => {
     const station = await getStationIdByName({ name: data.name });
     if (!station) {

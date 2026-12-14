@@ -111,6 +111,18 @@ const server = Bun.serve({
 
         return new Response(file, { headers });
       }
+
+      // Stale hashed build assets from an older deploy should fail fast as 404
+      // instead of falling through to TanStack Start SSR.
+      if (url.pathname.includes("/assets/")) {
+        return new Response("Not Found", {
+          status: 404,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store"
+          }
+        });
+      }
     }
 
     try {

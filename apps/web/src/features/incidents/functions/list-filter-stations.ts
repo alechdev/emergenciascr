@@ -17,7 +17,7 @@ export type FilterStation = {
 };
 
 export const listFilterStations = createServerFn({ method: "GET" })
-  .inputValidator(filterStationsListInputSchema)
+  .validator(filterStationsListInputSchema)
   .handler(async (): Promise<FilterStation[]> => {
     const { data } = await getStationsList({
       limit: 100,

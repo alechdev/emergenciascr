@@ -1,11 +1,11 @@
+import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
-import viteTsConfigPaths from "vite-tsconfig-paths";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,21 +15,18 @@ const config = defineConfig(({ mode }) => {
   return {
     base: env.VITE_BASE ?? "/",
     resolve: {
+      tsconfigPaths: true,
       alias: {
         "@": path.resolve(rootDir, "src")
       }
     },
     plugins: [
-      viteTsConfigPaths({
-        projects: ["./tsconfig.json"]
-      }),
       devtools(),
       tanstackStart(),
       tailwindcss(),
-      viteReact({
-        babel: {
-          plugins: ["babel-plugin-react-compiler"]
-        }
+      viteReact(),
+      babel({
+        presets: [reactCompilerPreset()]
       })
     ],
     server: {

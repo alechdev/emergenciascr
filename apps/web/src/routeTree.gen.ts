@@ -9,46 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SitemapStationsDotxmlRouteImport } from './routes/sitemap-stations[.]xml'
-import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
-import { Route as SitemapIncidentsDotxmlRouteImport } from './routes/sitemap-incidents[.]xml'
-import { Route as SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport } from './routes/sitemap-incidents-{$yearMonth}[.]xml'
-import { Route as IncidentsRouteImport } from './routes/_incidents'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
+import { Route as IncidentsRouteImport } from './routes/_incidents'
+import { Route as SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport } from './routes/sitemap-incidents-{$yearMonth}[.]xml'
+import { Route as SitemapIncidentsDotxmlRouteImport } from './routes/sitemap-incidents[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
+import { Route as SitemapStationsDotxmlRouteImport } from './routes/sitemap-stations[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
 import { Route as MediaOgRouteImport } from './routes/media/og'
-import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
-import { Route as IncidentsIncidentesIndexRouteImport } from './routes/_incidents/incidentes/index'
 import { Route as DashboardEstacionesIndexRouteImport } from './routes/_dashboard/estaciones/index'
-import { Route as DashboardIncidentesSlugRouteImport } from './routes/_dashboard/incidentes/$slug'
 import { Route as DashboardEstacionesNameRouteImport } from './routes/_dashboard/estaciones/$name'
-import { Route as MediaTypesCodeImageRouteImport } from './routes/media/types/$code/image'
-import { Route as MediaStationsNameImageRouteImport } from './routes/media/stations/$name/image'
-import { Route as MediaIncidentsIdOgRouteImport } from './routes/media/incidents/$id/og'
+import { Route as DashboardIncidentesSlugRouteImport } from './routes/_dashboard/incidentes/$slug'
+import { Route as IncidentsIncidentesIndexRouteImport } from './routes/_incidents/incidentes/index'
 import { Route as MediaIncidentsIdMapRouteImport } from './routes/media/incidents/$id/map'
-import { Route as MediaTypesCodeImageOriginalRouteImport } from './routes/media/types/$code/image/original'
+import { Route as MediaIncidentsIdOgRouteImport } from './routes/media/incidents/$id/og'
+import { Route as MediaStationsNameImageRouteImport } from './routes/media/stations/$name/image'
+import { Route as MediaTypesCodeImageRouteImport } from './routes/media/types/$code/image'
 import { Route as MediaStationsNameImageOriginalRouteImport } from './routes/media/stations/$name/image/original'
+import { Route as MediaTypesCodeImageOriginalRouteImport } from './routes/media/types/$code/image/original'
 import { Route as MediaIncidentsIdMapOriginalVersionRouteImport } from './routes/media/incidents/$id/map/original/$version'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapStationsDotxmlRoute = SitemapStationsDotxmlRouteImport.update({
-  id: '/sitemap-stations.xml',
-  path: '/sitemap-stations.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
-  id: '/sitemap-pages.xml',
-  path: '/sitemap-pages.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapIncidentsDotxmlRoute = SitemapIncidentsDotxmlRouteImport.update({
-  id: '/sitemap-incidents.xml',
-  path: '/sitemap-incidents.xml',
+const IncidentsRoute = IncidentsRouteImport.update({
+  id: '/_incidents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapIncidentsChar123yearMonthChar125DotxmlRoute =
@@ -57,12 +45,29 @@ const SitemapIncidentsChar123yearMonthChar125DotxmlRoute =
     path: '/sitemap-incidents-{$yearMonth}.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
-const IncidentsRoute = IncidentsRouteImport.update({
-  id: '/_incidents',
+const SitemapIncidentsDotxmlRoute = SitemapIncidentsDotxmlRouteImport.update({
+  id: '/sitemap-incidents.xml',
+  path: '/sitemap-incidents.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/_dashboard',
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapStationsDotxmlRoute = SitemapStationsDotxmlRouteImport.update({
+  id: '/sitemap-stations.xml',
+  path: '/sitemap-stations.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
+  id: '/.well-known/api-catalog',
+  path: '/.well-known/api-catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -75,10 +80,21 @@ const MediaOgRoute = MediaOgRouteImport.update({
   path: '/media/og',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
-  id: '/.well-known/api-catalog',
-  path: '/.well-known/api-catalog',
-  getParentRoute: () => rootRouteImport,
+const DashboardEstacionesIndexRoute =
+  DashboardEstacionesIndexRouteImport.update({
+    id: '/estaciones/',
+    path: '/estaciones/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardEstacionesNameRoute = DashboardEstacionesNameRouteImport.update({
+  id: '/estaciones/$name',
+  path: '/estaciones/$name',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardIncidentesSlugRoute = DashboardIncidentesSlugRouteImport.update({
+  id: '/incidentes/$slug',
+  path: '/incidentes/$slug',
+  getParentRoute: () => DashboardRoute,
 } as any)
 const IncidentsIncidentesIndexRoute =
   IncidentsIncidentesIndexRouteImport.update({
@@ -86,30 +102,9 @@ const IncidentsIncidentesIndexRoute =
     path: '/incidentes/',
     getParentRoute: () => IncidentsRoute,
   } as any)
-const DashboardEstacionesIndexRoute =
-  DashboardEstacionesIndexRouteImport.update({
-    id: '/estaciones/',
-    path: '/estaciones/',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardIncidentesSlugRoute = DashboardIncidentesSlugRouteImport.update({
-  id: '/incidentes/$slug',
-  path: '/incidentes/$slug',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardEstacionesNameRoute = DashboardEstacionesNameRouteImport.update({
-  id: '/estaciones/$name',
-  path: '/estaciones/$name',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const MediaTypesCodeImageRoute = MediaTypesCodeImageRouteImport.update({
-  id: '/media/types/$code/image',
-  path: '/media/types/$code/image',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MediaStationsNameImageRoute = MediaStationsNameImageRouteImport.update({
-  id: '/media/stations/$name/image',
-  path: '/media/stations/$name/image',
+const MediaIncidentsIdMapRoute = MediaIncidentsIdMapRouteImport.update({
+  id: '/media/incidents/$id/map',
+  path: '/media/incidents/$id/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaIncidentsIdOgRoute = MediaIncidentsIdOgRouteImport.update({
@@ -117,22 +112,27 @@ const MediaIncidentsIdOgRoute = MediaIncidentsIdOgRouteImport.update({
   path: '/media/incidents/$id/og',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MediaIncidentsIdMapRoute = MediaIncidentsIdMapRouteImport.update({
-  id: '/media/incidents/$id/map',
-  path: '/media/incidents/$id/map',
+const MediaStationsNameImageRoute = MediaStationsNameImageRouteImport.update({
+  id: '/media/stations/$name/image',
+  path: '/media/stations/$name/image',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MediaTypesCodeImageOriginalRoute =
-  MediaTypesCodeImageOriginalRouteImport.update({
-    id: '/original',
-    path: '/original',
-    getParentRoute: () => MediaTypesCodeImageRoute,
-  } as any)
+const MediaTypesCodeImageRoute = MediaTypesCodeImageRouteImport.update({
+  id: '/media/types/$code/image',
+  path: '/media/types/$code/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaStationsNameImageOriginalRoute =
   MediaStationsNameImageOriginalRouteImport.update({
     id: '/original',
     path: '/original',
     getParentRoute: () => MediaStationsNameImageRoute,
+  } as any)
+const MediaTypesCodeImageOriginalRoute =
+  MediaTypesCodeImageOriginalRouteImport.update({
+    id: '/original',
+    path: '/original',
+    getParentRoute: () => MediaTypesCodeImageRoute,
   } as any)
 const MediaIncidentsIdMapOriginalVersionRoute =
   MediaIncidentsIdMapOriginalVersionRouteImport.update({
@@ -293,39 +293,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-stations.xml': {
-      id: '/sitemap-stations.xml'
-      path: '/sitemap-stations.xml'
-      fullPath: '/sitemap-stations.xml'
-      preLoaderRoute: typeof SitemapStationsDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-pages.xml': {
-      id: '/sitemap-pages.xml'
-      path: '/sitemap-pages.xml'
-      fullPath: '/sitemap-pages.xml'
-      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-incidents.xml': {
-      id: '/sitemap-incidents.xml'
-      path: '/sitemap-incidents.xml'
-      fullPath: '/sitemap-incidents.xml'
-      preLoaderRoute: typeof SitemapIncidentsDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-incidents-{$yearMonth}.xml': {
-      id: '/sitemap-incidents-{$yearMonth}.xml'
-      path: '/sitemap-incidents-{$yearMonth}.xml'
-      fullPath: '/sitemap-incidents-{$yearMonth}.xml'
-      preLoaderRoute: typeof SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport
+    '/_dashboard': {
+      id: '/_dashboard'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_incidents': {
@@ -335,11 +307,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IncidentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_dashboard': {
-      id: '/_dashboard'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/sitemap-incidents-{$yearMonth}.xml': {
+      id: '/sitemap-incidents-{$yearMonth}.xml'
+      path: '/sitemap-incidents-{$yearMonth}.xml'
+      fullPath: '/sitemap-incidents-{$yearMonth}.xml'
+      preLoaderRoute: typeof SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-incidents.xml': {
+      id: '/sitemap-incidents.xml'
+      path: '/sitemap-incidents.xml'
+      fullPath: '/sitemap-incidents.xml'
+      preLoaderRoute: typeof SitemapIncidentsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-stations.xml': {
+      id: '/sitemap-stations.xml'
+      path: '/sitemap-stations.xml'
+      fullPath: '/sitemap-stations.xml'
+      preLoaderRoute: typeof SitemapStationsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/api-catalog': {
+      id: '/.well-known/api-catalog'
+      path: '/.well-known/api-catalog'
+      fullPath: '/.well-known/api-catalog'
+      preLoaderRoute: typeof DotwellKnownApiCatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_dashboard/': {
@@ -356,32 +363,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaOgRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/api-catalog': {
-      id: '/.well-known/api-catalog'
-      path: '/.well-known/api-catalog'
-      fullPath: '/.well-known/api-catalog'
-      preLoaderRoute: typeof DotwellKnownApiCatalogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_incidents/incidentes/': {
-      id: '/_incidents/incidentes/'
-      path: '/incidentes'
-      fullPath: '/incidentes/'
-      preLoaderRoute: typeof IncidentsIncidentesIndexRouteImport
-      parentRoute: typeof IncidentsRoute
-    }
     '/_dashboard/estaciones/': {
       id: '/_dashboard/estaciones/'
       path: '/estaciones'
       fullPath: '/estaciones/'
       preLoaderRoute: typeof DashboardEstacionesIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/incidentes/$slug': {
-      id: '/_dashboard/incidentes/$slug'
-      path: '/incidentes/$slug'
-      fullPath: '/incidentes/$slug'
-      preLoaderRoute: typeof DashboardIncidentesSlugRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/estaciones/$name': {
@@ -391,18 +377,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEstacionesNameRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/media/types/$code/image': {
-      id: '/media/types/$code/image'
-      path: '/media/types/$code/image'
-      fullPath: '/media/types/$code/image'
-      preLoaderRoute: typeof MediaTypesCodeImageRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_dashboard/incidentes/$slug': {
+      id: '/_dashboard/incidentes/$slug'
+      path: '/incidentes/$slug'
+      fullPath: '/incidentes/$slug'
+      preLoaderRoute: typeof DashboardIncidentesSlugRouteImport
+      parentRoute: typeof DashboardRoute
     }
-    '/media/stations/$name/image': {
-      id: '/media/stations/$name/image'
-      path: '/media/stations/$name/image'
-      fullPath: '/media/stations/$name/image'
-      preLoaderRoute: typeof MediaStationsNameImageRouteImport
+    '/_incidents/incidentes/': {
+      id: '/_incidents/incidentes/'
+      path: '/incidentes'
+      fullPath: '/incidentes/'
+      preLoaderRoute: typeof IncidentsIncidentesIndexRouteImport
+      parentRoute: typeof IncidentsRoute
+    }
+    '/media/incidents/$id/map': {
+      id: '/media/incidents/$id/map'
+      path: '/media/incidents/$id/map'
+      fullPath: '/media/incidents/$id/map'
+      preLoaderRoute: typeof MediaIncidentsIdMapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media/incidents/$id/og': {
@@ -412,19 +405,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaIncidentsIdOgRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/media/incidents/$id/map': {
-      id: '/media/incidents/$id/map'
-      path: '/media/incidents/$id/map'
-      fullPath: '/media/incidents/$id/map'
-      preLoaderRoute: typeof MediaIncidentsIdMapRouteImport
+    '/media/stations/$name/image': {
+      id: '/media/stations/$name/image'
+      path: '/media/stations/$name/image'
+      fullPath: '/media/stations/$name/image'
+      preLoaderRoute: typeof MediaStationsNameImageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/media/types/$code/image/original': {
-      id: '/media/types/$code/image/original'
-      path: '/original'
-      fullPath: '/media/types/$code/image/original'
-      preLoaderRoute: typeof MediaTypesCodeImageOriginalRouteImport
-      parentRoute: typeof MediaTypesCodeImageRoute
+    '/media/types/$code/image': {
+      id: '/media/types/$code/image'
+      path: '/media/types/$code/image'
+      fullPath: '/media/types/$code/image'
+      preLoaderRoute: typeof MediaTypesCodeImageRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/media/stations/$name/image/original': {
       id: '/media/stations/$name/image/original'
@@ -432,6 +425,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/media/stations/$name/image/original'
       preLoaderRoute: typeof MediaStationsNameImageOriginalRouteImport
       parentRoute: typeof MediaStationsNameImageRoute
+    }
+    '/media/types/$code/image/original': {
+      id: '/media/types/$code/image/original'
+      path: '/original'
+      fullPath: '/media/types/$code/image/original'
+      preLoaderRoute: typeof MediaTypesCodeImageOriginalRouteImport
+      parentRoute: typeof MediaTypesCodeImageRoute
     }
     '/media/incidents/$id/map/original/$version': {
       id: '/media/incidents/$id/map/original/$version'

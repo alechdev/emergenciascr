@@ -22,7 +22,7 @@ export type IncidentTypeCount = {
 export type IncidentsByTypeInput = z.input<typeof incidentsByTypeInputSchema>;
 
 export const getIncidentsByType = createServerFn({ method: "GET" })
-  .inputValidator(incidentsByTypeInputSchema)
+  .validator(incidentsByTypeInputSchema)
   .handler(async ({ data }): Promise<IncidentTypeCount[]> => {
     const endDate = new Date();
     const startDate = new Date(endDate);

@@ -27,7 +27,7 @@ export type StationProfile = {
 };
 
 export const getStationProfile = createServerFn({ method: "GET" })
-  .inputValidator(stationNameInputSchema)
+  .validator(stationNameInputSchema)
   .handler(async ({ data }): Promise<StationProfile | null> => {
     const station = await getStationByName({ name: data.name });
     if (!station) {

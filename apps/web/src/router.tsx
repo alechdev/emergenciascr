@@ -1,6 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, ErrorComponent } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+
+import { isChunkLoadError, reloadOnceForChunkError } from "@/lib/chunk-reload";
 
 import { routeTree } from "./routeTree.gen";
 
@@ -23,7 +25,17 @@ export const getRouter = () => {
     context: { queryClient },
 
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0
+    defaultPreloadStaleTime: 0,
+    defaultErrorComponent: ({ error }) => {
+      if (isChunkLoadError(error)) {
+        const key = error instanceof Error ? error.message : "module-not-found";
+        if (reloadOnceForChunkError(key)) {
+          return null;
+        }
+      }
+
+      return <ErrorComponent error={error} />;
+    }
   });
 
   setupRouterSsrQueryIntegration({

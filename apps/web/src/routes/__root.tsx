@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Header } from "@/features/shared/layout/header";
 import { MobileTabBar } from "@/features/shared/layout/mobile-tab-bar";
+import { registerPreloadErrorHandler } from "@/lib/chunk-reload";
 import { STATIC_OG_IMAGE_URL } from "@/lib/site";
 import { getStoredTheme, storeTheme, ThemeContext, type Theme } from "@/lib/theme";
 
@@ -112,6 +113,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
+    const unregisterPreloadErrorHandler = registerPreloadErrorHandler();
     const updateViewportInlineSize = () => {
       document.documentElement.style.setProperty(
         "--viewport-inline-size",
@@ -123,6 +125,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     window.addEventListener("resize", updateViewportInlineSize);
 
     return () => {
+      unregisterPreloadErrorHandler();
       window.removeEventListener("resize", updateViewportInlineSize);
     };
   }, []);

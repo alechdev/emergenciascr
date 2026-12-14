@@ -18,7 +18,7 @@ export type IncidentTypeListItem = {
 };
 
 export const listIncidentTypes = createServerFn({ method: "GET" })
-  .inputValidator(incidentTypesListInputSchema)
+  .validator(incidentTypesListInputSchema)
   .handler(async (): Promise<IncidentTypeListItem[]> => {
     const types = await db.query.incidentTypes.findMany({
       columns: {

@@ -21,7 +21,7 @@ export type DailyResponseTime = {
 export type DailyResponseTimesInput = z.input<typeof dailyResponseTimesInputSchema>;
 
 export const getDailyResponseTimes = createServerFn({ method: "GET" })
-  .inputValidator(dailyResponseTimesInputSchema)
+  .validator(dailyResponseTimesInputSchema)
   .handler(async ({ data }): Promise<DailyResponseTime[]> => {
     const endDate = new Date();
     const startDate = startOfCostaRicaDay(endDate, -(data.timeRange - 1));

@@ -32,7 +32,7 @@ export type IncidentsCount = {
 };
 
 export const getIncidentsCount = createServerFn({ method: "GET" })
-  .inputValidator(incidentsCountInputSchema)
+  .validator(incidentsCountInputSchema)
   .handler(async ({ data }): Promise<IncidentsCount> => {
     const total = await countIncidents({
       q: data.q,

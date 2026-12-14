@@ -110,7 +110,7 @@ function parseIncidentIdFromSlug(slug: string): number | null {
 }
 
 export const getIncidentPage = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ slug: z.string().trim().min(1) }))
+  .validator(z.object({ slug: z.string().trim().min(1) }))
   .handler(async ({ data }): Promise<IncidentPageData | null> => {
     const incidentId = parseIncidentIdFromSlug(data.slug);
     if (incidentId === null) {

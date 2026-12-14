@@ -28,7 +28,7 @@ export type HighlightedIncidentItem = {
 export type HighlightedIncidentsInput = z.input<typeof highlightedIncidentsInputSchema>;
 
 export const getHighlightedIncidents = createServerFn({ method: "GET" })
-  .inputValidator(highlightedIncidentsInputSchema)
+  .validator(highlightedIncidentsInputSchema)
   .handler(async ({ data }): Promise<HighlightedIncidentItem[]> => {
     const end = new Date();
     const start = new Date();

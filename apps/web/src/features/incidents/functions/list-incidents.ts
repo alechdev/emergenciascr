@@ -70,7 +70,7 @@ function sortToTuple(sort: IncidentsSort): string[] {
 }
 
 export const listIncidents = createServerFn({ method: "GET" })
-  .inputValidator(incidentsListInputSchema)
+  .validator(incidentsListInputSchema)
   .handler(async ({ data }): Promise<IncidentsList> => {
     const { data: incidents } = await getIncidents({
       pageSize: data.pageSize,

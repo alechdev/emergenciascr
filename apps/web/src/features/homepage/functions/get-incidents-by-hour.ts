@@ -25,7 +25,7 @@ export type HourlyIncidents = {
 export type IncidentsByHourInput = z.input<typeof incidentsByHourInputSchema>;
 
 export const getIncidentsByHour = createServerFn({ method: "GET" })
-  .inputValidator(incidentsByHourInputSchema)
+  .validator(incidentsByHourInputSchema)
   .handler(async ({ data }): Promise<HourlyIncidents[]> => {
     const endDate = new Date();
     const startDate = new Date(

@@ -17,7 +17,7 @@ export type StationOverview = {
 };
 
 export const getStationsOverview = createServerFn({ method: "GET" })
-  .inputValidator(stationsOverviewInputSchema)
+  .validator(stationsOverviewInputSchema)
   .handler(async (): Promise<StationOverview> => {
     const overview = await getSystemOverview();
 

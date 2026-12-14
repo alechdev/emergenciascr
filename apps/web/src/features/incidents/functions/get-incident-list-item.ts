@@ -16,7 +16,7 @@ export const incidentListItemInputSchema = z.object({
 });
 
 export const getIncidentListItem = createServerFn({ method: "GET" })
-  .inputValidator(incidentListItemInputSchema)
+  .validator(incidentListItemInputSchema)
   .handler(async ({ data }): Promise<IncidentListItem | null> => {
     const { data: incidents } = await getIncidents({
       ids: [data.id],

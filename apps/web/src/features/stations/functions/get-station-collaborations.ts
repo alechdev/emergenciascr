@@ -29,7 +29,7 @@ export type StationCollaborations = {
 };
 
 export const getStationCollaborations = createServerFn({ method: "GET" })
-  .inputValidator(stationNameInputSchema)
+  .validator(stationNameInputSchema)
   .handler(async ({ data }): Promise<StationCollaborations> => {
     const station = await getStationIdByName({ name: data.name });
     if (!station) {

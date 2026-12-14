@@ -304,43 +304,107 @@ function IncidentesPage() {
       </div>
 
       {/* Desktop floating translucent sidebar panel */}
-      {desktopPanelOpen ? (
-        <aside
-          aria-label="Buscar y filtrar incidentes"
-          className="absolute top-4 bottom-4 left-4 z-20 hidden w-[25rem] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 sm:flex">
-          {selectedIncident ? (
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <SelectedIncidentCard
-                incident={selectedIncident}
-                onClose={handleClosePlaceCard}
-              />
-            </div>
-          ) : (
-            <>
-              <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
-                <div className="flex items-center gap-2">
-                  <IncidentsSearchInput
+      {!isCompactLayout &&
+        (desktopPanelOpen ? (
+          <aside
+            aria-label="Buscar y filtrar incidentes"
+            className="absolute top-4 bottom-4 left-4 z-20 hidden w-[25rem] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.04] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 sm:flex">
+            {selectedIncident ? (
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                <SelectedIncidentCard
+                  incident={selectedIncident}
+                  onClose={handleClosePlaceCard}
+                />
+              </div>
+            ) : (
+              <>
+                <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
+                  <div className="flex items-center gap-2">
+                    <IncidentsSearchInput
+                      stations={stations}
+                      incidentTypes={incidentTypes}
+                      className="min-w-0 flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setDesktopPanelOpen(false)}
+                      aria-label="Ocultar panel de incidentes"
+                      title="Ocultar panel"
+                      className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/70 bg-card bg-linear-to-b from-white/[0.05] to-transparent text-muted-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 hover:text-foreground active:shadow-(--shadow-tactile-pressed)">
+                      <SidebarSimpleIcon className="size-4" />
+                    </button>
+                  </div>
+
+                  <IncidentsQuickChips
                     stations={stations}
                     incidentTypes={incidentTypes}
-                    className="min-w-0 flex-1"
+                    variant="inline"
+                    className="-mx-3.5 px-3.5"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setDesktopPanelOpen(false)}
-                    aria-label="Ocultar panel de incidentes"
-                    title="Ocultar panel"
-                    className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border/70 bg-card bg-linear-to-b from-white/[0.05] to-transparent text-muted-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 hover:text-foreground active:shadow-(--shadow-tactile-pressed)">
-                    <SidebarSimpleIcon className="size-4" />
-                  </button>
+
+                  <IncidentsSummaryBar
+                    count={incidents.length}
+                    totalCount={totalCount}
+                    isPending={isPending}
+                    isFetching={isFetching}
+                  />
                 </div>
 
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                  <IncidentsFeedRows
+                    incidents={incidents}
+                    isPending={isPending}
+                    isError={isError}
+                    onIncidentHoverChange={setHoveredIncidentId}
+                    onSelectIncident={handleSelectIncident}
+                  />
+                </div>
+              </>
+            )}
+          </aside>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setDesktopPanelOpen(true)}
+            className="absolute top-4 left-4 z-20 hidden h-10 cursor-pointer items-center gap-2 rounded-full border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent px-4 text-sm font-medium text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 transition-colors hover:bg-card sm:inline-flex">
+            <SidebarSimpleIcon className="size-4 text-muted-foreground" />
+            <span>Incidentes ({incidents.length})</span>
+          </button>
+        ))}
+
+      {isCompactLayout && (
+        <>
+          {/* Base mobile 3-snap Apple Maps drawer (search & results) */}
+          <MobileBottomSheet
+            snap={mobileSnap}
+            onSnapChange={setMobileSnap}
+            externalDragY={placeDragY}
+            header={
+              <div className="flex flex-col gap-2.5">
+                <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
+                  Incidentes
+                </h1>
+                <IncidentsSearchInput
+                  stations={stations}
+                  incidentTypes={incidentTypes}
+                  showMobileCancel
+                  onFocusInput={() => {
+                    snapBeforeSearchRef.current = mobileSnap;
+                    if (mobileSnap === "peek") {
+                      setMobileSnap("half");
+                    }
+                  }}
+                  onCancelMobile={() => {
+                    setMobileSnap(snapBeforeSearchRef.current);
+                  }}
+                />
                 <IncidentsQuickChips
                   stations={stations}
                   incidentTypes={incidentTypes}
                   variant="inline"
-                  className="-mx-3.5 px-3.5"
+                  useMobileFilterSheet
+                  className="-mx-4 px-4"
                 />
-
                 <IncidentsSummaryBar
                   count={incidents.length}
                   totalCount={totalCount}
@@ -348,106 +412,47 @@ function IncidentesPage() {
                   isFetching={isFetching}
                 />
               </div>
-
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                <IncidentsFeedRows
-                  incidents={incidents}
-                  isPending={isPending}
-                  isError={isError}
-                  onIncidentHoverChange={setHoveredIncidentId}
-                  onSelectIncident={handleSelectIncident}
-                />
-              </div>
-            </>
-          )}
-        </aside>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setDesktopPanelOpen(true)}
-          className="absolute top-4 left-4 z-20 hidden h-10 cursor-pointer items-center gap-2 rounded-full border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent px-4 text-sm font-medium text-foreground shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150 transition-colors hover:bg-card sm:inline-flex">
-          <SidebarSimpleIcon className="size-4 text-muted-foreground" />
-          <span>Incidentes ({incidents.length})</span>
-        </button>
-      )}
-
-      {/* Base mobile 3-snap Apple Maps drawer (search & results) */}
-      <MobileBottomSheet
-        snap={mobileSnap}
-        onSnapChange={setMobileSnap}
-        externalDragY={placeDragY}
-        header={
-          <div className="flex flex-col gap-2.5">
-            <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight text-foreground">
-              Incidentes
-            </h1>
-            <IncidentsSearchInput
-              stations={stations}
-              incidentTypes={incidentTypes}
-              showMobileCancel
-              onFocusInput={() => {
-                snapBeforeSearchRef.current = mobileSnap;
-                if (mobileSnap === "peek") {
-                  setMobileSnap("half");
-                }
-              }}
-              onCancelMobile={() => {
-                setMobileSnap(snapBeforeSearchRef.current);
-              }}
-            />
-            <IncidentsQuickChips
-              stations={stations}
-              incidentTypes={incidentTypes}
-              variant="inline"
-              useMobileFilterSheet
-              className="-mx-4 px-4"
-            />
-            <IncidentsSummaryBar
-              count={incidents.length}
-              totalCount={totalCount}
-              isPending={isPending}
-              isFetching={isFetching}
-            />
-          </div>
-        }>
-        <IncidentsFeedRows
-          incidents={incidents}
-          isPending={isPending}
-          isError={isError}
-          onSelectIncident={handleSelectIncident}
-        />
-      </MobileBottomSheet>
-
-      {/* Stacked Place Card drawer slides up from the bottom once the base drawer settles at half */}
-      <AnimatePresence>
-        {placeDrawerIncident && (
-          <MobileBottomSheet
-            key={placeDrawerIncident.id}
-            snap={mobileSnap}
-            onSnapChange={setMobileSnap}
-            onDragYChange={setPlaceDragY}
-            animateFromBottom
-            ariaLabel={`Detalle de ${placeDrawerIncident.title}`}
-            className="z-40"
-            peekHeightPx={180}
-            autoPeekFromHeader
-            onPeekHeightChange={setPlacePeekHeightPx}
-            header={
-              <SelectedIncidentHeader
-                incident={placeDrawerIncident}
-                onClose={handleClosePlaceCard}
-              />
             }>
-            <SelectedIncidentBody incident={placeDrawerIncident} />
+            <IncidentsFeedRows
+              incidents={incidents}
+              isPending={isPending}
+              isError={isError}
+              onSelectIncident={handleSelectIncident}
+            />
           </MobileBottomSheet>
-        )}
-      </AnimatePresence>
 
-      {/* Soft bottom fade behind the floating MobileTabBar so sheet items don't bleed around its rounded corners */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-45 h-[calc(5.75rem+env(safe-area-inset-bottom))] bg-linear-to-t from-card via-card/95 via-68% to-transparent sm:hidden"
-      />
+          {/* Stacked Place Card drawer slides up from the bottom once the base drawer settles at half */}
+          <AnimatePresence>
+            {placeDrawerIncident && (
+              <MobileBottomSheet
+                key={placeDrawerIncident.id}
+                snap={mobileSnap}
+                onSnapChange={setMobileSnap}
+                onDragYChange={setPlaceDragY}
+                animateFromBottom
+                ariaLabel={`Detalle de ${placeDrawerIncident.title}`}
+                className="z-40"
+                peekHeightPx={180}
+                autoPeekFromHeader
+                onPeekHeightChange={setPlacePeekHeightPx}
+                header={
+                  <SelectedIncidentHeader
+                    incident={placeDrawerIncident}
+                    onClose={handleClosePlaceCard}
+                  />
+                }>
+                <SelectedIncidentBody incident={placeDrawerIncident} />
+              </MobileBottomSheet>
+            )}
+          </AnimatePresence>
+
+          {/* Soft bottom fade behind the floating MobileTabBar so sheet items don't bleed around its rounded corners */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-45 h-[calc(5.75rem+env(safe-area-inset-bottom))] bg-linear-to-t from-card via-card/95 via-68% to-transparent sm:hidden"
+          />
+        </>
+      )}
     </div>
   );
 }

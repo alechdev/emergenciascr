@@ -19,8 +19,14 @@ import {
   validateResolvedCoordinates
 } from "@/geocoding/geo";
 import logger from "@/lib/logger";
-import { geocodeResults, geocodeTokens, geocodeToolCalls } from "@/lib/metrics";
+import {
+  geocodeDecisionChecks,
+  geocodeResults,
+  geocodeTokens,
+  geocodeToolCalls
+} from "@/lib/metrics";
 
+import type { RegeocodeDecisionInput, RegeocodeDecisionResult } from "@/geocoding/decision";
 import type { DailyQuotaLimiter } from "@/geocoding/quota";
 import type { FetchLike } from "@/geocoding/tools";
 import type { GeocodingAgentResult, GeocodingInput } from "@/geocoding/types";
@@ -40,6 +46,7 @@ export interface GeocodeDeps {
   now?: () => Date;
   fetchFn?: FetchLike;
   runAgent?: (params: RunGeocodingAgentParams) => Promise<GeocodingAgentResult>;
+  decisionGate?: (input: RegeocodeDecisionInput) => Promise<RegeocodeDecisionResult>;
   tracer?: Tracer;
   log?: winston.Logger;
 }
@@ -200,7 +207,10 @@ export async function geocodeIncident(
           .select({
             id: incidentGeocodingRuns.id,
             status: incidentGeocodingRuns.status,
-            addressHash: incidentGeocodingRuns.addressHash
+            addressHash: incidentGeocodingRuns.addressHash,
+            input: incidentGeocodingRuns.input,
+            matchedLabel: incidentGeocodingRuns.matchedLabel,
+            precision: incidentGeocodingRuns.precision
           })
           .from(incidentGeocodingRuns)
           .where(eq(incidentGeocodingRuns.incidentId, incidentId))
@@ -214,6 +224,68 @@ export async function geocodeIncident(
         ) {
           span.setAttribute("sync.geocode.status", "skipped");
           return { incidentId, status: "skipped", reason: "already_geocoded" };
+        }
+
+        // On re-runs (a prior non-failed run exists with a different address/details hash),
+        // ask the decision model whether the update actually adds new location info.
+        if (previousRun && previousRun.status !== "failed" && deps.decisionGate) {
+          const prevInput = extractPreviousText(previousRun.input);
+          try {
+            const decision = await deps.decisionGate({
+              previousAddress: prevInput.address,
+              previousImportantDetails: prevInput.importantDetails,
+              previousMatchedLabel: previousRun.matchedLabel,
+              previousPrecision: previousRun.precision,
+              previousStatus: previousRun.status,
+              nextInput: input
+            });
+            geocodeDecisionChecks.add(1, {
+              outcome: decision.shouldRegeocode ? "rerun" : "skip"
+            });
+            if (decision.promptTokens && decision.promptTokens > 0) {
+              geocodeTokens.add(decision.promptTokens, { type: "uncached_input" });
+            }
+            if (!decision.shouldRegeocode) {
+              const reason = `decision_model_skipped (p=${decision.probability.toFixed(3)})`;
+              geocodeResults.add(1, { status: "skipped", source: "none", precision: "none" });
+              await deps.db.insert(incidentGeocodingRuns).values({
+                incidentId,
+                status: "skipped",
+                model: decision.model,
+                addressHash,
+                input,
+                rejectionReason: reason,
+                steps: [],
+                stepCount: 0,
+                photonCalls: 0,
+                googleCalls: 0,
+                offsetCalls: 0,
+                inputTokens: decision.promptTokens,
+                totalTokens: decision.promptTokens,
+                durationMs: decision.durationMs,
+                createdAt: now()
+              });
+              span.setAttributes({
+                "sync.geocode.status": "skipped",
+                "sync.geocode.decision_probability": decision.probability
+              });
+              log.info("re-geocoding skipped by decision model", {
+                incidentId,
+                jobId: job.jobId,
+                model: decision.model,
+                probability: decision.probability,
+                durationMs: decision.durationMs
+              });
+              return { incidentId, status: "skipped", reason };
+            }
+          } catch (error) {
+            geocodeDecisionChecks.add(1, { outcome: "error" });
+            log.warn("re-geocoding decision check failed, proceeding with geocoder", {
+              incidentId,
+              jobId: job.jobId,
+              error
+            });
+          }
         }
 
         let agentResult: GeocodingAgentResult;
@@ -441,6 +513,17 @@ export async function geocodeIncident(
       }
     }
   );
+}
+
+function extractPreviousText(raw: unknown): { address: string; importantDetails: string } {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { address: "", importantDetails: "" };
+  }
+  const obj = raw as Record<string, unknown>;
+  return {
+    address: typeof obj.address === "string" ? obj.address : "",
+    importantDetails: typeof obj.importantDetails === "string" ? obj.importantDetails : ""
+  };
 }
 
 function recordAgentTelemetryMetrics(result: GeocodingAgentResult): void {

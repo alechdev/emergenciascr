@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { tryParseAgentOutput } from "@/geocoding/agent";
+import { shouldRegeocodeWithDecisionModel } from "@/geocoding/decision";
 import {
   applyOffset,
   hashGeocodingInput,
@@ -404,5 +405,87 @@ describe("agent output parsing & scheduling", () => {
       ]
     };
     expect(shouldScheduleGeocoding(addressChanged)).toBe(true);
+  });
+});
+
+describe("re-geocoding decision gate", () => {
+  it("calls /decisions with predicate question and returns skip/rerun based on probability", async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            answers: [{ type: "predicate", probability: 0.012 }],
+            usage: { prompt_tokens: 210 }
+          }),
+          { status: 200 }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            answers: [{ type: "predicate", probability: 0.96 }],
+            usage: { prompt_tokens: 225 }
+          }),
+          { status: 200 }
+        )
+      );
+
+    const skip = await shouldRegeocodeWithDecisionModel({
+      baseURL: "https://gw.example.com/v1/",
+      apiKey: "sk-test",
+      model: "openrouter/microsoft/microsoft-decision-1.1",
+      input: {
+        previousAddress: "De la escuela 200m sur",
+        previousImportantDetails: "Serpiente",
+        previousMatchedLabel: "Escuela Central",
+        previousPrecision: "landmark",
+        previousStatus: "applied",
+        nextInput: {
+          address: "De la escuela 200m sur",
+          importantDetails: "Serpiente en el patio"
+        }
+      },
+      fetchFn
+    });
+
+    expect(skip.shouldRegeocode).toBe(false);
+    expect(skip.probability).toBeCloseTo(0.012);
+    expect(skip.promptTokens).toBe(210);
+
+    const [url, init] = fetchFn.mock.calls[0]!;
+    expect(String(url)).toBe("https://gw.example.com/v1/decisions");
+    const headers = init?.headers as Record<string, string>;
+    expect(headers.Authorization).toBe("Bearer sk-test");
+    expect(headers["User-Agent"]).toBe(GEOCODING_USER_AGENT);
+    const body = JSON.parse(String(init?.body)) as {
+      model: string;
+      input: string;
+      questions: Array<{ type: string }>;
+    };
+    expect(body.model).toBe("openrouter/microsoft/microsoft-decision-1.1");
+    expect(body.questions[0]?.type).toBe("predicate");
+
+    const rerun = await shouldRegeocodeWithDecisionModel({
+      baseURL: "https://gw.example.com/v1",
+      apiKey: "sk-test",
+      model: "openrouter/microsoft/microsoft-decision-1.1",
+      input: {
+        previousAddress: "Guácimo centro",
+        previousImportantDetails: "Incendio",
+        previousMatchedLabel: "Guácimo",
+        previousPrecision: "area",
+        previousStatus: "applied",
+        nextInput: {
+          address: "Guácimo centro",
+          importantDetails: "Incendio frente a Ferretería El Lagar"
+        }
+      },
+      fetchFn
+    });
+
+    expect(rerun.shouldRegeocode).toBe(true);
+    expect(rerun.probability).toBeCloseTo(0.96);
+    expect(rerun.promptTokens).toBe(225);
   });
 });

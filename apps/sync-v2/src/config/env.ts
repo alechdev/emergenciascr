@@ -25,6 +25,7 @@ const EnvSchema = z.object({
   OPENAI_MODEL: optional(z.string().min(1)).transform(
     (value) => value ?? "deepseek-v4.1-flash-1214"
   ),
+  OPENAI_DECISION_MODEL: optional(z.string().min(1)),
   PHOTON_BASE_URL: optional(z.url()).transform(
     (value) => value ?? "https://photon.emergenciascr.com"
   ),

@@ -57,6 +57,10 @@ export const geocodeTokens = meter.createCounter("sync.geocode.tokens", {
   description: "Geocoding LLM tokens by type (uncached_input, cached_input, output)"
 });
 
+export const geocodeDecisionChecks = meter.createCounter("sync.geocode.decisions", {
+  description: "Re-geocoding decision model checks by outcome (rerun, skip, error)"
+});
+
 /**
  * Reports tracked incidents per phase (from `incident_sync_state`) on every metric
  * collection. Call the returned function before closing the database.

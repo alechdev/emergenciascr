@@ -6,6 +6,7 @@ import { referenceResolver } from "@/config/pipeline";
 import { closeRedis, redis } from "@/config/redis";
 import { lastSigaeSuccessAt, sigae } from "@/config/sigae";
 import { createOpenAIModel } from "@/geocoding/agent";
+import { shouldRegeocodeWithDecisionModel } from "@/geocoding/decision";
 import { createRedisDailyQuotaLimiter } from "@/geocoding/quota";
 import { type HealthServer, startHealthServer } from "@/lib/health";
 import { removeFinishedJob, removeLegacyQueues } from "@/lib/jobs";
@@ -129,6 +130,18 @@ async function main(): Promise<void> {
       limit: env.GOOGLE_MAPS_DAILY_LIMIT,
       now
     });
+    const decisionModel = env.OPENAI_DECISION_MODEL;
+    const baseURL = env.OPENAI_BASE_URL;
+    const apiKey = env.OPENAI_API_KEY;
+    const decisionGate = decisionModel
+      ? (decisionInput: Parameters<typeof shouldRegeocodeWithDecisionModel>[0]["input"]) =>
+          shouldRegeocodeWithDecisionModel({
+            baseURL,
+            apiKey,
+            model: decisionModel,
+            input: decisionInput
+          })
+      : undefined;
     workers.push(
       createIncidentGeocodeWorker({
         db,
@@ -137,11 +150,13 @@ async function main(): Promise<void> {
         photonBaseUrl: env.PHOTON_BASE_URL,
         googleMapsApiKey: env.GOOGLE_MAPS_API_KEY,
         googleQuota,
+        decisionGate,
         now
       })
     );
     logger.info("agentic geocoding enabled", {
       model: env.OPENAI_MODEL,
+      decisionModel: decisionModel ?? null,
       photonBaseUrl: env.PHOTON_BASE_URL,
       googleFallbackEnabled: Boolean(env.GOOGLE_MAPS_API_KEY),
       googleDailyLimit: env.GOOGLE_MAPS_DAILY_LIMIT

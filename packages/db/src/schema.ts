@@ -142,6 +142,14 @@ export const incidentTypes = pgTable("incident_types", {
 export const CLOSED_AT_SOURCES = ["observed", "estimated"] as const;
 export type ClosedAtSource = (typeof CLOSED_AT_SOURCES)[number];
 
+/** Where the stored `latitude`/`longitude` came from. `NULL` on legacy rows before this column. */
+export const COORDINATES_SOURCES = ["sigae", "photon", "google"] as const;
+export type CoordinatesSource = (typeof COORDINATES_SOURCES)[number];
+
+/** Granularity of the stored coordinates. */
+export const COORDINATES_PRECISIONS = ["exact", "landmark", "street", "area"] as const;
+export type CoordinatesPrecision = (typeof COORDINATES_PRECISIONS)[number];
+
 export const incidents = pgTable(
   "incidents",
   {
@@ -157,6 +165,10 @@ export const incidents = pgTable(
     importantDetails: text().notNull(),
     latitude: numeric().notNull(),
     longitude: numeric().notNull(),
+    /** Where `latitude`/`longitude` came from (`sigae` vs. geocoded `photon`/`google`). */
+    coordinatesSource: text({ enum: COORDINATES_SOURCES }),
+    /** Granularity of `latitude`/`longitude` (`exact` for SIGAE, or geocoder precision). */
+    coordinatesPrecision: text({ enum: COORDINATES_PRECISIONS }),
     /** SIGAE sends the coordinates as unknown: `latitude`/`longitude` are the last known ones. */
     coordinatesClearedUpstream: boolean().notNull().default(false),
     provinceId: integer().references(() => provinces.id),
@@ -286,6 +298,63 @@ export const syncAnomalies = pgTable(
 
 export const INCIDENT_SYNC_PHASES = ["active", "settling", "done", "deleted", "failed"] as const;
 export type IncidentSyncPhase = (typeof INCIDENT_SYNC_PHASES)[number];
+
+export const GEOCODING_RUN_STATUSES = [
+  "applied",
+  "rejected",
+  "fallback",
+  "skipped",
+  "failed"
+] as const;
+export type GeocodingRunStatus = (typeof GEOCODING_RUN_STATUSES)[number];
+
+export const GEOCODING_SOURCES = ["photon", "google", "station"] as const;
+export type GeocodingSource = (typeof GEOCODING_SOURCES)[number];
+
+export const GEOCODING_PRECISIONS = ["landmark", "street", "area", "station"] as const;
+export type GeocodingPrecision = (typeof GEOCODING_PRECISIONS)[number];
+
+/**
+ * Audit log of every agentic geocoding attempt for an incident, including the full AI SDK
+ * tool-calling step trace so real-world runs can be inspected and improved. `incidentId` is
+ * not a foreign key so history outlives deleted incidents.
+ */
+export const incidentGeocodingRuns = pgTable(
+  "incident_geocoding_runs",
+  {
+    id: bigserial({ mode: "number" }).primaryKey(),
+    incidentId: integer().notNull(),
+    status: text({ enum: GEOCODING_RUN_STATUSES }).notNull(),
+    model: text().notNull(),
+    addressHash: text().notNull(),
+    input: jsonb().notNull(),
+    latitude: numeric(),
+    longitude: numeric(),
+    source: text({ enum: GEOCODING_SOURCES }),
+    precision: text({ enum: GEOCODING_PRECISIONS }),
+    matchedLabel: text(),
+    reasoning: text(),
+    rejectionReason: text(),
+    error: text(),
+    steps: jsonb().notNull().default([]),
+    stepCount: integer().notNull().default(0),
+    photonCalls: integer().notNull().default(0),
+    googleCalls: integer().notNull().default(0),
+    offsetCalls: integer().notNull().default(0),
+    inputTokens: integer(),
+    outputTokens: integer(),
+    totalTokens: integer(),
+    durationMs: integer().notNull(),
+    createdAt: timestamptz().notNull().defaultNow()
+  },
+  (table) => [
+    index("incident_geocoding_runs_incident_created_idx").on(
+      table.incidentId,
+      table.createdAt.desc()
+    ),
+    index("incident_geocoding_runs_status_created_idx").on(table.status, table.createdAt.desc())
+  ]
+);
 
 /**
  * One row per tracked incident: the source of truth for scheduling, so the queues can be
@@ -440,4 +509,6 @@ export type SyncAnomaly = typeof syncAnomalies.$inferSelect;
 export type SyncAnomalyInsert = typeof syncAnomalies.$inferInsert;
 export type IncidentSyncState = typeof incidentSyncState.$inferSelect;
 export type IncidentSyncStateInsert = typeof incidentSyncState.$inferInsert;
+export type IncidentGeocodingRun = typeof incidentGeocodingRuns.$inferSelect;
+export type IncidentGeocodingRunInsert = typeof incidentGeocodingRuns.$inferInsert;
 export type VehicleStationHistory = typeof vehicleStationHistory.$inferSelect;

@@ -49,6 +49,8 @@ export async function loadIncidentState(
     responsibleStation: row.responsibleStation,
     latitude: row.latitude,
     longitude: row.longitude,
+    coordinatesSource: row.coordinatesSource,
+    coordinatesPrecision: row.coordinatesPrecision,
     coordinatesClearedUpstream: row.coordinatesClearedUpstream,
     isOpen: row.isOpen,
     controlledAt: row.controlledAt,

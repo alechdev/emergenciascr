@@ -30,6 +30,8 @@ export const INCIDENT_FIELDS = [
   "responsibleStation",
   "latitude",
   "longitude",
+  "coordinatesSource",
+  "coordinatesPrecision",
   "coordinatesClearedUpstream",
   "isOpen",
   "controlledAt",

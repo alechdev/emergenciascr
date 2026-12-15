@@ -152,6 +152,7 @@ export const getIncidentPage = createServerFn({ method: "GET" })
       incidentId: incident.id,
       latitude: incident.latitude,
       longitude: incident.longitude,
+      coordinatesSource: incident.coordinatesSource,
       fallbackLatitude: fallbackCoordinates?.latitude,
       fallbackLongitude: fallbackCoordinates?.longitude
     });

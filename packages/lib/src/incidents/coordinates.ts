@@ -3,6 +3,12 @@ const TEMP_COORDINATE_RING_SPACING_METERS = 35;
 const TEMP_COORDINATE_RING_COUNT = 1;
 const GOLDEN_ANGLE_DEGREES = 137.50776405003785;
 
+export type CoordinatesSource = "sigae" | "photon" | "google";
+
+function isEstimatedCoordinatesSource(source: string | null | undefined): boolean {
+  return source === "photon" || source === "google";
+}
+
 function isValidCoordinates(latitude: number | null, longitude: number | null): boolean {
   if (latitude === null || longitude === null) return false;
   if (latitude === 0 || longitude === 0) return false;
@@ -60,12 +66,14 @@ function resolveIncidentCoordinates({
   incidentId,
   latitude,
   longitude,
+  coordinatesSource,
   fallbackLatitude,
   fallbackLongitude
 }: {
   incidentId: number;
   latitude: number | string | null | undefined;
   longitude: number | string | null | undefined;
+  coordinatesSource?: CoordinatesSource | null;
   fallbackLatitude: number | string | null | undefined;
   fallbackLongitude: number | string | null | undefined;
 }): {
@@ -85,7 +93,7 @@ function resolveIncidentCoordinates({
     return {
       latitude: parsedLatitude,
       longitude: parsedLongitude,
-      isTemporaryCoordinates: false,
+      isTemporaryCoordinates: isEstimatedCoordinatesSource(coordinatesSource),
       hasStoredCoordinates: true
     };
   }
@@ -120,4 +128,9 @@ function resolveIncidentCoordinates({
   };
 }
 
-export { getFirstValidCoordinatePair, resolveIncidentCoordinates, toCoordinateNumber };
+export {
+  getFirstValidCoordinatePair,
+  isEstimatedCoordinatesSource,
+  resolveIncidentCoordinates,
+  toCoordinateNumber
+};

@@ -21,6 +21,12 @@ export const SIGAE_INCIDENT_ENDPOINTS = [
 export type SigaeIncidentEndpoint = (typeof SIGAE_INCIDENT_ENDPOINTS)[number];
 
 export type ClosedAtSource = "observed" | "estimated";
+export type CoordinatesSource = "sigae" | "photon" | "google";
+export type CoordinatesPrecision = "exact" | "landmark" | "street" | "area";
+
+export function isEstimatedCoordinatesSource(source: CoordinatesSource | null): boolean {
+  return source === "photon" || source === "google";
+}
 
 /** An `incidents` row as the sync writes it. `modifiedAt` is set by the writer. */
 export interface IncidentRow {
@@ -40,6 +46,10 @@ export interface IncidentRow {
   /** `"0"` when unknown; the web relies on it. */
   latitude: string;
   longitude: string;
+  /** Where `latitude`/`longitude` came from (`sigae` vs. geocoded `photon`/`google`). */
+  coordinatesSource: CoordinatesSource | null;
+  /** Granularity of `latitude`/`longitude` (`exact` for SIGAE, or geocoder precision). */
+  coordinatesPrecision: CoordinatesPrecision | null;
   /** SIGAE sends the coordinates as unknown and the stored ones are kept (spec section 6.3). */
   coordinatesClearedUpstream: boolean;
   isOpen: boolean;

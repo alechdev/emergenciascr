@@ -50,6 +50,13 @@
       "when": 1796827133278,
       "tag": "20261209143853_add_hot_path_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797236527167,
+      "tag": "20261214082207_agentic-geocoding",
+      "breakpoints": true
     }
   ]
 }

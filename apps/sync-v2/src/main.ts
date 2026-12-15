@@ -5,6 +5,8 @@ import env from "@/config/env";
 import { referenceResolver } from "@/config/pipeline";
 import { closeRedis, redis } from "@/config/redis";
 import { lastSigaeSuccessAt, sigae } from "@/config/sigae";
+import { createOpenAIModel } from "@/geocoding/agent";
+import { createRedisDailyQuotaLimiter } from "@/geocoding/quota";
 import { type HealthServer, startHealthServer } from "@/lib/health";
 import { removeFinishedJob, removeLegacyQueues } from "@/lib/jobs";
 import logger from "@/lib/logger";
@@ -15,10 +17,12 @@ import {
   GAP_FILL_JOB_NAME,
   incidentDiscoveryQueue
 } from "@/queues/incidentDiscovery.queue";
+import { createGeocodeScheduler } from "@/queues/incidentGeocode.queue";
 import { createPollScheduler } from "@/queues/incidentPoll.queue";
 import { allQueues } from "@/queues/index";
 import { referenceQueue } from "@/queues/reference.queue";
 import { createIncidentDiscoveryWorker } from "@/workers/incidentDiscovery.worker";
+import { createIncidentGeocodeWorker } from "@/workers/incidentGeocode.worker";
 import { createIncidentPollWorker } from "@/workers/incidentPoll.worker";
 import { createReferenceWorker } from "@/workers/reference.worker";
 import { createStationsWorker } from "@/workers/stations.worker";
@@ -97,14 +101,54 @@ async function main(): Promise<void> {
   if (shutdownController.signal.aborted) return;
 
   const now = () => new Date();
+  const geocodingEnabled = Boolean(env.OPENAI_BASE_URL && env.OPENAI_API_KEY);
+  const geocodeScheduler = geocodingEnabled ? createGeocodeScheduler() : undefined;
+
   const reference = createReferenceWorker({ signal: shutdownController.signal });
   workers.push(
     reference.worker,
     createStationsWorker(),
     createVehiclesWorker(),
     createIncidentDiscoveryWorker({ db, sigae, scheduler: createPollScheduler(), now }),
-    createIncidentPollWorker({ db, sigae, references: referenceResolver, now })
+    createIncidentPollWorker({
+      db,
+      sigae,
+      references: referenceResolver,
+      geocodeScheduler,
+      now
+    })
   );
+
+  if (geocodingEnabled && env.OPENAI_BASE_URL && env.OPENAI_API_KEY) {
+    const model = createOpenAIModel({
+      baseURL: env.OPENAI_BASE_URL,
+      apiKey: env.OPENAI_API_KEY,
+      model: env.OPENAI_MODEL
+    });
+    const googleQuota = createRedisDailyQuotaLimiter(redis, {
+      limit: env.GOOGLE_MAPS_DAILY_LIMIT,
+      now
+    });
+    workers.push(
+      createIncidentGeocodeWorker({
+        db,
+        model,
+        modelName: env.OPENAI_MODEL,
+        photonBaseUrl: env.PHOTON_BASE_URL,
+        googleMapsApiKey: env.GOOGLE_MAPS_API_KEY,
+        googleQuota,
+        now
+      })
+    );
+    logger.info("agentic geocoding enabled", {
+      model: env.OPENAI_MODEL,
+      photonBaseUrl: env.PHOTON_BASE_URL,
+      googleFallbackEnabled: Boolean(env.GOOGLE_MAPS_API_KEY),
+      googleDailyLimit: env.GOOGLE_MAPS_DAILY_LIMIT
+    });
+  } else {
+    logger.info("agentic geocoding is off: OPENAI_BASE_URL or OPENAI_API_KEY is not set");
+  }
   queueEvents.push(...reference.queueEvents);
 
   // Reference data runs once at boot, then on the 12h cron. A boot job postponed by the

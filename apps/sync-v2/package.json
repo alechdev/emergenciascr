@@ -1,6 +1,6 @@
 {
   "name": "sync-v2",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "build": "tsdown",
     "start": "bun run --no-install dist/index.mjs",
     "adopt-legacy-open": "bun run --no-install dist/adopt-legacy-open.mjs",
+    "eval:geocoding": "tsx src/eval-geocoding.ts",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:watch": "vitest",
@@ -15,6 +16,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.105",
     "@emergenciascr/db": "workspace:*",
     "@emergenciascr/sigae": "workspace:*",
     "@emergenciascr/sync-domain": "workspace:*",
@@ -24,6 +26,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "^0.205.0",
     "@opentelemetry/sdk-node": "^0.205.0",
     "@opentelemetry/winston-transport": "^0.16.0",
+    "ai": "^7.1.5",
     "bullmq": "^5.56.0",
     "bullmq-otel": "^1.0.1",
     "dotenv": "^16.6.1",

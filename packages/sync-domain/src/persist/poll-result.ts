@@ -48,6 +48,8 @@ const INCIDENT_COLUMNS = [
   "responsibleStation",
   "latitude",
   "longitude",
+  "coordinatesSource",
+  "coordinatesPrecision",
   "coordinatesClearedUpstream",
   "isOpen",
   "controlledAt",

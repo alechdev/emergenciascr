@@ -52,6 +52,7 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     incidentId: incident.id,
     latitude: incident.latitude,
     longitude: incident.longitude,
+    coordinatesSource: incident.coordinatesSource,
     fallbackLatitude: fallbackCoordinates?.latitude,
     fallbackLongitude: fallbackCoordinates?.longitude
   });

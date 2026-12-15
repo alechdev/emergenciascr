@@ -48,6 +48,7 @@ function mapCoordinates(incident: IncidentV1ListItem): IncidentSummary["coordina
     incidentId: incident.id,
     latitude: incident.latitude,
     longitude: incident.longitude,
+    coordinatesSource: incident.coordinatesSource,
     fallbackLatitude: incident.responsibleStation?.latitude,
     fallbackLongitude: incident.responsibleStation?.longitude
   });

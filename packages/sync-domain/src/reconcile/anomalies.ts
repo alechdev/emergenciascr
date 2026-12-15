@@ -1,4 +1,4 @@
-import { toJson } from "../types";
+import { isEstimatedCoordinatesSource, toJson } from "../types";
 import { INCIDENT_FIELDS, STATION_FIELDS, VEHICLE_FIELDS, isMissing, sameValue } from "./diff";
 
 import type { PlaceholderIssue } from "../normalize/dates";
@@ -39,6 +39,8 @@ const INCIDENT_TIME_FIELDS = [
 const DERIVED_INCIDENT_FIELDS: ReadonlySet<string> = new Set([
   "closedAt",
   "closedAtSource",
+  "coordinatesSource",
+  "coordinatesPrecision",
   "coordinatesClearedUpstream"
 ]);
 
@@ -112,22 +114,27 @@ export function detectAnomalies(
         });
       }
     }
-    for (const field of ["latitude", "longitude"] as const) {
-      if (changedAfterSet(field, before[field], incident[field])) {
-        add("VALUE_CHANGED_AFTER_SET", "incident", incident.id, {
-          field,
-          oldValue: before[field],
-          newValue: incident[field]
+    const upgradedFromEstimated =
+      isEstimatedCoordinatesSource(before.coordinatesSource) &&
+      !isEstimatedCoordinatesSource(incident.coordinatesSource);
+    if (!upgradedFromEstimated) {
+      for (const field of ["latitude", "longitude"] as const) {
+        if (changedAfterSet(field, before[field], incident[field])) {
+          add("VALUE_CHANGED_AFTER_SET", "incident", incident.id, {
+            field,
+            oldValue: before[field],
+            newValue: incident[field]
+          });
+        }
+      }
+      const distanceKm = coordinatesDistanceKm(before, incident);
+      if (distanceKm !== null && distanceKm > COORDINATES_MOVED_THRESHOLD_KM) {
+        add("COORDINATES_MOVED", "incident", incident.id, {
+          from: { latitude: before.latitude, longitude: before.longitude },
+          to: { latitude: incident.latitude, longitude: incident.longitude },
+          distanceKm: Math.round(distanceKm * 1000) / 1000
         });
       }
-    }
-    const distanceKm = coordinatesDistanceKm(before, incident);
-    if (distanceKm !== null && distanceKm > COORDINATES_MOVED_THRESHOLD_KM) {
-      add("COORDINATES_MOVED", "incident", incident.id, {
-        from: { latitude: before.latitude, longitude: before.longitude },
-        to: { latitude: incident.latitude, longitude: incident.longitude },
-        distanceKm: Math.round(distanceKm * 1000) / 1000
-      });
     }
 
     const nextVehicles = new Map(next.vehicles.map((row) => [row.id, row]));
@@ -223,7 +230,11 @@ export function detectAnomalies(
         });
       }
     }
-    if (isMissing("latitude", incident.latitude) || isMissing("longitude", incident.longitude)) {
+    if (
+      isMissing("latitude", incident.latitude) ||
+      isMissing("longitude", incident.longitude) ||
+      isEstimatedCoordinatesSource(incident.coordinatesSource)
+    ) {
       add("COORDINATES_MISSING", "incident", incident.id);
     }
   }

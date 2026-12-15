@@ -203,7 +203,9 @@ describe("known locations SIGAE clears (spec 6.3)", () => {
       "cantonId:set",
       "districtId:set",
       "latitude:set",
-      "longitude:set"
+      "longitude:set",
+      "coordinatesSource:set",
+      "coordinatesPrecision:set"
     ]);
     expect(filled.anomalies).toEqual([]);
   });
@@ -265,7 +267,62 @@ describe("keepKnownLocation", () => {
       ...next,
       latitude: "9.9",
       longitude: "-84.1",
+      coordinatesSource: "sigae",
+      coordinatesPrecision: "exact",
       coordinatesClearedUpstream: true
     });
+  });
+
+  it("keeps estimated geocoded coordinates while SIGAE sends 0,0 without flagging cleared upstream", () => {
+    const base = incidentState(noCoordinates);
+    const estimated = {
+      ...base,
+      incident: {
+        ...base.incident,
+        latitude: "9.9351",
+        longitude: "-84.0872",
+        coordinatesSource: "photon" as const,
+        coordinatesPrecision: "landmark" as const
+      }
+    };
+    const result = run(noCoordinates, estimated);
+    expect(result.next?.incident).toMatchObject({
+      latitude: "9.9351",
+      longitude: "-84.0872",
+      coordinatesSource: "photon",
+      coordinatesPrecision: "landmark",
+      coordinatesClearedUpstream: false
+    });
+    expect(result.changes).toEqual([]);
+    expect(result.anomalies).toEqual([]);
+  });
+
+  it("overwrites estimated coordinates when SIGAE provides real ones without movement anomalies", () => {
+    const base = incidentState(noCoordinates);
+    const estimated = {
+      ...base,
+      incident: {
+        ...base.incident,
+        latitude: "9.9351",
+        longitude: "-84.0872",
+        coordinatesSource: "google" as const,
+        coordinatesPrecision: "landmark" as const
+      }
+    };
+    const result = run({}, estimated);
+    expect(result.next?.incident).toMatchObject({
+      latitude: "9.9",
+      longitude: "-84.1",
+      coordinatesSource: "sigae",
+      coordinatesPrecision: "exact",
+      coordinatesClearedUpstream: false
+    });
+    expect(fields(result.changes)).toEqual([
+      "latitude:changed",
+      "longitude:changed",
+      "coordinatesSource:changed",
+      "coordinatesPrecision:changed"
+    ]);
+    expect(result.anomalies).toEqual([]);
   });
 });

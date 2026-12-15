@@ -1,4 +1,4 @@
-import { toJson } from "../types";
+import { isEstimatedCoordinatesSource, toJson } from "../types";
 import { isMissing } from "./diff";
 
 import type { NormalizedIncident } from "../normalize/incident";
@@ -34,7 +34,10 @@ export interface KnownLocationDecision {
 
 type Location = Pick<
   IncidentRow,
-  (typeof COORDINATE_FIELDS)[number] | (typeof GEOGRAPHY_FIELDS)[number]
+  | (typeof COORDINATE_FIELDS)[number]
+  | (typeof GEOGRAPHY_FIELDS)[number]
+  | "coordinatesSource"
+  | "coordinatesPrecision"
 >;
 
 /**
@@ -62,10 +65,14 @@ export function keepKnownLocation(
     COORDINATE_FIELDS.every((field) => known(stored, field)) &&
     COORDINATE_FIELDS.some((field) => !known(next, field))
   ) {
-    kept.push(keptLocation("coordinates", COORDINATE_FIELDS, stored, next));
     incident.latitude = stored.latitude;
     incident.longitude = stored.longitude;
-    incident.coordinatesClearedUpstream = true;
+    incident.coordinatesSource = stored.coordinatesSource;
+    incident.coordinatesPrecision = stored.coordinatesPrecision;
+    if (!isEstimatedCoordinatesSource(stored.coordinatesSource)) {
+      kept.push(keptLocation("coordinates", COORDINATE_FIELDS, stored, next));
+      incident.coordinatesClearedUpstream = true;
+    }
   }
 
   if (

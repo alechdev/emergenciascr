@@ -55,6 +55,22 @@ describe("diffIncidentState", () => {
         newValue: "-84.1"
       },
       {
+        entity: "incident",
+        entityId: 1900001,
+        field: "coordinatesSource",
+        kind: "set",
+        oldValue: null,
+        newValue: "sigae"
+      },
+      {
+        entity: "incident",
+        entityId: 1900001,
+        field: "coordinatesPrecision",
+        kind: "set",
+        oldValue: null,
+        newValue: "exact"
+      },
+      {
         entity: "dispatched_vehicle",
         entityId: 5200101,
         field: "dispatchedTime",

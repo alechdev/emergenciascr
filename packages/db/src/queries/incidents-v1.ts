@@ -2,6 +2,7 @@ import { type Database, db } from "@emergenciascr/db/index";
 import {
   cantons,
   type ClosedAtSource,
+  type CoordinatesSource,
   dispatchedStations,
   dispatchedVehicles,
   districts,
@@ -80,6 +81,7 @@ export type IncidentV1ListItem = {
   importantDetails: string;
   latitude: number;
   longitude: number;
+  coordinatesSource?: CoordinatesSource | null;
   coordinatesClearedUpstream: boolean;
   provinceName: string | null;
   cantonName: string | null;
@@ -146,6 +148,7 @@ type IncidentV1BaseRow = {
   importantDetails: string;
   latitude: number;
   longitude: number;
+  coordinatesSource?: CoordinatesSource | null;
   coordinatesClearedUpstream: boolean;
   provinceName: string | null;
   cantonName: string | null;
@@ -186,6 +189,7 @@ const incidentV1Selection = {
   importantDetails: incidents.importantDetails,
   latitude: sql<number>`${incidents.latitude}::double precision`.as("incident_latitude"),
   longitude: sql<number>`${incidents.longitude}::double precision`.as("incident_longitude"),
+  coordinatesSource: incidents.coordinatesSource,
   coordinatesClearedUpstream: incidents.coordinatesClearedUpstream,
   provinceName: provinces.name,
   cantonName: cantons.name,
@@ -464,6 +468,7 @@ function toListItem(
     importantDetails: row.importantDetails,
     latitude: row.latitude,
     longitude: row.longitude,
+    coordinatesSource: row.coordinatesSource,
     coordinatesClearedUpstream: row.coordinatesClearedUpstream,
     provinceName: row.provinceName,
     cantonName: row.cantonName,

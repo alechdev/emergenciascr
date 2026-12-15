@@ -34,6 +34,10 @@ export function normalizeIncident(
     throw new Error(`Incident ${incidentId}: report has no incident time`);
   }
 
+  const latitude = coordinate(details.latitud);
+  const longitude = coordinate(details.longitud);
+  const hasSigaeCoords = latitude !== "0" && longitude !== "0";
+
   return {
     id: incidentId,
     EEConsecutive: report.Consecutivo,
@@ -50,8 +54,10 @@ export function normalizeIncident(
       details.codigo_tipo_incidente_despacho_esp
     ),
     responsibleStation: responsibleStation(stations),
-    latitude: coordinate(details.latitud),
-    longitude: coordinate(details.longitud),
+    latitude,
+    longitude,
+    coordinatesSource: hasSigaeCoords ? "sigae" : null,
+    coordinatesPrecision: hasSigaeCoords ? "exact" : null,
     coordinatesClearedUpstream: false,
     isOpen: report.Estado_Abierto === "true",
     controlledAt: normalizeDate(report.Hora_Controlado, "controlledAt", "Hora_Controlado", source),

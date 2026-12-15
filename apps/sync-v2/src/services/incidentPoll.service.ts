@@ -10,10 +10,13 @@ import logger from "@/lib/logger";
 import { anomaliesDetected, changesDetected, pollLag, pollResults } from "@/lib/metrics";
 import { pollSummary } from "@/lib/poll-summary";
 import { pollLagSeconds } from "@/lib/schedule";
+import { shouldScheduleGeocoding } from "@/services/incidentGeocode.service";
 
+import type { GeocodeScheduler } from "@/queues/incidentGeocode.queue";
 import type winston from "winston";
 
 export type PollDeps = Omit<SyncIncidentDeps, "span"> & {
+  geocodeScheduler?: GeocodeScheduler;
   tracer?: Tracer;
   log?: winston.Logger;
 };
@@ -71,6 +74,22 @@ export async function pollIncident(
           durationMs: performance.now() - startedAt
         });
         log[summary.level](summary.message, summary.fields);
+
+        if (deps.geocodeScheduler && shouldScheduleGeocoding(outcome)) {
+          try {
+            const enqueued = await deps.geocodeScheduler.schedule(incidentId);
+            if (enqueued) {
+              log.debug("enqueued incident geocoding job", { incidentId, jobId: job.jobId });
+            }
+          } catch (error) {
+            log.warn("failed to enqueue incident geocoding job", {
+              incidentId,
+              jobId: job.jobId,
+              error
+            });
+          }
+        }
+
         return outcome;
       } catch (error) {
         recordError(span, error);

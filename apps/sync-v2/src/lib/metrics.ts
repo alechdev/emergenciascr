@@ -45,6 +45,18 @@ export const anomaliesDetected = meter.createCounter("sync.anomalies", {
   description: "Anomalies recorded, by code"
 });
 
+export const geocodeResults = meter.createCounter("sync.geocode.results", {
+  description: "Geocoding runs by status, source and precision"
+});
+
+export const geocodeToolCalls = meter.createCounter("sync.geocode.tool_calls", {
+  description: "Geocoding tool invocations by tool (photon, google, offset)"
+});
+
+export const geocodeTokens = meter.createCounter("sync.geocode.tokens", {
+  description: "Geocoding LLM tokens by type (uncached_input, cached_input, output)"
+});
+
 /**
  * Reports tracked incidents per phase (from `incident_sync_state`) on every metric
  * collection. Call the returned function before closing the database.

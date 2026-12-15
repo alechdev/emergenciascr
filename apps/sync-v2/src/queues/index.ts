@@ -1,4 +1,5 @@
 import { incidentDiscoveryQueue } from "@/queues/incidentDiscovery.queue";
+import { incidentGeocodeQueue } from "@/queues/incidentGeocode.queue";
 import { incidentPollQueue } from "@/queues/incidentPoll.queue";
 import { referenceQueue } from "@/queues/reference.queue";
 import { stationsQueue } from "@/queues/stations.queue";
@@ -11,5 +12,6 @@ export const allQueues: readonly Queue[] = [
   stationsQueue,
   vehiclesQueue,
   incidentDiscoveryQueue,
-  incidentPollQueue
+  incidentPollQueue,
+  incidentGeocodeQueue
 ];

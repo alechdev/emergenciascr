@@ -324,7 +324,7 @@ export const legacyIncidentsRoutes = [
         fallbackLongitude: fallbackCoordinates?.longitude
       });
       const ttlSeconds =
-        incident.isOpen || incident.coordinatesClearedUpstream
+        incident.isOpen || incident.coordinatesClearedUpstream || coordinates.isTemporaryCoordinates
           ? ONE_MINUTE_SECONDS
           : THREE_HOURS_SECONDS;
 

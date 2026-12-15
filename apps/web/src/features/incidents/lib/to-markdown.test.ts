@@ -21,6 +21,7 @@ function page(currentYear: number): IncidentPageData {
       modifiedAt: null,
       latitude: 0,
       longitude: 0,
+      isTemporaryCoordinates: false,
       districtName: null,
       cantonName: null,
       provinceName: null,

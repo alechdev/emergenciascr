@@ -90,6 +90,7 @@ type IncidentPageIncident = {
   modifiedAt: string | null;
   latitude: number;
   longitude: number;
+  isTemporaryCoordinates: boolean;
   districtName: string | null;
   cantonName: string | null;
   provinceName: string | null;
@@ -227,6 +228,7 @@ export const getIncidentPage = createServerFn({ method: "GET" })
         modifiedAt: toIsoStringOrNull(incident.modifiedAt),
         latitude: coordinates.latitude,
         longitude: coordinates.longitude,
+        isTemporaryCoordinates: coordinates.isTemporaryCoordinates,
         districtName: location.districtName
           ? formatDistrictName(location.districtName, location.cantonName)
           : null,

@@ -135,7 +135,7 @@ function IncidentLeadFigure() {
   // />
   return (
     <figure className="mt-10">
-      <div className="relative aspect-video w-full overflow-hidden bg-muted sm:aspect-[2/1]">
+      <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <img
           src={incident.mapImageUrl}
           alt="Imagen satelital de las coordenadas del incidente"
@@ -145,9 +145,16 @@ function IncidentLeadFigure() {
           fetchPriority="high"
         />
       </div>
-      {incident.address && (
-        <figcaption className="mt-3 text-center text-sm text-balance text-muted-foreground">
-          {incident.address}
+      {(incident.address || incident.isTemporaryCoordinates) && (
+        <figcaption className="mt-3 flex flex-col gap-1 border-b border-border/60 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          {incident.address && (
+            <span className="text-sm text-muted-foreground">{incident.address}</span>
+          )}
+          {incident.isTemporaryCoordinates && (
+            <span className="shrink-0 text-xs text-muted-foreground/75 sm:ml-auto">
+              Ubicación aproximada
+            </span>
+          )}
         </figcaption>
       )}
     </figure>

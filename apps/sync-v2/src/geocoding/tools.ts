@@ -1,3 +1,4 @@
+import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { type ToolSet, tool } from "ai";
 import { z } from "zod";
 
@@ -222,6 +223,7 @@ export function createGeocodingTools(config: GeocodingToolsConfig): {
   tools: ToolSet;
   counters: GeocodingToolCounters;
 } {
+  const tracer = trace.getTracer("sync-v2");
   const maxGoogleCalls = config.maxGoogleCallsPerIncident ?? DEFAULT_MAX_GOOGLE_CALLS_PER_INCIDENT;
   const counters: GeocodingToolCounters = {
     photonCalls: 0,
@@ -240,26 +242,43 @@ export function createGeocodingTools(config: GeocodingToolsConfig): {
         nearLat: z.number().describe("Bias latitude (typically the responsible station latitude)"),
         nearLon: z.number().describe("Bias longitude (typically the responsible station longitude)")
       }),
-      execute: async ({ query, nearLat, nearLon }) => {
-        counters.photonCalls += 1;
-        try {
-          const hits = await searchPhoton({
-            baseUrl: config.photonBaseUrl,
-            query,
-            nearLat,
-            nearLon,
-            stationLatitude: config.stationLatitude,
-            stationLongitude: config.stationLongitude,
-            fetchFn: config.fetchFn
-          });
-          return { hits };
-        } catch (error) {
-          return {
-            hits: [],
-            error: error instanceof Error ? error.message : String(error)
-          };
-        }
-      }
+      execute: async ({ query, nearLat, nearLon }) =>
+        tracer.startActiveSpan(
+          "sync.geocode.tool.photon",
+          {
+            attributes: {
+              "tool.name": "search_photon",
+              "tool.query": query,
+              "tool.near_lat": nearLat,
+              "tool.near_lon": nearLon
+            }
+          },
+          async (span) => {
+            counters.photonCalls += 1;
+            try {
+              const hits = await searchPhoton({
+                baseUrl: config.photonBaseUrl,
+                query,
+                nearLat,
+                nearLon,
+                stationLatitude: config.stationLatitude,
+                stationLongitude: config.stationLongitude,
+                fetchFn: config.fetchFn
+              });
+              span.setAttributes({
+                "tool.hits_count": hits.length,
+                ...(hits[0]?.name ? { "tool.top_hit": hits[0].name } : {})
+              });
+              return { hits };
+            } catch (error) {
+              const message = error instanceof Error ? error.message : String(error);
+              span.setStatus({ code: SpanStatusCode.ERROR, message });
+              return { hits: [], error: message };
+            } finally {
+              span.end();
+            }
+          }
+        )
     }),
 
     search_google_place: tool({
@@ -276,37 +295,59 @@ export function createGeocodingTools(config: GeocodingToolsConfig): {
         nearLat: z.number().describe("Bias latitude"),
         nearLon: z.number().describe("Bias longitude")
       }),
-      execute: async ({ query, nearLat, nearLon }) => {
-        if (counters.googleCalls >= maxGoogleCalls) {
-          return {
-            found: false,
-            disabled: true,
-            reason: `Per-incident Google Places limit reached (${counters.googleCalls}/${maxGoogleCalls}). Use Photon results or fall back to the station.`
-          };
-        }
-        try {
-          const result = await searchGooglePlace({
-            apiKey: config.googleMapsApiKey,
-            query,
-            nearLat,
-            nearLon,
-            stationLatitude: config.stationLatitude,
-            stationLongitude: config.stationLongitude,
-            quota: config.googleQuota,
-            fetchFn: config.fetchFn
-          });
-          if (!result.disabled) {
-            counters.googleCalls += 1;
+      execute: async ({ query, nearLat, nearLon }) =>
+        tracer.startActiveSpan(
+          "sync.geocode.tool.google",
+          {
+            attributes: {
+              "tool.name": "search_google_place",
+              "tool.query": query,
+              "tool.near_lat": nearLat,
+              "tool.near_lon": nearLon
+            }
+          },
+          async (span) => {
+            try {
+              if (counters.googleCalls >= maxGoogleCalls) {
+                const reason = `Per-incident Google Places limit reached (${counters.googleCalls}/${maxGoogleCalls}). Use Photon results or fall back to the station.`;
+                span.setAttributes({ "tool.disabled": true, "tool.reason": reason });
+                return { found: false, disabled: true, reason };
+              }
+              const result = await searchGooglePlace({
+                apiKey: config.googleMapsApiKey,
+                query,
+                nearLat,
+                nearLon,
+                stationLatitude: config.stationLatitude,
+                stationLongitude: config.stationLongitude,
+                quota: config.googleQuota,
+                fetchFn: config.fetchFn
+              });
+              if (!result.disabled) {
+                counters.googleCalls += 1;
+              }
+              span.setAttributes({
+                "tool.found": result.found,
+                "tool.disabled": Boolean(result.disabled),
+                ...(result.formattedAddress
+                  ? { "tool.formatted_address": result.formattedAddress }
+                  : {}),
+                ...(result.distanceFromStationMeters !== undefined
+                  ? { "tool.distance_meters": result.distanceFromStationMeters }
+                  : {}),
+                ...(result.reason ? { "tool.reason": result.reason } : {})
+              });
+              return result;
+            } catch (error) {
+              counters.googleCalls += 1;
+              const message = error instanceof Error ? error.message : String(error);
+              span.setStatus({ code: SpanStatusCode.ERROR, message });
+              return { found: false, error: message };
+            } finally {
+              span.end();
+            }
           }
-          return result;
-        } catch (error) {
-          counters.googleCalls += 1;
-          return {
-            found: false,
-            error: error instanceof Error ? error.message : String(error)
-          };
-        }
-      }
+        )
     }),
 
     apply_offset: tool({
@@ -321,10 +362,25 @@ export function createGeocodingTools(config: GeocodingToolsConfig): {
         northMeters: z.number().describe("Meters north (positive) or south (negative); 0 if none"),
         eastMeters: z.number().describe("Meters east (positive) or west (negative); 0 if none")
       }),
-      execute: async ({ lat, lon, northMeters, eastMeters }) => {
-        counters.offsetCalls += 1;
-        return applyOffset(lat, lon, northMeters, eastMeters);
-      }
+      execute: async ({ lat, lon, northMeters, eastMeters }) =>
+        tracer.startActiveSpan(
+          "sync.geocode.tool.offset",
+          {
+            attributes: {
+              "tool.name": "apply_offset",
+              "tool.north_meters": northMeters,
+              "tool.east_meters": eastMeters
+            }
+          },
+          (span) => {
+            counters.offsetCalls += 1;
+            try {
+              return applyOffset(lat, lon, northMeters, eastMeters);
+            } finally {
+              span.end();
+            }
+          }
+        )
     })
   };
 

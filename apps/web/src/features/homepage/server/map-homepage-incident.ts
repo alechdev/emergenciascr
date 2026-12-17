@@ -104,6 +104,19 @@ export function mapLatestIncident(incident: IncidentRow): LatestIncidentItem {
     incident.incidentType,
     location
   );
+  const fallbackCoordinates = getFirstValidCoordinatePair([
+    {
+      latitude: toCoordinateNumber(incident.responsibleStationLatitude),
+      longitude: toCoordinateNumber(incident.responsibleStationLongitude)
+    }
+  ]);
+  const resolvedCoordinates = resolveIncidentCoordinates({
+    incidentId: incident.id,
+    latitude: incident.latitude,
+    longitude: incident.longitude,
+    fallbackLatitude: fallbackCoordinates?.latitude,
+    fallbackLongitude: fallbackCoordinates?.longitude
+  });
 
   return {
     id: incident.id,
@@ -121,6 +134,9 @@ export function mapLatestIncident(incident: IncidentRow): LatestIncidentItem {
     incidentTimestamp: incident.incidentTimestamp.toISOString(),
     dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
     dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
-    imageUrl: buildIncidentTypeImageUrl(incident)
+    imageUrl: buildIncidentTypeImageUrl(incident),
+    latitude: resolvedCoordinates.latitude,
+    longitude: resolvedCoordinates.longitude,
+    isOpen: incident.isOpen
   };
 }

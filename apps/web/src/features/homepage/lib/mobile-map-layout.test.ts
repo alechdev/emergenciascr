@@ -100,8 +100,8 @@ function assertValidLayout(coords: Array<[number, number]>, label: string) {
 
 describe("mobile-map-layout stress tests", () => {
   it("keeps all 5 perimeter slots mutually non-overlapping and clear of header/CTA corners", () => {
-    const titleRect = { x: 0, y: 0, w: 160, h: 24 };
-    const ctaRect = { x: 0, y: 396, w: 230, h: 50 };
+    const titleRect = { x: 0, y: 0, w: 190, h: 32 };
+    const ctaRect = { x: 0, y: 468, w: 260, h: 56 };
 
     const rectsOverlap = (
       a: { x: number; y: number; w: number; h: number },

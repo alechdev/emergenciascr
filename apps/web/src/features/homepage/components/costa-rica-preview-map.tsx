@@ -229,7 +229,7 @@ export function CostaRicaPreviewMap({
               <path
                 key={`m-${province.name}`}
                 d={province.mobileD}
-                className="fill-[#e3ebda] stroke-emerald-950/10 dark:fill-[#242e24] dark:stroke-emerald-100/10"
+                className="fill-primary/18 stroke-primary/18 dark:fill-primary/22 dark:stroke-primary/20"
                 strokeWidth={0.75}
               />
             ))}
@@ -297,7 +297,7 @@ export function CostaRicaPreviewMap({
                   top: `${(slot.y / MOBILE_H) * 100}%`,
                   width: `${(slot.w / MOBILE_W) * 100}%`
                 }}
-                className="pointer-events-auto absolute z-20 flex flex-col justify-center rounded-xl border border-border/80 bg-card/95 px-2.5 py-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] backdrop-blur-md transition-colors active:border-primary/50 dark:bg-card/90 dark:shadow-[0_4px_12px_rgba(0,0,0,0.32)]">
+                className="pointer-events-auto absolute z-20 flex flex-col justify-center rounded-xl border border-border/80 bg-card bg-linear-to-b from-white/[0.03] to-transparent px-2.5 py-1.5 shadow-(--shadow-tactile-surface) transition-[border-color,box-shadow] not-dark:bg-clip-padding active:border-primary/50 active:shadow-(--shadow-tactile-pressed)">
                 <span className="truncate text-[11px] leading-tight font-semibold tracking-tight text-foreground">
                   {pin.title}
                 </span>
@@ -328,8 +328,8 @@ export function CostaRicaPreviewMap({
                   className={cn(
                     "transition-colors duration-150",
                     isProvinceActive
-                      ? "fill-[#d6e2ca] stroke-emerald-950/35 dark:fill-[#2f3d2f] dark:stroke-emerald-100/35"
-                      : "fill-[#e3ebda] stroke-emerald-950/20 dark:fill-[#242e24] dark:stroke-emerald-100/20"
+                      ? "fill-primary/28 stroke-primary/48 dark:fill-primary/34 dark:stroke-primary/50"
+                      : "fill-primary/18 stroke-primary/32 dark:fill-primary/22 dark:stroke-primary/34"
                   )}
                   strokeWidth={1.15}
                 />
@@ -488,7 +488,7 @@ export function CostaRicaPreviewMap({
               left: `${Math.min(80, Math.max(20, activePing.pctX))}%`,
               top: `${activePing.pctY}%`
             }}
-            className="pointer-events-none absolute z-40 mt-3 max-w-[220px] -translate-x-1/2 rounded-lg border border-border/80 bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-md">
+            className="pointer-events-none absolute z-40 mt-3 max-w-[220px] -translate-x-1/2 rounded-xl border border-border/80 bg-popover bg-linear-to-b from-white/[0.03] to-transparent px-2.5 py-1.5 text-xs text-popover-foreground shadow-(--shadow-tactile) not-dark:bg-clip-padding">
             <p className="truncate font-semibold">{activePing.title}</p>
             {activePing.stationName ? (
               <p className="truncate text-[11px] text-muted-foreground">

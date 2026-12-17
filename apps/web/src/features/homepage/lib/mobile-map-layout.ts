@@ -14,28 +14,28 @@ export type MobileCalloutSlot = {
 };
 
 export const MOBILE_W = 360;
-export const MOBILE_H = 446;
-export const MOBILE_MAP_TOP = 84;
-export const MOBILE_MAP_BOTTOM = 274;
-export const MOBILE_MAP_PAD_X = 22;
+export const MOBILE_H = 524;
+export const MOBILE_MAP_TOP = 92;
+export const MOBILE_MAP_BOTTOM = 344;
+export const MOBILE_MAP_PAD_X = 12;
 export const MOBILE_MIN_PIN_SPACING = 28;
 const SEPARATION_ITERATIONS = 32;
 
-// 5 verified non-overlapping, viewport-safe perimeter callout slots for mobile (360×446).
-// Top slots stay strictly above MOBILE_MAP_TOP (84) and bottom slots stay strictly below
-// MOBILE_MAP_BOTTOM (274), so no pin anywhere in Costa Rica can ever sit inside a callout pill.
-// Leaves (0..160, 0..24) clear for "Últimos despachos" and (0..220, 392..446) clear for the "+N" CTA.
+// 5 verified non-overlapping, viewport-safe perimeter callout slots for mobile (360×524).
+// Top slots stay strictly above MOBILE_MAP_TOP (92) and bottom slots stay strictly below
+// MOBILE_MAP_BOTTOM (344), so no pin anywhere in Costa Rica can ever sit inside a callout pill.
+// Leaves (0..190, 0..32) clear for "Últimos incidentes" and (0..260, 468..524) clear for the bottom CTA.
 export const MOBILE_CALLOUT_SLOTS: ReadonlyArray<MobileCalloutSlot> = [
-  // Top-left (below "Últimos despachos" title)
-  { id: "tl", x: 0, y: 30, w: 152, h: 40, anchorX: 108, anchorY: 70 },
+  // Top-left (cleanly below text-lg "Últimos incidentes" heading)
+  { id: "tl", x: 0, y: 38, w: 152, h: 40, anchorX: 108, anchorY: 78 },
   // Top-right (Caribbean void)
-  { id: "tr", x: 204, y: 18, w: 156, h: 40, anchorX: 236, anchorY: 58 },
+  { id: "tr", x: 204, y: 26, w: 156, h: 40, anchorX: 236, anchorY: 66 },
   // Lower-right (strictly below Osa / Talamanca)
-  { id: "mr", x: 204, y: 282, w: 156, h: 40, anchorX: 232, anchorY: 282 },
+  { id: "mr", x: 204, y: 358, w: 156, h: 40, anchorX: 232, anchorY: 358 },
   // Bottom-center (staggered below lower-left & lower-right, above bottom-left CTA)
-  { id: "bc", x: 104, y: 336, w: 156, h: 40, anchorX: 182, anchorY: 336 },
+  { id: "bc", x: 104, y: 412, w: 156, h: 40, anchorX: 182, anchorY: 412 },
   // Lower-left (Pacific void, strictly below Nicoya & above bottom-left CTA)
-  { id: "bl", x: 0, y: 282, w: 150, h: 40, anchorX: 118, anchorY: 282 }
+  { id: "bl", x: 0, y: 358, w: 150, h: 40, anchorX: 118, anchorY: 358 }
 ];
 
 export function separateOverlappingPoints<T extends Point2D>(
@@ -200,9 +200,18 @@ export function assignMobileCalloutSlots<T extends Point2D>(
   let bestSegments: LeaderSegment[][] | null = null;
   let bestScore = Infinity;
 
-  // Precompute candidate routes per (pin, slot)
+  // Precompute candidate routes per (pin, slot): vertical-first elbows, straight, and horizontal-first fallback
   const candidateRoutes: Array<Array<LeaderSegment[][]>> = activePins.map((pin) =>
-    slots.map((slot) => ELBOW_RATIOS.map((ratio) => buildElbowSegments(pin, slot, ratio)))
+    slots.map((slot) => [
+      ...ELBOW_RATIOS.map((ratio) => buildElbowSegments(pin, slot, ratio)),
+      [
+        [pin, { x: slot.anchorX, y: pin.y }],
+        [
+          { x: slot.anchorX, y: pin.y },
+          { x: slot.anchorX, y: slot.anchorY }
+        ]
+      ]
+    ])
   );
 
   function evaluate() {

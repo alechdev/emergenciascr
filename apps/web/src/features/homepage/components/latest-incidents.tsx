@@ -31,10 +31,10 @@ function FloatingIncidentToast({
       onFocus={() => onHoverChange(incident.id)}
       onBlur={() => onHoverChange(null)}
       className={cn(
-        "group flex items-center gap-2.5 rounded-2xl border px-2.5 py-2 backdrop-blur-md transition-[background-color,border-color,box-shadow,transform] duration-150",
+        "group flex items-center gap-2.5 rounded-2xl border bg-card bg-linear-to-b from-white/[0.03] to-transparent px-2.5 py-2 transition-[background-color,border-color,box-shadow] duration-150 not-dark:bg-clip-padding",
         isActive
-          ? "border-primary/50 bg-card shadow-md"
-          : "border-border/75 bg-card/90 shadow-[0_2px_10px_rgba(0,0,0,0.04)] hover:border-border hover:bg-card hover:shadow-sm dark:bg-card/85 dark:shadow-[0_4px_14px_rgba(0,0,0,0.28)]",
+          ? "border-primary/50 shadow-(--shadow-tactile)"
+          : "border-border/80 shadow-(--shadow-tactile-surface) hover:border-border hover:bg-accent/40 hover:shadow-(--shadow-tactile)",
         className
       )}>
       {incident.imageUrl ? (
@@ -150,7 +150,7 @@ export function LatestIncidents() {
       aria-label="Últimos incidentes y mapa de Costa Rica"
       className="relative flex flex-col lg:-mt-6 lg:block">
       {/* Mobile floating top-left title */}
-      <h2 className="pointer-events-none absolute top-0 left-0 z-20 text-xs font-medium text-muted-foreground lg:hidden">
+      <h2 className="absolute top-0 left-0 z-20 text-lg leading-tight font-semibold tracking-tight text-foreground lg:hidden">
         Últimos incidentes
       </h2>
 
@@ -168,7 +168,7 @@ export function LatestIncidents() {
       {!isLoading && !isError && latestIncidents.length > 0 ? (
         <Link
           to="/incidentes"
-          className="group absolute bottom-0 left-0 z-20 inline-flex items-center gap-3 rounded-2xl border border-border/85 bg-card px-3.5 py-2.5 text-[13px] shadow-[0_4px_14px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-150 active:scale-[0.99] lg:hidden dark:bg-card/95 dark:shadow-[0_6px_18px_rgba(0,0,0,0.38)]">
+          className="group absolute bottom-0 left-0 z-20 inline-flex items-center gap-3 rounded-2xl border border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent px-3.5 py-2.5 text-[13px] shadow-(--shadow-tactile) transition-[background-color,border-color,box-shadow] duration-150 not-dark:bg-clip-padding active:shadow-(--shadow-tactile-pressed) lg:hidden">
           <span className="font-medium text-foreground/85 tabular-nums">{ctaSummaryText}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-primary">
             Ver todos
@@ -178,8 +178,8 @@ export function LatestIncidents() {
       ) : null}
 
       {/* Desktop floating notification-style toast stack in bottom-left */}
-      <div className="relative z-20 hidden w-full flex-col gap-2 lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-0 lg:flex lg:w-[310px]">
-        <h2 className="px-1 text-xs font-medium text-muted-foreground lg:pointer-events-auto">
+      <div className="relative z-20 hidden w-full flex-col gap-2 lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-0 lg:flex lg:w-[360px]">
+        <h2 className="mb-0.5 text-lg leading-tight font-semibold tracking-tight text-foreground lg:pointer-events-auto">
           Últimos incidentes
         </h2>
 
@@ -209,7 +209,7 @@ export function LatestIncidents() {
 
               <Link
                 to="/incidentes"
-                className="group flex items-center justify-between gap-2.5 rounded-2xl border border-border/85 bg-card px-3.5 py-3 text-[13px] shadow-[0_4px_14px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-[border-color,box-shadow] duration-150 hover:border-primary/45 hover:shadow-[0_6px_18px_rgba(0,0,0,0.1)] dark:bg-card/95 dark:shadow-[0_6px_18px_rgba(0,0,0,0.38)]">
+                className="group flex items-center justify-between gap-2.5 rounded-2xl border border-input bg-card bg-linear-to-b from-white/[0.04] to-transparent px-3.5 py-3 text-[13px] shadow-(--shadow-tactile) transition-[background-color,border-color,box-shadow] duration-150 not-dark:bg-clip-padding hover:bg-accent/70 active:shadow-(--shadow-tactile-pressed)">
                 <span className="truncate font-medium text-foreground/85 tabular-nums">
                   {ctaSummaryText}
                 </span>

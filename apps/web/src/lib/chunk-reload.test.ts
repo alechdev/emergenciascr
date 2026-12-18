@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { APP_VERSION_HEADER } from "./app-version";
 import {
   isChunkLoadError,
   registerPreloadErrorHandler,
+  registerVersionSkewHandler,
   reloadOnceForChunkError
 } from "./chunk-reload";
 
@@ -10,9 +12,11 @@ function createMockWindow() {
   const storage = new Map<string, string>();
   const listeners = new Map<string, Set<EventListener>>();
   const reload = vi.fn();
+  const fetchMock = vi.fn();
 
   const mockWindow = {
-    location: { reload },
+    location: { origin: "https://emergenciascr.com", reload },
+    fetch: fetchMock,
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => {
@@ -34,7 +38,7 @@ function createMockWindow() {
     }
   };
 
-  return { mockWindow, reload };
+  return { mockWindow, reload, fetchMock };
 }
 
 afterEach(() => {
@@ -96,6 +100,70 @@ describe("registerPreloadErrorHandler", () => {
 
     expect(secondEvent.defaultPrevented).toBe(false);
     expect(reload).toHaveBeenCalledTimes(1);
+
+    unregister();
+  });
+});
+
+describe("registerVersionSkewHandler", () => {
+  it("reloads once when a same-origin /_serverFn response has a newer x-app-version", async () => {
+    const { mockWindow, reload, fetchMock } = createMockWindow();
+    vi.stubGlobal("window", mockWindow);
+
+    const mismatchResponse = new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { [APP_VERSION_HEADER]: "0.1.63" }
+    });
+    fetchMock.mockResolvedValue(mismatchResponse);
+
+    const unregister = registerVersionSkewHandler("0.1.62");
+
+    // First mismatch triggers reload and keeps the promise pending so React doesn't render stale data
+    let settled = false;
+    void mockWindow.fetch("/_serverFn/getMonthlyIncidents").then(() => {
+      settled = true;
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(settled).toBe(false);
+
+    // Repeat mismatch for the same version transition does not loop and resolves normally
+    const second = await mockWindow.fetch("/_serverFn/getMonthlyIncidents");
+    expect(second).toBe(mismatchResponse);
+    expect(reload).toHaveBeenCalledTimes(1);
+
+    unregister();
+    expect(mockWindow.fetch).not.toBeUndefined();
+  });
+
+  it("ignores matching versions, external URLs, and non-serverFn paths", async () => {
+    const { mockWindow, reload, fetchMock } = createMockWindow();
+    vi.stubGlobal("window", mockWindow);
+
+    fetchMock.mockResolvedValue(
+      new Response("ok", {
+        status: 200,
+        headers: { [APP_VERSION_HEADER]: "0.1.62" }
+      })
+    );
+
+    const unregister = registerVersionSkewHandler("0.1.62");
+
+    await mockWindow.fetch("/_serverFn/getMonthlyIncidents");
+    expect(reload).not.toHaveBeenCalled();
+
+    fetchMock.mockResolvedValue(
+      new Response("ok", {
+        status: 200,
+        headers: { [APP_VERSION_HEADER]: "0.1.99" }
+      })
+    );
+
+    await mockWindow.fetch("https://other.example.com/_serverFn/foo");
+    await mockWindow.fetch("/media/og");
+    expect(reload).not.toHaveBeenCalled();
 
     unregister();
   });

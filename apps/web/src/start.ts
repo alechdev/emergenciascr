@@ -6,6 +6,7 @@ import {
   otelRequestMiddleware,
   otelServerFnMiddleware
 } from "@/features/shared/server/otel-middleware";
+import { appVersionRequestMiddleware } from "@/features/shared/server/version-middleware";
 import { routeTree } from "@/routeTree.gen";
 
 export type WebRouteKind = "page" | "server_fn" | "media" | "sitemap" | "other";
@@ -45,6 +46,6 @@ export function resolveWebRoute(pathname: string): WebRoute {
 }
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [otelRequestMiddleware],
+  requestMiddleware: [appVersionRequestMiddleware, otelRequestMiddleware],
   functionMiddleware: [otelServerFnMiddleware]
 }));

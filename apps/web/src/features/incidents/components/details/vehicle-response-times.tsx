@@ -1,16 +1,9 @@
 import { formatCostaRicaDate } from "@emergenciascr/lib/costa-rica-time";
 import { isKnownDate } from "@emergenciascr/lib/missing-date";
 import { ChartBarHorizontalIcon, TableIcon } from "@phosphor-icons/react";
-import { Bar, BarChart, XAxis, YAxis } from "recharts";
 
 import { SectionHeading } from "@/features/incidents/components/details/section-heading";
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip
-} from "@/features/shared/ui/chart";
+import { EChartsBarChart, type ChartConfig } from "@/features/shared/ui/echarts/bar-chart";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import {
   Table,
@@ -21,28 +14,22 @@ import {
   TableRow
 } from "@/features/shared/ui/table";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/features/shared/ui/tabs";
-import { cn } from "@/lib/utils";
 import { Route } from "@/routes/_dashboard/incidentes/$slug";
 
 const chartConfig = {
   responseTime: {
     label: "Tiempo de respuesta",
-    color: "var(--chart-1)",
-    className: "bg-chart-1"
+    color: "var(--chart-1)"
   },
   onSceneTime: {
     label: "Tiempo en escena",
-    color: "var(--chart-2)",
-    className: "bg-chart-2"
+    color: "var(--chart-2)"
   },
   returnTime: {
     label: "Tiempo de regreso",
-    color: "var(--chart-3)",
-    className: "bg-chart-3"
+    color: "var(--chart-3)"
   }
-} satisfies ChartConfig & {
-  [key: string]: { className: string };
-};
+} satisfies ChartConfig;
 
 function formatSecondsToHMS(seconds: number): string {
   if (seconds <= 0) return "0s";
@@ -134,131 +121,49 @@ type VehicleTimeData = ReturnType<typeof Route.useLoaderData>["responseTimes"][n
 
 function VehicleResponseTimeChart({ vehicles }: { vehicles: VehicleTimeData[] }) {
   const chartData = vehicles.map((v) => ({
-    id: v.id,
-    vehicle: v.vehicle,
-    station: v.station,
+    vehicle: `${v.vehicle}${v.station ? ` (${v.station})` : ""}`,
+    shortVehicle: v.vehicle,
     responseTime: v.responseTimeSeconds,
     onSceneTime: v.onSceneTimeSeconds,
-    returnTime: v.returnTimeSeconds,
-    isEnRoute: v.isEnRoute,
-    totalTime: v.totalTimeSeconds
+    returnTime: v.returnTimeSeconds
   }));
 
-  const chartHeight = 125 + chartData.length * 35;
+  const chartHeight = Math.max(180, 110 + chartData.length * 40);
 
   return (
-    <ChartContainer
-      config={chartConfig}
-      className="w-full"
-      style={{ height: chartHeight }}>
-      <BarChart
-        accessibilityLayer
+    <div style={{ height: chartHeight }}>
+      <EChartsBarChart
         data={chartData}
-        layout="vertical">
-        <YAxis
-          type="category"
+        config={chartConfig}
+        layout="horizontal"
+        stackType="stacked"
+        barRadius={4}
+        className="h-full w-full">
+        <EChartsBarChart.YAxis
           dataKey="vehicle"
-          tickLine={false}
-          tickMargin={10}
-          axisLine={false}
-          tickFormatter={(value) => (value.length > 6 ? `${value.slice(0, 6)}...` : value)}
-          width={70}
-          textAnchor="end"
+          hideDots
+          tickFormatter={(value) => {
+            const unit = value.split(" (")[0] ?? value;
+            return unit.length > 8 ? `${unit.slice(0, 8)}…` : unit;
+          }}
         />
-        <XAxis
-          type="number"
-          tickLine={false}
-          tickMargin={10}
-          axisLine={false}
+        <EChartsBarChart.XAxis
+          hideDots
           tickFormatter={(value) => formatSecondsToHMS(Number(value))}
         />
-        <ChartTooltip
-          cursor={false}
-          content={<CustomTooltipContent />}
+        <EChartsBarChart.Tooltip
+          variant="glassy"
+          showTotal
+          valueFormatter={formatSecondsToHMS}
         />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar
-          stackId="a"
-          dataKey="responseTime"
-          fill="var(--color-responseTime)"
-          radius={4}
-          barSize={8}
+        <EChartsBarChart.Legend
+          align="center"
+          verticalAlign="bottom"
         />
-        <Bar
-          stackId="a"
-          dataKey="onSceneTime"
-          fill="var(--color-onSceneTime)"
-          radius={4}
-          barSize={8}
-        />
-        <Bar
-          stackId="a"
-          dataKey="returnTime"
-          fill="var(--color-returnTime)"
-          radius={4}
-          barSize={8}
-        />
-      </BarChart>
-    </ChartContainer>
-  );
-}
-
-interface TooltipPayloadItem {
-  value: number;
-  dataKey: string;
-  payload: Record<string, number | string | boolean>;
-}
-
-interface CustomTooltipContentProps {
-  active?: boolean;
-  payload?: TooltipPayloadItem[];
-  label?: string;
-}
-
-function CustomTooltipContent({ active, payload }: CustomTooltipContentProps) {
-  if (!active || !payload || !payload.length) return null;
-  const data = payload[0]?.payload;
-  if (!data) return null;
-
-  const vehicleLabel = `${data.vehicle} ${data.station}`;
-
-  const segments = [
-    { key: "responseTime", ...chartConfig.responseTime },
-    { key: "onSceneTime", ...chartConfig.onSceneTime },
-    { key: "returnTime", ...chartConfig.returnTime }
-  ];
-
-  return (
-    <div className="min-w-[220px] rounded-lg border bg-background p-3 shadow-sm">
-      <div className="space-y-1">
-        <div className="font-medium">{vehicleLabel}</div>
-        <div className="space-y-1">
-          {segments.map((seg) => {
-            const isReturnSegment = seg.key === "returnTime";
-            const isEnRoute = Boolean(data.isEnRoute);
-            const valueSeconds = Number(data[seg.key] ?? 0);
-            return (
-              <div
-                className="flex items-center justify-between gap-4"
-                key={seg.key}>
-                <div className="flex items-center gap-2">
-                  <div className={cn("h-3 w-1 rounded-[2px]", seg.className)} />
-                  <span className="text-xs text-muted-foreground">{seg.label}:</span>
-                </div>
-                <span className="font-mono text-sm font-medium">
-                  {isReturnSegment && isEnRoute ? "En camino" : formatSecondsToHMS(valueSeconds)}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-4 border-t pt-2">
-          <span className="text-xs font-semibold">Total:</span>
-          <span className="font-mono text-xs font-semibold">
-            {formatSecondsToHMS(Number(data.totalTime ?? 0))}
-          </span>
-        </div>
-      </div>
+        <EChartsBarChart.Bar dataKey="responseTime" />
+        <EChartsBarChart.Bar dataKey="onSceneTime" />
+        <EChartsBarChart.Bar dataKey="returnTime" />
+      </EChartsBarChart>
     </div>
   );
 }

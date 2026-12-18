@@ -284,6 +284,7 @@ export interface TooltipProps {
   position?: TooltipPosition; // "variable" follows the pointer (default); "fixed" pins the tooltip near the top and only tracks the pointer's X
   showTotal?: boolean; // displays the column total below the axis label
   totalSuffix?: string; // optional suffix appended to the total (e.g. "incidentes")
+  valueFormatter?: (value: number) => string; // custom formatter for tooltip values & total
 }
 
 /** Presence enables the hover tooltip. Renders nothing. */
@@ -330,6 +331,7 @@ type TooltipSlot = {
   position: TooltipPosition;
   showTotal: boolean;
   totalSuffix?: string;
+  valueFormatter?: (value: number) => string;
 };
 type LegendSlot = {
   present: boolean;
@@ -421,7 +423,8 @@ function collectConfig(children: ReactNode): CollectedConfig {
         defaultIndex: props.defaultIndex,
         position: props.position ?? "variable",
         showTotal: props.showTotal ?? false,
-        totalSuffix: props.totalSuffix
+        totalSuffix: props.totalSuffix,
+        valueFormatter: props.valueFormatter
       };
     } else if (type === Legend) {
       const props = child.props as LegendProps;
@@ -1006,8 +1009,9 @@ function createTooltipFormatter(ctx: OptionBuildContext) {
         const colorsCount = item ? getColorsCount(item) : 1;
         const labelText = typeof item?.label === "string" ? item.label : (p.seriesName ?? key);
         const dimmed = selectedDataKey != null && selectedDataKey !== key ? " opacity-30" : "";
-        const value =
-          typeof p.value === "number" ? p.value.toLocaleString("es-CR") : String(p.value ?? "");
+        const formatValue = (n: number) =>
+          tooltipSlot.valueFormatter ? tooltipSlot.valueFormatter(n) : n.toLocaleString("es-CR");
+        const value = typeof p.value === "number" ? formatValue(p.value) : String(p.value ?? "");
 
         return tooltipRow({
           indicatorHtml: tooltipIndicatorHtml(key, colorsCount),
@@ -1018,8 +1022,11 @@ function createTooltipFormatter(ctx: OptionBuildContext) {
       })
       .join("");
 
+    const formattedTotal = tooltipSlot.valueFormatter
+      ? tooltipSlot.valueFormatter(total)
+      : total.toLocaleString("es-CR");
     const subtitle = tooltipSlot.showTotal
-      ? `${total.toLocaleString("es-CR")}${tooltipSlot.totalSuffix ? ` ${tooltipSlot.totalSuffix}` : ""}`
+      ? `${formattedTotal}${tooltipSlot.totalSuffix ? ` ${tooltipSlot.totalSuffix}` : ""}`
       : undefined;
 
     return tooltipShell({

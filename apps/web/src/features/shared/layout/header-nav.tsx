@@ -38,6 +38,7 @@ export function HeaderNav({ className }: { className?: string }) {
               <TabsTab
                 className="relative border-none hover:bg-accent hover:text-foreground focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 data-active:bg-transparent data-active:shadow-none data-active:hover:bg-accent"
                 key={item.url}
+                nativeButton={false}
                 render={<Link to={item.url} />}
                 value={value}>
                 <Icon size={16} />

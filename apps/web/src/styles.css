@@ -1,8 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "allo-font/friendly";
 @import "@fontsource/ibm-plex-mono/latin.css";
+
+@font-face {
+  font-display: swap;
+  font-family: "Allo";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("./assets/fonts/AlloVariableFriendly-latin.woff2") format("woff2");
+}
 
 @font-face {
   font-display: swap;
@@ -291,7 +298,7 @@
 
   --breakpoint-lgx: 1154px;
 
-  --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-skeleton: skeleton 1.8s infinite linear;
 
   --color-chart-label: var(--chart-label);
 
@@ -324,8 +331,11 @@
   --color-chart-background: var(--chart-background);
 
   @keyframes skeleton {
-    to {
-      background-position: -200% 0;
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
     }
   }
 }
@@ -349,7 +359,7 @@
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url("/noise.png");
+    background-image: url("./assets/noise.webp");
     background-size: 180px;
     background-repeat: repeat;
     opacity: 0.025;

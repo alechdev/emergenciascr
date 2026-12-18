@@ -358,10 +358,18 @@ export function IncidentsArchiveCta() {
             {formattedTotal && oldestMonthYear ? (
               <>
                 Emergencias CR registra{" "}
-                <span className="font-semibold text-foreground tabular-nums">{formattedTotal}</span>{" "}
+                <span
+                  className="font-semibold text-foreground tabular-nums"
+                  suppressHydrationWarning>
+                  {formattedTotal}
+                </span>{" "}
                 incidentes desde{" "}
-                <span className="font-medium text-foreground">{oldestMonthYear}</span>. Buscá por
-                mapa, estación, fecha o tipo de emergencia.
+                <span
+                  className="font-medium text-foreground"
+                  suppressHydrationWarning>
+                  {oldestMonthYear}
+                </span>
+                . Buscá por mapa, estación, fecha o tipo de emergencia.
               </>
             ) : (
               "Consultá el archivo completo de emergencias atendidas en Costa Rica por mapa, estación, fecha o tipo de incidente."

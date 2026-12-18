@@ -88,6 +88,47 @@ function resolveStaticFilePath(pathname: string): string | null {
   return filePath;
 }
 
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://api.mapbox.com https://u.emergenciascr.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://api.mapbox.com",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com https://u.emergenciascr.com https://cloudflareinsights.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'"
+].join("; ");
+
+function setSecurityHeaders(headers: Headers): void {
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Cross-Origin-Opener-Policy", "same-origin");
+
+  const contentType = headers.get("content-type") ?? "";
+  if (contentType.includes("text/html")) {
+    headers.set("Content-Security-Policy", CONTENT_SECURITY_POLICY);
+  }
+}
+
+function applySecurityHeaders(response: Response): Response {
+  try {
+    setSecurityHeaders(response.headers);
+    return response;
+  } catch {
+    const headers = new Headers(response.headers);
+    setSecurityHeaders(headers);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers
+    });
+  }
+}
+
 const server = Bun.serve({
   port: PORT,
   async fetch(request) {
@@ -103,12 +144,13 @@ const server = Bun.serve({
       if (await file.exists()) {
         const headers = new Headers();
 
-        if (url.pathname.includes("/assets/")) {
+        if (url.pathname.includes("/assets/") || url.pathname.startsWith("/fonts/")) {
           headers.set("Cache-Control", "public, max-age=31536000, immutable");
         } else {
           headers.set("Cache-Control", "public, max-age=3600");
         }
 
+        headers.set("X-Content-Type-Options", "nosniff");
         return new Response(file, { headers });
       }
 
@@ -126,7 +168,8 @@ const server = Bun.serve({
     }
 
     try {
-      return await startFetch(normalizedRequest);
+      const response = await startFetch(normalizedRequest);
+      return applySecurityHeaders(response);
     } catch (error) {
       console.error("Unhandled frontend request error", {
         path: url.pathname,
@@ -162,6 +205,10 @@ async function shutdown(signal: string): Promise<void> {
     process.exit(1);
   }
 }
+
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection", reason);
+});
 
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
 process.on("SIGINT", () => void shutdown("SIGINT"));

@@ -39,10 +39,15 @@ export const Route = createFileRoute("/media/incidents/$id/og")({
         });
 
         const ttlSeconds = incident.isOpen ? ONE_MINUTE_SECONDS : THREE_HOURS_SECONDS;
-        const ogResponse = await generateOgImage(incident, statistics);
-        ogResponse.headers.set("Cache-Control", buildCacheControlHeader(ttlSeconds));
-
-        return ogResponse;
+        try {
+          const ogResponse = await generateOgImage(incident, statistics);
+          await ogResponse.ready;
+          ogResponse.headers.set("Cache-Control", buildCacheControlHeader(ttlSeconds));
+          return ogResponse;
+        } catch (error) {
+          console.error("Failed to generate incident OG image", { id, error });
+          return new Response("Failed to generate image", { status: 500 });
+        }
       }
     }
   }

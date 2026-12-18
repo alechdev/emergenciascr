@@ -72,7 +72,11 @@ export function HighlightedIncidentCard({ incident }: { incident: HighlightedInc
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
           {incident.mapImageUrl ? (
             <img
-              src={incident.mapImageUrl}
+              src={`${incident.mapImageUrl}&w=640`}
+              srcSet={`${incident.mapImageUrl}&w=640 640w, ${incident.mapImageUrl} 1280w`}
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              width={640}
+              height={360}
               alt={`Mapa del incidente ${incident.importantDetails}`}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               loading="lazy"

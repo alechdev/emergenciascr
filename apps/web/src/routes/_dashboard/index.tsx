@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { z } from "zod";
 
 import { HighlightedIncidents } from "@/features/homepage/components/highlighted-incidents";
@@ -9,7 +9,6 @@ import { LatestIncidents } from "@/features/homepage/components/latest-incidents
 import { highlightedIncidentsQueryOptions } from "@/features/homepage/functions/get-highlighted-incidents";
 import { incidentArchiveSummaryQueryOptions } from "@/features/homepage/functions/get-incident-archive-summary";
 import { latestIncidentsQueryOptions } from "@/features/homepage/functions/get-latest-incidents";
-import { monthlyIncidentsQueryOptions } from "@/features/homepage/functions/get-monthly-incidents";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { buildHomeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
@@ -53,8 +52,6 @@ export const Route = createFileRoute("/_dashboard/")({
       ),
       context.queryClient.ensureQueryData(incidentArchiveSummaryQueryOptions())
     ]);
-
-    void context.queryClient.prefetchQuery(monthlyIncidentsQueryOptions());
   },
   head: () => ({
     meta: [
@@ -82,6 +79,12 @@ function SectionPlaceholder({ className }: { className: string }) {
 }
 
 function HomePage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="flex flex-col gap-20 pb-16 sm:gap-24 lg:gap-28">
       <JsonLdScript data={buildHomeJsonLd()} />
@@ -92,9 +95,13 @@ function HomePage() {
 
       <HighlightedIncidents />
 
-      <Suspense fallback={<SectionPlaceholder className="h-[460px]" />}>
-        <MonthlyIncidentsBarChart />
-      </Suspense>
+      {mounted ? (
+        <Suspense fallback={<SectionPlaceholder className="h-[460px]" />}>
+          <MonthlyIncidentsBarChart />
+        </Suspense>
+      ) : (
+        <SectionPlaceholder className="h-[460px]" />
+      )}
 
       <IncidentsArchiveCta />
     </div>

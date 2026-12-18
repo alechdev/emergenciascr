@@ -22,10 +22,21 @@ function buildOriginalSourceUrl(incidentId: number, version: string): string {
   return buildOriginalSourceUrlBase(`incidents/${incidentId}/map/original/${version}`);
 }
 
-function buildImgproxyUrl(sourceUrl: string): string {
-  const width = MAPBOX_CONFIG.width * 2;
-  const height = MAPBOX_CONFIG.height * 2;
+const ALLOWED_MAP_WIDTHS = {
+  640: { width: 640, height: 360 },
+  1280: { width: 1280, height: 720 }
+} as const;
+
+type AllowedMapWidth = keyof typeof ALLOWED_MAP_WIDTHS;
+
+function parseMapImageWidth(rawWidth: string | null): AllowedMapWidth {
+  if (rawWidth === "640") return 640;
+  return 1280;
+}
+
+function buildImgproxyUrl(sourceUrl: string, requestedWidth: AllowedMapWidth = 1280): string {
+  const { width, height } = ALLOWED_MAP_WIDTHS[requestedWidth];
   return buildImgproxyUrlBase(sourceUrl, { width, height });
 }
 
-export { buildImgproxyUrl, buildMapboxUrl, buildOriginalSourceUrl };
+export { buildImgproxyUrl, buildMapboxUrl, buildOriginalSourceUrl, parseMapImageWidth };

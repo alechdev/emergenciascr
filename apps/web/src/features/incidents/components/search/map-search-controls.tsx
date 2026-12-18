@@ -684,6 +684,7 @@ export function IncidentsSummaryBar({
         onValueChange={(value) => handleSortChange(value as IncidentsSort)}>
         <SelectTrigger
           size="sm"
+          aria-label="Ordenar incidentes"
           className="min-h-8 w-auto min-w-0 gap-1.5 rounded-lg border-transparent bg-transparent px-2 text-xs shadow-none hover:bg-accent/60 sm:min-h-7">
           <SelectValue placeholder="Ordenar" />
         </SelectTrigger>

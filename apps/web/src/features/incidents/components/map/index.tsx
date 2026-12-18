@@ -224,11 +224,8 @@ export function IncidentsMap({
           }
         });
 
-        map.on("style.load", setupLayers);
-
-        map.on("load", () => {
-          setupLayers();
-
+        const applyInitialViewport = () => {
+          if (didInitialFitRef.current) return;
           if (initialBoundsRef.current) {
             suppressNextMoveEndRef.current = true;
             map.fitBounds(initialBoundsRef.current, {
@@ -242,7 +239,21 @@ export function IncidentsMap({
             fitToFeatures(map, featureCollectionRef.current.features, false);
             didInitialFitRef.current = true;
           }
+        };
 
+        map.on("style.load", () => {
+          setupLayers();
+          applyInitialViewport();
+          // Reveal the canvas as soon as the style is ready so vector tiles render progressively
+          // instead of hiding the map behind a full-screen skeleton until every tile finishes.
+          setMapReady(true);
+        });
+
+        map.on("load", () => {
+          if (!map.getSource(INCIDENTS_SOURCE_ID)) {
+            setupLayers();
+          }
+          applyInitialViewport();
           setMapReady(true);
         });
 

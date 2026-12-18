@@ -138,6 +138,9 @@ function IncidentLeadFigure() {
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <img
           src={incident.mapImageUrl}
+          srcSet={`${incident.mapImageUrl}&w=640 640w, ${incident.mapImageUrl} 1280w`}
+          width={1280}
+          height={720}
           alt="Imagen satelital de las coordenadas del incidente"
           referrerPolicy="origin"
           className="h-full w-full object-cover"

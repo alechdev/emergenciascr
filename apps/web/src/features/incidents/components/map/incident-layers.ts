@@ -174,7 +174,7 @@ export function ensureIncidentLayers(
       filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], selectedId ?? -1]],
       layout: {
         "text-field": ["get", "mapLabel"],
-        "text-font": ["Inter Medium", "Open Sans Semibold", "Arial Unicode MS Regular"],
+        "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
         "text-size": 11.5,
         "text-max-width": 10,
         "text-anchor": "top",
@@ -241,7 +241,7 @@ export function ensureIncidentLayers(
       layout: {
         "text-field": ["get", "point_count_abbreviated"],
         "text-size": 12,
-        "text-font": ["Inter Bold", "Open Sans Bold", "Arial Unicode MS Bold"],
+        "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
         "text-padding": 16,
         "text-allow-overlap": true,
         "text-ignore-placement": false

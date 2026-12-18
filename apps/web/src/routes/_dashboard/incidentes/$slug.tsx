@@ -3,6 +3,7 @@ import {
   isIncidentIndexable
 } from "@emergenciascr/lib/incident-indexability";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 
 import {
   IncidentHeader,
@@ -15,11 +16,13 @@ import {
   DispatchedStations,
   DispatchedStationsSkeleton
 } from "@/features/incidents/components/details/dispatched-stations";
-import {
-  VehicleResponseTimes,
-  VehicleResponseTimesSkeleton
-} from "@/features/incidents/components/details/vehicle-response-times";
 import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";
+import { Skeleton } from "@/features/shared/ui/skeleton";
+
+const VehicleResponseTimes = lazy(async () => {
+  const module = await import("@/features/incidents/components/details/vehicle-response-times");
+  return { default: module.VehicleResponseTimes };
+});
 import { incidentPageToMarkdown } from "@/features/incidents/lib/to-markdown";
 import {
   MobileHeaderShareButton,
@@ -138,7 +141,14 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
       ],
       links: [
         { rel: "canonical", href: fullUrl },
-        { rel: "alternate", type: "text/markdown", href: `${fullUrl}.md` }
+        { rel: "alternate", type: "text/markdown", href: `${fullUrl}.md` },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/fonts/FranziskaWebPro.woff2",
+          crossOrigin: "anonymous"
+        }
       ]
     };
   },
@@ -150,6 +160,20 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
 const pageClassName = "mx-auto flex w-full max-w-4xl flex-col gap-14 pt-4 pb-32";
 const columnClassName = "mx-auto flex w-full max-w-2xl flex-col gap-16";
 
+function VehicleResponseTimesFallback() {
+  return (
+    <section
+      aria-label="Tiempos de respuesta"
+      className="flex flex-col gap-5">
+      <div className="flex flex-col gap-1.5">
+        <Skeleton className="h-6 w-48" />
+        <Skeleton className="h-4 w-72" />
+      </div>
+      <Skeleton className="h-[220px] w-full rounded-2xl" />
+    </section>
+  );
+}
+
 function IncidentDetailSkeleton() {
   return (
     <>
@@ -160,7 +184,7 @@ function IncidentDetailSkeleton() {
         <IncidentHeaderSkeleton />
         <div className={columnClassName}>
           <IncidentStorySkeleton />
-          <VehicleResponseTimesSkeleton />
+          <VehicleResponseTimesFallback />
           <DispatchedStationsSkeleton />
         </div>
       </div>
@@ -199,7 +223,9 @@ function IncidenteDetailPage() {
         <IncidentHeader />
         <div className={columnClassName}>
           <IncidentStory />
-          <VehicleResponseTimes />
+          <Suspense fallback={<VehicleResponseTimesFallback />}>
+            <VehicleResponseTimes />
+          </Suspense>
           <DispatchedStations />
           <IncidentRecord />
         </div>

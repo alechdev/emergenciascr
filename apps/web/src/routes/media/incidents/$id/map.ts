@@ -2,7 +2,11 @@ import { getIncidentCoordinatesById } from "@emergenciascr/db/queries/incidents"
 import { buildMapVersion, hasMapCoordinates } from "@emergenciascr/lib/incidents/map-utils";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { buildImgproxyUrl, buildOriginalSourceUrl } from "@/features/incidents/server/map-utils";
+import {
+  buildImgproxyUrl,
+  buildOriginalSourceUrl,
+  parseMapImageWidth
+} from "@/features/incidents/server/map-utils";
 import {
   buildCacheControlHeader,
   ONE_MINUTE_SECONDS
@@ -34,15 +38,19 @@ export const Route = createFileRoute("/media/incidents/$id/map")({
           return Response.json({ message: "Invalid coordinates" }, { status: 400 });
         }
 
+        const requestUrl = new URL(request.url);
         const version = buildMapVersion(incident.latitude, incident.longitude);
-        const requestedVersion = new URL(request.url).searchParams.get("v");
+        const requestedVersion = requestUrl.searchParams.get("v");
+        const requestedWidth = parseMapImageWidth(requestUrl.searchParams.get("w"));
 
         if (requestedVersion !== version) {
           // Old links and pages cached before the coordinates moved land on the current map.
+          const redirectBase = buildMapImageUrl(id, incident.latitude, incident.longitude);
+          const redirectLocation = requestedWidth === 640 ? `${redirectBase}&w=640` : redirectBase;
           return new Response(null, {
             status: 302,
             headers: {
-              Location: buildMapImageUrl(id, incident.latitude, incident.longitude),
+              Location: redirectLocation,
               "Cache-Control": buildCacheControlHeader(ONE_MINUTE_SECONDS)
             }
           });
@@ -55,7 +63,7 @@ export const Route = createFileRoute("/media/incidents/$id/map")({
         }
 
         const sourceUrl = buildOriginalSourceUrl(id, version);
-        const imgproxyUrl = buildImgproxyUrl(sourceUrl);
+        const imgproxyUrl = buildImgproxyUrl(sourceUrl, requestedWidth);
         const acceptHeader = request.headers.get("accept");
 
         const imgproxyResponse = await fetch(imgproxyUrl, {

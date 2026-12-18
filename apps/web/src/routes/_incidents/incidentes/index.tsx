@@ -7,6 +7,7 @@ import z from "zod";
 
 import { IncidentsFeedRows } from "@/features/incidents/components/incidents-feed-rows";
 import { IncidentsMap } from "@/features/incidents/components/map";
+import { MAPBOX_CSS_HREF, MAPBOX_SCRIPT_SRC } from "@/features/incidents/components/map/mapbox";
 import {
   MobileBottomSheet,
   type SheetSnap
@@ -97,15 +98,10 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
     center: search.center,
     span: search.span
   }),
-  loader: async ({ context, deps }) => {
+  loader: ({ context, deps }) => {
     void context.queryClient.prefetchQuery(getIncidentsQueryOptions(deps));
-
-    const [stations, incidentTypes] = await Promise.all([
-      context.queryClient.ensureQueryData(filterStationsQueryOptions()),
-      context.queryClient.ensureQueryData(incidentTypesQueryOptions())
-    ]);
-
-    return { stations, incidentTypes };
+    void context.queryClient.prefetchQuery(filterStationsQueryOptions());
+    void context.queryClient.prefetchQuery(incidentTypesQueryOptions());
   },
   head: () => {
     const incidentsUrl = `${SITE_URL}/incidentes`;
@@ -121,14 +117,20 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
         { name: "twitter:description", content: description },
         { name: "twitter:url", content: incidentsUrl }
       ],
-      links: [{ rel: "canonical", href: incidentsUrl }]
+      links: [
+        { rel: "canonical", href: incidentsUrl },
+        { rel: "preconnect", href: "https://api.mapbox.com", crossOrigin: "anonymous" },
+        { rel: "preload", as: "script", href: MAPBOX_SCRIPT_SRC },
+        { rel: "preload", as: "style", href: MAPBOX_CSS_HREF }
+      ]
     };
   },
   component: IncidentesPage
 });
 
 function IncidentesPage() {
-  const { stations, incidentTypes } = Route.useLoaderData();
+  const { data: stations = [] } = useQuery(filterStationsQueryOptions());
+  const { data: incidentTypes = [] } = useQuery(incidentTypesQueryOptions());
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data, isPending, isFetching, isError } = useIncidentsQuery(search);
@@ -318,6 +320,7 @@ function IncidentesPage() {
               </div>
             ) : (
               <>
+                <h1 className="sr-only">Incidentes</h1>
                 <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
                   <div className="flex items-center gap-2">
                     <IncidentsSearchInput

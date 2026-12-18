@@ -40,6 +40,20 @@ const config = defineConfig(({ mode }) => {
     server: {
       allowedHosts: true
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: "echarts",
+                test: /node_modules[\\/](?:echarts|zrender)[\\/]/
+              }
+            ]
+          }
+        }
+      }
+    },
     ssr: {
       // Keep the native image renderer, Postgres driver and OpenTelemetry out of Vite's
       // browser optimize pass. Externalizing OTel makes server.ts and dist/server/server.js

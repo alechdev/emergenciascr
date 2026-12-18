@@ -16,6 +16,7 @@ import { registerPreloadErrorHandler, registerVersionSkewHandler } from "@/lib/c
 import { STATIC_OG_IMAGE_URL } from "@/lib/site";
 import { getStoredTheme, storeTheme, ThemeContext, type Theme } from "@/lib/theme";
 
+import alloFontUrl from "../assets/fonts/AlloVariableFriendly-latin.woff2?url";
 import appCss from "../styles.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
@@ -67,6 +68,13 @@ export const Route = createRootRouteWithContext<{
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: alloFontUrl,
+        crossOrigin: "anonymous"
+      },
       { rel: "icon", href: "/favicon.ico" },
       { rel: "manifest", href: "/manifest.json" }
     ],

@@ -16,7 +16,8 @@ export const BASEMAP_LABEL_CONFIG = {
 // Always keep the basemap in light mode (even when UI is dark mode) for maximum map readability
 export const BASEMAP_LIGHT_CONFIG = {
   lightPreset: "day",
-  theme: "default"
+  theme: "default",
+  show3dObjects: false
 } as const;
 
 export function shouldEnableTerrain(): boolean {

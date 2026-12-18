@@ -1,5 +1,6 @@
 import { FireTruckIcon, GarageIcon, WarningIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { IncidentTypeBadge } from "@/features/shared/ui/incident-type-icon";
 import { Skeleton } from "@/features/shared/ui/skeleton";
@@ -16,6 +17,9 @@ interface IncidentsFeedRowsProps {
   onSelectIncident?: (incident: IncidentListItem) => void;
 }
 
+const INITIAL_VISIBLE_ROWS = 25;
+const LOAD_MORE_STEP = 25;
+
 export function IncidentsFeedRows({
   incidents,
   isPending,
@@ -24,6 +28,11 @@ export function IncidentsFeedRows({
   onSelectIncident
 }: IncidentsFeedRowsProps) {
   const navigate = Route.useNavigate();
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_ROWS);
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_ROWS);
+  }, [incidents]);
 
   const handleResetFilters = () => {
     void navigate({
@@ -89,9 +98,12 @@ export function IncidentsFeedRows({
     );
   }
 
+  const visibleIncidents = incidents.slice(0, visibleCount);
+  const remainingCount = incidents.length - visibleIncidents.length;
+
   return (
     <div className="divide-y divide-border/50">
-      {incidents.map((incident) => {
+      {visibleIncidents.map((incident) => {
         const rowContent = (
           <>
             <IncidentTypeBadge
@@ -151,9 +163,9 @@ export function IncidentsFeedRows({
                 </div>
               </div>
 
-              <h3 className="mt-1 line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
+              <h2 className="mt-1 line-clamp-1 text-sm leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
                 {incident.title}
-              </h3>
+              </h2>
 
               {incident.address && (
                 <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
@@ -197,6 +209,17 @@ export function IncidentsFeedRows({
           </Link>
         );
       })}
+
+      {remainingCount > 0 && (
+        <div className="flex justify-center px-4 py-3.5">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border/80 bg-card px-3.5 text-xs font-medium text-foreground shadow-(--shadow-tactile) transition-colors hover:bg-accent/70 sm:h-8">
+            Mostrar más ({remainingCount})
+          </button>
+        </div>
+      )}
     </div>
   );
 }

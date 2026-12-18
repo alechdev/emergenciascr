@@ -1628,6 +1628,47 @@ export function EChartsBarChart<TData extends Record<string, unknown>>({
     [onSelectionChange]
   );
 
+  const clearSelection = useCallback(() => {
+    setSelectedDataKey((prev) => {
+      if (prev === null) return null;
+      onSelectionChange?.(null);
+      return null;
+    });
+  }, [onSelectionChange]);
+
+  // Dismiss an active series highlight when clicking outside the chart, on empty
+  // canvas space, or pressing Escape.
+  useEffect(() => {
+    if (selectedDataKey === null) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && containerRef.current?.contains(target)) return;
+      clearSelection();
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") clearSelection();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    const zr = chartInstance && !chartInstance.isDisposed() ? chartInstance.getZr() : null;
+    const handleZrClick = (event: { target?: unknown }) => {
+      if (!event.target) clearSelection();
+    };
+    zr?.on("click", handleZrClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      if (chartInstance && !chartInstance.isDisposed()) {
+        zr?.off("click", handleZrClick);
+      }
+    };
+  }, [selectedDataKey, chartInstance, clearSelection]);
+
   // The brush is meaningful only when the category axis is on x (vertical layout).
   const brushEnabled = showBrush && !isHorizontal;
 

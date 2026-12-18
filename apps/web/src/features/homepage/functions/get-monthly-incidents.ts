@@ -42,7 +42,6 @@ export type MonthlyIncidentsData = {
   series: MonthlyIncidentsSeries[];
   rows: Array<Record<string, string | number>>;
   monthly: MonthlyIncidentsComparison;
-  yearly: MonthlyIncidentsComparison;
 };
 
 function formatMonthTooltipLabel(monthKey: string, isCurrentMonth: boolean): string {
@@ -111,8 +110,7 @@ export const getMonthlyIncidents = createServerFn({ method: "GET" }).handler(
     return {
       series,
       rows,
-      monthly: toComparison(result.monthlyComparison.current, result.monthlyComparison.previous),
-      yearly: toComparison(result.yearlyComparison.current, result.yearlyComparison.previous)
+      monthly: toComparison(result.monthlyComparison.current, result.monthlyComparison.previous)
     };
   }
 );

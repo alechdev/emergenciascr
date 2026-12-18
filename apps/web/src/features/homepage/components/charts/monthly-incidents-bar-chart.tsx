@@ -71,37 +71,20 @@ export function MonthlyIncidentsBarChart() {
       className="flex flex-col gap-5">
       <h2 className="text-xl font-semibold tracking-tight">Últimos 12 meses</h2>
 
-      {/* Rolling 30-day and 365-day period comparisons */}
-      <div className="flex flex-wrap items-start gap-x-12 gap-y-4">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-xs font-medium text-muted-foreground">Mensual</span>
-          {isLoading || !data ? (
-            <Skeleton className="mt-1 h-8 w-28" />
-          ) : (
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                {data.monthly.current.toLocaleString("es-CR")}
-              </span>
-              <PeriodDeltaBadge delta={data.monthly.delta} />
-            </div>
-          )}
-          <span className="text-xs text-muted-foreground">Comparado con el mes anterior</span>
-        </div>
-
-        <div className="flex flex-col gap-0.5">
-          <span className="text-xs font-medium text-muted-foreground">Anual</span>
-          {isLoading || !data ? (
-            <Skeleton className="mt-1 h-8 w-32" />
-          ) : (
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                {data.yearly.current.toLocaleString("es-CR")}
-              </span>
-              <PeriodDeltaBadge delta={data.yearly.delta} />
-            </div>
-          )}
-          <span className="text-xs text-muted-foreground">Comparado con el año anterior</span>
-        </div>
+      {/* Rolling 30-day period comparison */}
+      <div className="flex flex-col gap-0.5">
+        <span className="text-xs font-medium text-muted-foreground">Mensual</span>
+        {isLoading || !data ? (
+          <Skeleton className="mt-1 h-8 w-28" />
+        ) : (
+          <div className="flex items-baseline gap-2">
+            <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
+              {data.monthly.current.toLocaleString("es-CR")}
+            </span>
+            <PeriodDeltaBadge delta={data.monthly.delta} />
+          </div>
+        )}
+        <span className="text-xs text-muted-foreground">Comparado con el mes anterior</span>
       </div>
 
       {/* Stacked glowing ECharts bar chart */}

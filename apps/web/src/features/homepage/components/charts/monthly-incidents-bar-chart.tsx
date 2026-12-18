@@ -2,57 +2,15 @@ import { ArrowDownIcon, ArrowUpIcon, WarningIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
-import {
-  monthlyIncidentsQueryOptions,
-  type MonthlyIncidentsData
-} from "@/features/homepage/functions/get-monthly-incidents";
+import { monthlyIncidentsQueryOptions } from "@/features/homepage/functions/get-monthly-incidents";
 import { EChartsBarChart, type ChartConfig } from "@/features/shared/ui/echarts/bar-chart";
 import { Skeleton } from "@/features/shared/ui/skeleton";
-import { getIncidentTypeColorVar, getIncidentTypeShortLabel } from "@/lib/incident-type-colors";
+import { getIncidentTypeColorVar } from "@/lib/incident-type-colors";
 
-const LONG_MONTH_LABELS = [
-  "Enero",
-  "Febrero",
-  "Marzo",
-  "Abril",
-  "Mayo",
-  "Junio",
-  "Julio",
-  "Agosto",
-  "Septiembre",
-  "Octubre",
-  "Noviembre",
-  "Diciembre"
-] as const;
-
-const OTHER_SERIES_KEY = "other";
-const MAX_PRIMARY_SERIES = 4;
-
-function parseMonthKey(monthKey: string): { year: number; monthIndex: number } {
-  const [yearStr, monthStr] = monthKey.split("-");
-  return {
-    year: Number(yearStr) || 0,
-    monthIndex: Math.max(0, Math.min(11, (Number(monthStr) || 1) - 1))
-  };
-}
-
-function formatMonthTooltipLabel(monthKey: string, isCurrentMonth: boolean): string {
-  const { year, monthIndex } = parseMonthKey(monthKey);
-  const base = `${LONG_MONTH_LABELS[monthIndex]} ${year}`;
-  return isCurrentMonth ? `${base} (en curso)` : base;
-}
-
-function computeDeltaPercent(current: number, previous: number): number | null {
-  if (previous <= 0) return null;
-  return ((current - previous) / previous) * 100;
-}
-
-function PeriodDeltaBadge({ current, previous }: { current: number; previous: number }) {
-  const delta = computeDeltaPercent(current, previous);
+function PeriodDeltaBadge({ delta }: { delta: number | null }) {
   if (delta === null) return null;
 
-  const rounded = Math.round(Math.abs(delta) * 10) / 10;
-  const formatted = rounded >= 100 ? Math.round(rounded).toString() : rounded.toFixed(1);
+  const formatted = Math.abs(delta).toLocaleString("es-CR");
 
   // Fewer incidents is positive (green); more incidents is negative (red).
   const isDecrease = delta < 0;
@@ -79,75 +37,9 @@ function PeriodDeltaBadge({ current, previous }: { current: number; previous: nu
           aria-hidden="true"
         />
       ) : null}
-      {formatted}%
+      {formatted}
     </span>
   );
-}
-
-type PreparedMonthlyChart = {
-  rows: Array<Record<string, string | number>>;
-  config: ChartConfig;
-  seriesKeys: string[];
-};
-
-function prepareMonthlyChart(data: MonthlyIncidentsData | undefined): PreparedMonthlyChart | null {
-  if (!data || data.months.length === 0) return null;
-
-  const primaryTypes = data.parentTypes
-    .filter((type) => type.code !== "9" && type.code !== "unknown" && type.total > 0)
-    .slice(0, MAX_PRIMARY_SERIES);
-
-  const primaryCodes = new Set(primaryTypes.map((type) => type.code));
-  const hasOther = data.parentTypes.some((type) => !primaryCodes.has(type.code) && type.total > 0);
-
-  const config: ChartConfig = {};
-  const seriesKeys: string[] = [];
-
-  primaryTypes.forEach((type) => {
-    const key = `type_${type.code}`;
-    const colorVar = getIncidentTypeColorVar(type.code);
-    config[key] = {
-      label: getIncidentTypeShortLabel(type.code, type.name),
-      colors: {
-        light: [colorVar],
-        dark: [colorVar]
-      }
-    };
-    seriesKeys.push(key);
-  });
-
-  if (hasOther) {
-    const otherVar = getIncidentTypeColorVar("9");
-    config[OTHER_SERIES_KEY] = {
-      label: "Otros",
-      colors: {
-        light: [otherVar],
-        dark: [otherVar]
-      }
-    };
-    seriesKeys.push(OTHER_SERIES_KEY);
-  }
-
-  const rows = data.months.map((bucket) => {
-    const row: Record<string, string | number> = {
-      monthName: formatMonthTooltipLabel(bucket.monthKey, bucket.isCurrentMonth)
-    };
-
-    let primarySum = 0;
-    for (const type of primaryTypes) {
-      const value = bucket.countsByCode[type.code] ?? 0;
-      row[`type_${type.code}`] = value;
-      primarySum += value;
-    }
-
-    if (hasOther) {
-      row[OTHER_SERIES_KEY] = Math.max(0, bucket.total - primarySum);
-    }
-
-    return row;
-  });
-
-  return { rows, config, seriesKeys };
 }
 
 export function MonthlyIncidentsBarChart() {
@@ -157,13 +49,27 @@ export function MonthlyIncidentsBarChart() {
     gcTime: 30 * 60 * 1000
   });
 
-  const prepared = useMemo(() => prepareMonthlyChart(data), [data]);
+  const config = useMemo<ChartConfig>(() => {
+    if (!data) return {};
+    const next: ChartConfig = {};
+    for (const s of data.series) {
+      const colorVar = getIncidentTypeColorVar(s.code);
+      next[s.key] = {
+        label: s.label,
+        colors: {
+          light: [colorVar],
+          dark: [colorVar]
+        }
+      };
+    }
+    return next;
+  }, [data]);
 
   return (
     <section
-      aria-label="Incidentes mensuales"
+      aria-label="Últimos 12 meses"
       className="flex flex-col gap-5">
-      <h2 className="text-xl font-semibold tracking-tight">Incidentes mensuales</h2>
+      <h2 className="text-xl font-semibold tracking-tight">Últimos 12 meses</h2>
 
       {/* Rolling 30-day and 365-day period comparisons */}
       <div className="flex flex-wrap items-start gap-x-12 gap-y-4">
@@ -174,12 +80,9 @@ export function MonthlyIncidentsBarChart() {
           ) : (
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                {data.monthlyComparison.current.toLocaleString("es-CR")}
+                {data.monthly.current.toLocaleString("es-CR")}
               </span>
-              <PeriodDeltaBadge
-                current={data.monthlyComparison.current}
-                previous={data.monthlyComparison.previous}
-              />
+              <PeriodDeltaBadge delta={data.monthly.delta} />
             </div>
           )}
           <span className="text-xs text-muted-foreground">Comparado con el mes anterior</span>
@@ -192,12 +95,9 @@ export function MonthlyIncidentsBarChart() {
           ) : (
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                {data.yearlyComparison.current.toLocaleString("es-CR")}
+                {data.yearly.current.toLocaleString("es-CR")}
               </span>
-              <PeriodDeltaBadge
-                current={data.yearlyComparison.current}
-                previous={data.yearlyComparison.previous}
-              />
+              <PeriodDeltaBadge delta={data.yearly.delta} />
             </div>
           )}
           <span className="text-xs text-muted-foreground">Comparado con el año anterior</span>
@@ -211,40 +111,39 @@ export function MonthlyIncidentsBarChart() {
             <WarningIcon className="size-6" />
             Ocurrió un error cargando los incidentes mensuales
           </div>
-        ) : isLoading || !prepared ? (
+        ) : isLoading || !data || data.rows.length === 0 ? (
           <Skeleton className="h-[280px] w-full rounded-2xl sm:h-[320px]" />
         ) : (
-          <div className="w-full">
-            <EChartsBarChart
-              data={prepared.rows}
-              config={prepared.config}
-              xDataKey="monthName"
-              stackType="stacked"
-              barRadius={5}
-              className="h-[280px] w-full sm:h-[320px]">
-              <EChartsBarChart.XAxis
-                dataKey="monthName"
-                hideDots
-                tickFormatter={(value) => value.slice(0, 3)}
+          <EChartsBarChart
+            data={data.rows}
+            config={config}
+            xDataKey="monthName"
+            stackType="stacked"
+            barRadius={6}
+            barCategoryGap={8}
+            animationType="left-to-right"
+            className="h-[280px] w-full sm:h-[320px]">
+            <EChartsBarChart.XAxis
+              dataKey="monthName"
+              hideDots
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <EChartsBarChart.Tooltip
+              variant="frosted-glass"
+              roundness="lg"
+              showTotal
+              totalSuffix="incidentes"
+            />
+            {data.series.map((s) => (
+              <EChartsBarChart.Bar
+                key={s.key}
+                dataKey={s.key}
+                glowing
+                bufferBar
+                isClickable
               />
-              <EChartsBarChart.Tooltip
-                variant="frosted-glass"
-                roundness="lg"
-                showTotal
-                totalSuffix="incidentes"
-              />
-              {prepared.seriesKeys.map((seriesKey) => (
-                <EChartsBarChart.Bar
-                  key={seriesKey}
-                  dataKey={seriesKey}
-                  variant="default"
-                  glowing
-                  bufferBar
-                  isClickable
-                />
-              ))}
-            </EChartsBarChart>
-          </div>
+            ))}
+          </EChartsBarChart>
         )}
       </div>
     </section>

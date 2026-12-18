@@ -131,16 +131,11 @@ export function mapLatestIncident(incident: IncidentRow): LatestIncidentItem {
       incident.incidentType,
       location
     ),
-    address: formatAddress(incident.address),
     responsibleStationName: incident.responsibleStation
       ? formatStationName(incident.responsibleStation)
       : null,
-    incidentTimestamp: incident.incidentTimestamp.toISOString(),
-    dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
-    dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
     typeCode: resolveIncidentTypeCode(incident),
     latitude: resolvedCoordinates.latitude,
-    longitude: resolvedCoordinates.longitude,
-    isOpen: incident.isOpen
+    longitude: resolvedCoordinates.longitude
   };
 }

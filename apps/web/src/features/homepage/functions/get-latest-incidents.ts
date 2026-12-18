@@ -9,18 +9,20 @@ import {
   setServerFnCacheControl
 } from "@/features/shared/server/cache-control";
 
-import type { IncidentCardItem } from "@/features/incidents/lib/types";
-
 const LATEST_INCIDENTS_PAGE_SIZE = 5;
 const HOURS_12_MS = 12 * 60 * 60 * 1000;
 const HOURS_24_MS = 24 * 60 * 60 * 1000;
 
 export const latestIncidentsInputSchema = z.object({}).optional();
 
-export type LatestIncidentItem = IncidentCardItem & {
+export type LatestIncidentItem = {
+  id: number;
+  slug: string;
+  title: string;
+  responsibleStationName: string | null;
+  typeCode: string | null;
   latitude: number | null;
   longitude: number | null;
-  isOpen: boolean;
 };
 
 export type LatestIncidentsPayload = {

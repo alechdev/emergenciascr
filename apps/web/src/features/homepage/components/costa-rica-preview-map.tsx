@@ -25,7 +25,6 @@ export type HeroMapPing = {
   typeCode?: string | null;
   latitude: number;
   longitude: number;
-  isOpen?: boolean;
 };
 
 function formatStationLabel(stationName: string | null | undefined): string {

@@ -126,14 +126,14 @@ function drawBadgeImageData(
   ctx.strokeStyle = isDark ? "rgba(24, 24, 27, 0.9)" : "rgba(255, 255, 255, 0.96)";
   ctx.stroke();
 
-  // Draw crisp SVG silhouette synchronously via Path2D (supports Phosphor, MDI & Lucide Lab)
+  // Draw crisp SVG silhouette synchronously via Path2D (supports non-square viewBoxes & fillRule)
   const glyph = INCIDENT_GLYPHS[glyphKey];
   const glyphSize = 26 * (glyph.scale ?? 1);
-  const scale = glyphSize / glyph.viewBox;
+  const scale = glyphSize / Math.max(glyph.width, glyph.height);
   const glyphColor = isDark ? mixRgb(baseRgb, BLACK, 0.78) : "#ffffff";
   const path = new Path2D(glyph.d);
   ctx.save();
-  ctx.translate(cx - glyphSize / 2, cy - glyphSize / 2);
+  ctx.translate(cx - (glyph.width * scale) / 2, cy - (glyph.height * scale) / 2);
   ctx.scale(scale, scale);
   if (glyph.strokeWidth) {
     ctx.strokeStyle = glyphColor;
@@ -143,7 +143,7 @@ function drawBadgeImageData(
     ctx.stroke(path);
   } else {
     ctx.fillStyle = glyphColor;
-    ctx.fill(path);
+    ctx.fill(path, glyph.fillRule ?? "nonzero");
   }
   ctx.restore();
 

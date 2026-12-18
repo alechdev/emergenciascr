@@ -2,49 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy } from "react";
 import { z } from "zod";
 
+import { HighlightedIncidents } from "@/features/homepage/components/highlighted-incidents";
+import { IncidentsArchiveCta } from "@/features/homepage/components/incidents-archive-cta";
 import { LandingHero } from "@/features/homepage/components/landing-hero";
-import { Separator } from "@/features/homepage/components/separator";
-import { dailyResponseTimesQueryOptions } from "@/features/homepage/functions/get-daily-response-times";
+import { LatestIncidents } from "@/features/homepage/components/latest-incidents";
 import { highlightedIncidentsQueryOptions } from "@/features/homepage/functions/get-highlighted-incidents";
-import { incidentsByHourQueryOptions } from "@/features/homepage/functions/get-incidents-by-hour";
-import { incidentsByTypeQueryOptions } from "@/features/homepage/functions/get-incidents-by-type";
+import { incidentArchiveSummaryQueryOptions } from "@/features/homepage/functions/get-incident-archive-summary";
 import { latestIncidentsQueryOptions } from "@/features/homepage/functions/get-latest-incidents";
-import { yearRecapQueryOptions } from "@/features/homepage/functions/get-year-recap";
+import { monthlyIncidentsQueryOptions } from "@/features/homepage/functions/get-monthly-incidents";
 import { JsonLdScript } from "@/features/shared/seo/json-ld-script";
 import { buildHomeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-// import { MapCTA } from "@/features/homepage/components/map-cta";
 
-const AnnualRecapSection = lazy(async () => {
-  const module = await import("@/features/homepage/components/annual-recap-section");
-  return { default: module.AnnualRecapSection };
-});
-
-const DailyResponseTimesLineChart = lazy(async () => {
-  const module =
-    await import("@/features/homepage/components/charts/daily-response-times-line-chart");
-  return { default: module.DailyResponseTimesLineChart };
-});
-
-const RecentIncidentsHoursBarChart = lazy(async () => {
-  const module =
-    await import("@/features/homepage/components/charts/recent-incidents-hours-bar-chart");
-  return { default: module.RecentIncidentsHoursBarChart };
-});
-
-const HighlightedIncidents = lazy(async () => {
-  const module = await import("@/features/homepage/components/highlighted-incidents");
-  return { default: module.HighlightedIncidents };
-});
-
-const LatestIncidents = lazy(async () => {
-  const module = await import("@/features/homepage/components/latest-incidents");
-  return { default: module.LatestIncidents };
-});
-
-const IncidentTypesChart = lazy(async () => {
-  const module = await import("@/features/homepage/components/incident-types-chart");
-  return { default: module.IncidentTypesChart };
+const MonthlyIncidentsBarChart = lazy(async () => {
+  const module = await import("@/features/homepage/components/charts/monthly-incidents-bar-chart");
+  return { default: module.MonthlyIncidentsBarChart };
 });
 
 const title = "Incidentes de Bomberos en Costa Rica | Emergencias CR";
@@ -66,39 +38,23 @@ const timeRangeSchema = z
   .optional()
   .catch(DEFAULT_TIME_RANGE);
 
-const hourlyIncidentsTimeRangeSchema = z
-  .union([z.literal(24), z.literal(48), z.literal(72)])
-  .optional()
-  .catch(24);
-
 export const Route = createFileRoute("/_dashboard/")({
   validateSearch: z.object({
-    highlightedTimeRange: timeRangeSchema,
-    incidentTypesTimeRange: timeRangeSchema,
-    dailyResponseTimesTimeRange: timeRangeSchema,
-    incidentsByHourTimeRange: hourlyIncidentsTimeRangeSchema
+    highlightedTimeRange: timeRangeSchema
   }),
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => {
+  loader: async ({ context, deps }) => {
     const highlightedTimeRange = deps.highlightedTimeRange ?? DEFAULT_TIME_RANGE;
-    const incidentTypesTimeRange = deps.incidentTypesTimeRange ?? DEFAULT_TIME_RANGE;
-    const dailyResponseTimesTimeRange = deps.dailyResponseTimesTimeRange ?? DEFAULT_TIME_RANGE;
-    const incidentsByHourTimeRange = deps.incidentsByHourTimeRange ?? 24;
 
-    void context.queryClient.prefetchQuery(yearRecapQueryOptions());
-    void context.queryClient.prefetchQuery(
-      dailyResponseTimesQueryOptions({ timeRange: dailyResponseTimesTimeRange })
-    );
-    void context.queryClient.prefetchQuery(
-      incidentsByHourQueryOptions({ timeRange: incidentsByHourTimeRange })
-    );
-    void context.queryClient.prefetchQuery(latestIncidentsQueryOptions());
-    void context.queryClient.prefetchQuery(
-      highlightedIncidentsQueryOptions({ timeRange: highlightedTimeRange })
-    );
-    void context.queryClient.prefetchQuery(
-      incidentsByTypeQueryOptions({ timeRange: incidentTypesTimeRange })
-    );
+    await Promise.allSettled([
+      context.queryClient.ensureQueryData(latestIncidentsQueryOptions()),
+      context.queryClient.ensureQueryData(
+        highlightedIncidentsQueryOptions({ timeRange: highlightedTimeRange })
+      ),
+      context.queryClient.ensureQueryData(incidentArchiveSummaryQueryOptions())
+    ]);
+
+    void context.queryClient.prefetchQuery(monthlyIncidentsQueryOptions());
   },
   head: () => ({
     meta: [
@@ -120,36 +76,27 @@ function SectionPlaceholder({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`w-full animate-pulse bg-muted/20 ${className}`}
+      className={`w-full animate-pulse rounded-xl bg-muted/35 ${className}`}
     />
   );
 }
 
 function HomePage() {
   return (
-    <div className="flex flex-col gap-8 sm:-mt-8">
+    <div className="flex flex-col gap-20 pb-16 sm:gap-24 lg:gap-28">
       <JsonLdScript data={buildHomeJsonLd()} />
+
       <LandingHero />
-      <Suspense
-        fallback={<SectionPlaceholder className="mt-6 h-[920px] py-8 md:h-[980px] lg:h-[860px]" />}>
-        <section className="mt-6 flex flex-col py-8">
-          <AnnualRecapSection />
-          <DailyResponseTimesLineChart />
-          <RecentIncidentsHoursBarChart />
-        </section>
+
+      <LatestIncidents />
+
+      <HighlightedIncidents />
+
+      <Suspense fallback={<SectionPlaceholder className="h-[460px]" />}>
+        <MonthlyIncidentsBarChart />
       </Suspense>
-      <Separator />
-      <Suspense fallback={<SectionPlaceholder className="h-[560px] md:h-[620px]" />}>
-        <LatestIncidents />
-      </Suspense>
-      <Suspense fallback={<SectionPlaceholder className="h-[560px] md:h-[620px]" />}>
-        <HighlightedIncidents />
-      </Suspense>
-      {/* <MapCTA /> */}
-      <Separator />
-      <Suspense fallback={<SectionPlaceholder className="h-[420px] md:h-[460px]" />}>
-        <IncidentTypesChart />
-      </Suspense>
+
+      <IncidentsArchiveCta />
     </div>
   );
 }

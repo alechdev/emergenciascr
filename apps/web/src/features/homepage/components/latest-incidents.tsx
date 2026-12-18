@@ -114,8 +114,7 @@ export function LatestIncidents() {
           stationName: item.responsibleStationName,
           typeCode: item.typeCode,
           latitude: item.latitude,
-          longitude: item.longitude,
-          isOpen: item.isOpen
+          longitude: item.longitude
         });
       }
     }
@@ -133,7 +132,7 @@ export function LatestIncidents() {
       aria-label="Últimos incidentes y mapa de Costa Rica"
       className="relative flex flex-col lg:-mt-6 lg:block">
       {/* Mobile floating top-left title */}
-      <h2 className="absolute top-0 left-0 z-20 text-lg leading-tight font-semibold tracking-tight text-foreground lg:hidden">
+      <h2 className="absolute top-0 left-0 z-20 text-xl leading-tight font-semibold tracking-tight text-foreground lg:hidden">
         Últimos incidentes
       </h2>
 
@@ -162,7 +161,7 @@ export function LatestIncidents() {
 
       {/* Desktop floating notification-style toast stack in bottom-left */}
       <div className="relative z-20 hidden w-full flex-col gap-2 lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-0 lg:flex lg:w-[360px]">
-        <h2 className="mb-0.5 text-lg leading-tight font-semibold tracking-tight text-foreground lg:pointer-events-auto">
+        <h2 className="mb-0.5 text-xl leading-tight font-semibold tracking-tight text-foreground lg:pointer-events-auto">
           Últimos incidentes
         </h2>
 

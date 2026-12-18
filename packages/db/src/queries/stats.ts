@@ -804,3 +804,26 @@ export async function getMonthlyIncidentsByParentType(
     }
   };
 }
+
+export async function getIncidentArchiveSummary(database: Database = db) {
+  const [row] = await database
+    .select({
+      totalIncidents: count(),
+      oldestIncidentTimestamp: sql<Date | string | null>`MIN(${incidents.incidentTimestamp})`
+    })
+    .from(incidents);
+
+  const rawOldest = row?.oldestIncidentTimestamp;
+  const oldestDate =
+    rawOldest instanceof Date
+      ? rawOldest
+      : typeof rawOldest === "string"
+        ? new Date(rawOldest)
+        : null;
+
+  return {
+    totalIncidents: Number(row?.totalIncidents ?? 0),
+    oldestIncidentTimestamp:
+      oldestDate && !Number.isNaN(oldestDate.getTime()) ? oldestDate.toISOString() : null
+  };
+}

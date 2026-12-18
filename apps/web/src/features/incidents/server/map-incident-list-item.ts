@@ -13,8 +13,6 @@ import {
   getIncidentHeadline
 } from "@emergenciascr/lib/spelling/incident-text";
 
-import { buildTypeImageUrl } from "@/features/shared/server/media-url";
-
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
 import type { getIncidents } from "@emergenciascr/db/queries/incidents";
 
@@ -23,8 +21,8 @@ type IncidentRow = Awaited<ReturnType<typeof getIncidents>>["data"][number];
 function buildIncidentType(code: string | null, name: string | null | undefined) {
   if (!code || !name) return null;
   return {
-    name: formatTypeLabel(name),
-    imageUrl: buildTypeImageUrl(code)
+    code,
+    name: formatTypeLabel(name)
   };
 }
 
@@ -93,11 +91,11 @@ export function mapIncidentListItem(incident: IncidentRow): IncidentListItem {
     incidentTimestamp: incident.incidentTimestamp.toISOString(),
     dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
     dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
-    imageUrl:
-      specificActualType?.imageUrl ??
-      specificDispatchType?.imageUrl ??
-      generalActualType?.imageUrl ??
-      dispatchType?.imageUrl ??
+    typeCode:
+      specificActualType?.code ??
+      specificDispatchType?.code ??
+      generalActualType?.code ??
+      dispatchType?.code ??
       null,
     isOpen: incident.isOpen,
     latitude: coordinates.latitude,

@@ -1,5 +1,7 @@
-import { WarningIcon } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
+
+import { IncidentTypeBadge } from "@/features/shared/ui/incident-type-icon";
+import { getIncidentTypeColorVar } from "@/lib/incident-type-colors";
 
 import type { IncidentListItem } from "@/features/incidents/functions/list-incidents";
 
@@ -35,7 +37,7 @@ interface SelectedMapPinProps {
 }
 
 /**
- * Apple Maps-style selected balloon pin:
+ * Selected balloon pin:
  * Glossy circular head with incident type image, smooth pin tip pointing to an anchor dot,
  * balloon-inflate + gentle left-right pendulum wobble animation, and haloed label underneath.
  */
@@ -43,6 +45,7 @@ export function SelectedMapPin({ incident, isDarkMap = false }: SelectedMapPinPr
   const reducedMotion = useReducedMotion();
   const label = formatIncidentMapLabel(incident);
   const isDark = isDarkMap;
+  const colorVar = getIncidentTypeColorVar(incident.typeCode);
 
   return (
     <div className="pointer-events-none relative flex flex-col items-center select-none">
@@ -77,32 +80,15 @@ export function SelectedMapPin({ incident, isDarkMap = false }: SelectedMapPinPr
               }
         }
         className="relative flex flex-col items-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.42)] will-change-transform">
-        {/* Circular glossy bubble */}
-        <div
-          className="relative z-10 flex size-14 items-center justify-center rounded-full border-[2.5px] p-2.5"
-          style={{
-            borderColor: isDark ? "#18181b" : "#ffffff",
-            background: isDark
-              ? "radial-gradient(circle at 35% 22%, #fffcf7 0%, #f5efe4 68%, #e4dac8 100%)"
-              : "radial-gradient(circle at 35% 22%, #ffffff 0%, #faf6ef 68%, #ede5d8 100%)",
-            boxShadow: "inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.08)"
-          }}>
-          {incident.imageUrl ? (
-            <img
-              src={incident.imageUrl}
-              alt=""
-              aria-hidden="true"
-              className="size-8 object-contain"
-              draggable={false}
-            />
-          ) : (
-            <WarningIcon
-              className="size-7 text-amber-600"
-              weight="fill"
-              aria-hidden="true"
-            />
-          )}
-        </div>
+        {/* Full-bleed glossy colored balloon bubble */}
+        <IncidentTypeBadge
+          code={incident.typeCode}
+          size="balloon"
+          ring="none"
+          className="relative z-10 size-14 border-[2.5px]"
+          iconClassName="size-7"
+          borderColor={isDark ? "#18181b" : "#ffffff"}
+        />
 
         {/* Pin stem / pointer seamlessly joined to the circle */}
         <svg
@@ -118,7 +104,9 @@ export function SelectedMapPin({ incident, isDarkMap = false }: SelectedMapPinPr
           />
           <path
             d="M3.2 0C5.3 0.5 6.8 3 8 6.4C9.2 3 10.7 0.5 12.8 0H3.2Z"
-            fill={isDark ? "#e4dac8" : "#ede5d8"}
+            style={{
+              fill: `color-mix(in oklab, ${colorVar} 84%, black)`
+            }}
           />
         </svg>
       </motion.div>
@@ -126,14 +114,14 @@ export function SelectedMapPin({ incident, isDarkMap = false }: SelectedMapPinPr
       {/* Tiny anchor dot sitting directly on the incident coordinate */}
       <span
         aria-hidden="true"
-        className="mt-0.5 size-2 rounded-full border-[1.5px] shadow-xs"
+        className="mt-0.5 size-2.5 rounded-full border-[1.5px] shadow-xs"
         style={{
-          backgroundColor: incident.isOpen ? "#ef4444" : "#d97706",
+          backgroundColor: colorVar,
           borderColor: isDark ? "#18181b" : "#ffffff"
         }}
       />
 
-      {/* Outlined label positioned directly below the pin, matching Apple Maps */}
+      {/* Outlined label positioned directly below the pin */}
       <motion.span
         key={`label-${incident.id}`}
         initial={{ opacity: 0 }}

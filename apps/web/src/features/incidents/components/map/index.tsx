@@ -82,7 +82,11 @@ export function IncidentsMap({
   }, [incidents]);
   const incidentsByIdRef = useRef(incidentsById);
 
-  const featureCollection = useMemo(() => toFeatureCollection(incidents), [incidents]);
+  const isDarkMap = styleMode === "satellite";
+  const featureCollection = useMemo(
+    () => toFeatureCollection(incidents, isDarkMap),
+    [incidents, isDarkMap]
+  );
 
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
@@ -191,7 +195,7 @@ export function IncidentsMap({
           renderWorldCopies: false
         });
 
-        // Desktop-only zoom buttons (hidden on mobile via CSS); custom compass lives in our Apple Maps control stack
+        // Desktop-only zoom buttons (hidden on mobile via CSS); custom compass lives in our map control stack
         map.addControl(
           new mapboxgl.NavigationControl({ showCompass: false, showZoom: true }),
           "top-right"

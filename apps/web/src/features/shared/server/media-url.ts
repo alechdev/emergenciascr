@@ -10,10 +10,6 @@ export function buildMapImageUrl(
   return `/media/incidents/${incidentId}/map?v=${buildMapVersion(latitude, longitude)}`;
 }
 
-export function buildTypeImageUrl(code: string): string {
-  return `/media/types/${code}/image`;
-}
-
 const STATIC_STATION_BANNER_KEYS = new Set([
   "1-1",
   "1-10",

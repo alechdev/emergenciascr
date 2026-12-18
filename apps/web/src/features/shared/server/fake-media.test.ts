@@ -2,11 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import {
   buildFakeIncidentMapSvg,
-  buildFakeTypeImageSvg,
   formatFakeMapCoordinates,
-  getFakeTypeColor,
-  isFakeMediaEnabled,
-  isValidFakeTypeCode
+  isFakeMediaEnabled
 } from "@/features/shared/server/fake-media";
 
 describe("fake media placeholders", () => {
@@ -41,35 +38,6 @@ describe("fake media placeholders", () => {
     process.env.NODE_ENV = "development";
     process.env.FAKE_MEDIA = "0";
     expect(isFakeMediaEnabled()).toBe(false);
-  });
-
-  it("validates dotted numeric incident type codes", () => {
-    expect(isValidFakeTypeCode("6")).toBe(true);
-    expect(isValidFakeTypeCode("6.1.1.2.1")).toBe(true);
-    expect(isValidFakeTypeCode("11.1")).toBe(true);
-    expect(isValidFakeTypeCode("")).toBe(false);
-    expect(isValidFakeTypeCode("6..1")).toBe(false);
-    expect(isValidFakeTypeCode("6.a")).toBe(false);
-    expect(isValidFakeTypeCode("../6")).toBe(false);
-  });
-
-  it("colors incident type icons by their root type", () => {
-    expect(getFakeTypeColor("6.1.1.2.1")).toEqual(getFakeTypeColor("6"));
-    expect(getFakeTypeColor("1.2.1")).not.toEqual(getFakeTypeColor("2.1.1"));
-    expect(getFakeTypeColor("98.1")).toEqual(getFakeTypeColor("98"));
-  });
-
-  it("renders a circular white-to-parent-color icon with the incident type code", () => {
-    const svg = buildFakeTypeImageSvg("6.1.1.2.1");
-
-    expect(svg).toContain('width="256"');
-    expect(svg).toContain('height="256"');
-    expect(svg).toContain('fill="url(#bg)"');
-    expect(svg).toContain('stop-color="#f8fafc"');
-    expect(svg).toContain('stop-color="#16a34a"');
-    expect(svg).toContain('stop-color="#14532d"');
-    expect(svg).toContain(">6.1.1</text>");
-    expect(svg).toContain(">2.1</text>");
   });
 
   it("renders a soft-black incident map placeholder with the coordinates in white", () => {

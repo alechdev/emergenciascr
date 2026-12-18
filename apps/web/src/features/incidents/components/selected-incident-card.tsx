@@ -20,7 +20,7 @@ interface SelectedIncidentProps {
 }
 
 /**
- * Apple Maps Web-style Place Card header:
+ * Incident place card header:
  * 3-line clamped bold title + subtle subtitle on the left, circular × button aligned top-right.
  */
 export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentProps) {
@@ -58,7 +58,7 @@ export function SelectedIncidentHeader({ incident, onClose }: SelectedIncidentPr
 }
 
 /**
- * Apple Maps Web-style Place Card body:
+ * Incident place card body:
  * 2-column action buttons, horizontal hairline stats strip, and grouped detail cards.
  */
 export function SelectedIncidentBody({ incident }: { incident: IncidentListItem }) {
@@ -74,7 +74,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-3 pb-4">
-      {/* 2-column Apple Maps action buttons */}
+      {/* 2-column action buttons */}
       <div className="grid grid-cols-2 gap-2.5">
         <Link
           to="/incidentes/$slug"
@@ -122,7 +122,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
         )}
       </div>
 
-      {/* Horizontal hairline metadata strip (Apple Maps HOURS | RATING style) */}
+      {/* Horizontal hairline metadata strip */}
       <div className="grid grid-cols-3 divide-x divide-border/60 border-y border-border/60 py-3">
         <div className="pr-3">
           <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
@@ -165,7 +165,7 @@ export function SelectedIncidentBody({ incident }: { incident: IncidentListItem 
         </div>
       </div>
 
-      {/* Grouped Apple Maps Details section */}
+      {/* Grouped Details section */}
       <div className="flex flex-col gap-3">
         <h3 className="text-base font-bold tracking-tight text-foreground">Detalles</h3>
 

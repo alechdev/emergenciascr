@@ -28,7 +28,7 @@ export function MapControls({
   onLocateMe: () => void;
   onResetNorth: () => void;
 }) {
-  // Apple Maps-style floating top-right control stack (mobile & desktop)
+  // Floating top-right control stack (mobile & desktop)
   return (
     <div className="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-20 flex flex-col gap-2 sm:top-[6.25rem] sm:right-2.5">
       <div className="flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/88 bg-linear-to-b from-white/[0.05] to-transparent shadow-(--shadow-tactile-surface) backdrop-blur-xl backdrop-saturate-150">

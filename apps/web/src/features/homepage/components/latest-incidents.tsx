@@ -1,10 +1,11 @@
-import { ArrowRightIcon, FireTruckIcon, WarningIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, WarningIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import { CostaRicaPreviewMap } from "@/features/homepage/components/costa-rica-preview-map";
 import { latestIncidentsQueryOptions } from "@/features/homepage/functions/get-latest-incidents";
+import { IncidentTypeBadge } from "@/features/shared/ui/incident-type-icon";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -37,30 +38,12 @@ function FloatingIncidentToast({
           : "border-border/80 shadow-(--shadow-tactile-surface) hover:border-border hover:bg-accent/40 hover:shadow-(--shadow-tactile)",
         className
       )}>
-      {incident.imageUrl ? (
-        <div
-          className={cn(
-            "flex size-8 shrink-0 items-center justify-center rounded-xl border bg-background/80 p-1 transition-colors",
-            isActive ? "border-primary/40" : "border-border/60"
-          )}>
-          <img
-            src={incident.imageUrl}
-            alt=""
-            aria-hidden="true"
-            className="size-full object-contain"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      ) : (
-        <div
-          className={cn(
-            "flex size-8 shrink-0 items-center justify-center rounded-xl border bg-background/80 transition-colors",
-            isActive ? "border-primary/40 text-primary" : "border-border/60 text-muted-foreground"
-          )}>
-          <FireTruckIcon className="size-4" />
-        </div>
-      )}
+      <IncidentTypeBadge
+        code={incident.typeCode}
+        size="sm"
+        className="size-8"
+        iconClassName="size-4"
+      />
 
       <div className="min-w-0 flex-1">
         <h3
@@ -129,7 +112,7 @@ export function LatestIncidents() {
           slug: item.slug,
           title: item.title,
           stationName: item.responsibleStationName,
-          imageUrl: item.imageUrl,
+          typeCode: item.typeCode,
           latitude: item.latitude,
           longitude: item.longitude,
           isOpen: item.isOpen

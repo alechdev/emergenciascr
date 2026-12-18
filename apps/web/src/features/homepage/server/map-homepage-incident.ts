@@ -13,7 +13,7 @@ import {
   getIncidentHeadline
 } from "@emergenciascr/lib/spelling/incident-text";
 
-import { buildMapImageUrl, buildTypeImageUrl } from "@/features/shared/server/media-url";
+import { buildMapImageUrl } from "@/features/shared/server/media-url";
 
 import type { HighlightedIncidentItem } from "../functions/get-highlighted-incidents";
 import type { LatestIncidentItem } from "../functions/get-latest-incidents";
@@ -51,17 +51,21 @@ function buildIncidentMapImageUrl(incident: IncidentRow): string | null {
   return buildMapImageUrl(incident.id, coordinates.latitude, coordinates.longitude);
 }
 
-function buildIncidentTypeImageUrl(incident: IncidentRow): string | null {
+function resolveIncidentTypeCode(incident: IncidentRow): string | null {
   if (incident.specificIncidentTypeCode && incident.specificIncidentType) {
-    return buildTypeImageUrl(incident.specificIncidentTypeCode);
+    return incident.specificIncidentTypeCode;
   }
 
   if (incident.specificDispatchIncidentCode && incident.specificDispatchIncidentType) {
-    return buildTypeImageUrl(incident.specificDispatchIncidentCode);
+    return incident.specificDispatchIncidentCode;
+  }
+
+  if (incident.incidentTypeCode && incident.incidentType) {
+    return incident.incidentTypeCode;
   }
 
   if (incident.dispatchIncidentCode && incident.dispatchIncidentType) {
-    return buildTypeImageUrl(incident.dispatchIncidentCode);
+    return incident.dispatchIncidentCode;
   }
 
   return null;
@@ -134,7 +138,7 @@ export function mapLatestIncident(incident: IncidentRow): LatestIncidentItem {
     incidentTimestamp: incident.incidentTimestamp.toISOString(),
     dispatchedStationsCount: incident.dispatchedStationsCount ?? 0,
     dispatchedVehiclesCount: incident.dispatchedVehiclesCount ?? 0,
-    imageUrl: buildIncidentTypeImageUrl(incident),
+    typeCode: resolveIncidentTypeCode(incident),
     latitude: resolvedCoordinates.latitude,
     longitude: resolvedCoordinates.longitude,
     isOpen: incident.isOpen

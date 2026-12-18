@@ -26,9 +26,7 @@ import { Route as IncidentsIncidentesIndexRouteImport } from './routes/_incident
 import { Route as MediaIncidentsIdMapRouteImport } from './routes/media/incidents/$id/map'
 import { Route as MediaIncidentsIdOgRouteImport } from './routes/media/incidents/$id/og'
 import { Route as MediaStationsNameImageRouteImport } from './routes/media/stations/$name/image'
-import { Route as MediaTypesCodeImageRouteImport } from './routes/media/types/$code/image'
 import { Route as MediaStationsNameImageOriginalRouteImport } from './routes/media/stations/$name/image/original'
-import { Route as MediaTypesCodeImageOriginalRouteImport } from './routes/media/types/$code/image/original'
 import { Route as MediaIncidentsIdMapOriginalVersionRouteImport } from './routes/media/incidents/$id/map/original/$version'
 
 const DashboardRoute = DashboardRouteImport.update({
@@ -117,22 +115,11 @@ const MediaStationsNameImageRoute = MediaStationsNameImageRouteImport.update({
   path: '/media/stations/$name/image',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MediaTypesCodeImageRoute = MediaTypesCodeImageRouteImport.update({
-  id: '/media/types/$code/image',
-  path: '/media/types/$code/image',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MediaStationsNameImageOriginalRoute =
   MediaStationsNameImageOriginalRouteImport.update({
     id: '/original',
     path: '/original',
     getParentRoute: () => MediaStationsNameImageRoute,
-  } as any)
-const MediaTypesCodeImageOriginalRoute =
-  MediaTypesCodeImageOriginalRouteImport.update({
-    id: '/original',
-    path: '/original',
-    getParentRoute: () => MediaTypesCodeImageRoute,
   } as any)
 const MediaIncidentsIdMapOriginalVersionRoute =
   MediaIncidentsIdMapOriginalVersionRouteImport.update({
@@ -157,9 +144,7 @@ export interface FileRoutesByFullPath {
   '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
   '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
   '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
-  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
   '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
-  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
   '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRoutesByTo {
@@ -178,9 +163,7 @@ export interface FileRoutesByTo {
   '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
   '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
   '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
-  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
   '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
-  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
   '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRoutesById {
@@ -202,9 +185,7 @@ export interface FileRoutesById {
   '/media/incidents/$id/map': typeof MediaIncidentsIdMapRouteWithChildren
   '/media/incidents/$id/og': typeof MediaIncidentsIdOgRoute
   '/media/stations/$name/image': typeof MediaStationsNameImageRouteWithChildren
-  '/media/types/$code/image': typeof MediaTypesCodeImageRouteWithChildren
   '/media/stations/$name/image/original': typeof MediaStationsNameImageOriginalRoute
-  '/media/types/$code/image/original': typeof MediaTypesCodeImageOriginalRoute
   '/media/incidents/$id/map/original/$version': typeof MediaIncidentsIdMapOriginalVersionRoute
 }
 export interface FileRouteTypes {
@@ -225,9 +206,7 @@ export interface FileRouteTypes {
     | '/media/incidents/$id/map'
     | '/media/incidents/$id/og'
     | '/media/stations/$name/image'
-    | '/media/types/$code/image'
     | '/media/stations/$name/image/original'
-    | '/media/types/$code/image/original'
     | '/media/incidents/$id/map/original/$version'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -246,9 +225,7 @@ export interface FileRouteTypes {
     | '/media/incidents/$id/map'
     | '/media/incidents/$id/og'
     | '/media/stations/$name/image'
-    | '/media/types/$code/image'
     | '/media/stations/$name/image/original'
-    | '/media/types/$code/image/original'
     | '/media/incidents/$id/map/original/$version'
   id:
     | '__root__'
@@ -269,9 +246,7 @@ export interface FileRouteTypes {
     | '/media/incidents/$id/map'
     | '/media/incidents/$id/og'
     | '/media/stations/$name/image'
-    | '/media/types/$code/image'
     | '/media/stations/$name/image/original'
-    | '/media/types/$code/image/original'
     | '/media/incidents/$id/map/original/$version'
   fileRoutesById: FileRoutesById
 }
@@ -288,7 +263,6 @@ export interface RootRouteChildren {
   MediaIncidentsIdMapRoute: typeof MediaIncidentsIdMapRouteWithChildren
   MediaIncidentsIdOgRoute: typeof MediaIncidentsIdOgRoute
   MediaStationsNameImageRoute: typeof MediaStationsNameImageRouteWithChildren
-  MediaTypesCodeImageRoute: typeof MediaTypesCodeImageRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -412,26 +386,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaStationsNameImageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/media/types/$code/image': {
-      id: '/media/types/$code/image'
-      path: '/media/types/$code/image'
-      fullPath: '/media/types/$code/image'
-      preLoaderRoute: typeof MediaTypesCodeImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/media/stations/$name/image/original': {
       id: '/media/stations/$name/image/original'
       path: '/original'
       fullPath: '/media/stations/$name/image/original'
       preLoaderRoute: typeof MediaStationsNameImageOriginalRouteImport
       parentRoute: typeof MediaStationsNameImageRoute
-    }
-    '/media/types/$code/image/original': {
-      id: '/media/types/$code/image/original'
-      path: '/original'
-      fullPath: '/media/types/$code/image/original'
-      preLoaderRoute: typeof MediaTypesCodeImageOriginalRouteImport
-      parentRoute: typeof MediaTypesCodeImageRoute
     }
     '/media/incidents/$id/map/original/$version': {
       id: '/media/incidents/$id/map/original/$version'
@@ -499,17 +459,6 @@ const MediaStationsNameImageRouteWithChildren =
     MediaStationsNameImageRouteChildren,
   )
 
-interface MediaTypesCodeImageRouteChildren {
-  MediaTypesCodeImageOriginalRoute: typeof MediaTypesCodeImageOriginalRoute
-}
-
-const MediaTypesCodeImageRouteChildren: MediaTypesCodeImageRouteChildren = {
-  MediaTypesCodeImageOriginalRoute: MediaTypesCodeImageOriginalRoute,
-}
-
-const MediaTypesCodeImageRouteWithChildren =
-  MediaTypesCodeImageRoute._addFileChildren(MediaTypesCodeImageRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   IncidentsRoute: IncidentsRouteWithChildren,
@@ -524,7 +473,6 @@ const rootRouteChildren: RootRouteChildren = {
   MediaIncidentsIdMapRoute: MediaIncidentsIdMapRouteWithChildren,
   MediaIncidentsIdOgRoute: MediaIncidentsIdOgRoute,
   MediaStationsNameImageRoute: MediaStationsNameImageRouteWithChildren,
-  MediaTypesCodeImageRoute: MediaTypesCodeImageRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

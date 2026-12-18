@@ -7,5 +7,5 @@ export type IncidentCardItem = {
   incidentTimestamp: string;
   dispatchedStationsCount: number;
   dispatchedVehiclesCount: number;
-  imageUrl: string | null;
+  typeCode: string | null;
 };

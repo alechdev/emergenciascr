@@ -1,31 +1,84 @@
+import { INCIDENT_GLYPHS, getIncidentGlyphKey } from "@/features/shared/ui/incident-type-icon";
+import { getParentIncidentCode, resolveIncidentTypeColor } from "@/lib/incident-type-colors";
+
 import type { MapboxMap } from "./mapbox";
 
-export const DEFAULT_BADGE_ICON_ID = "incident-badge:default";
+export const DEFAULT_BADGE_ICON_ID = "incident-badge:default:light";
 const BADGE_ICON_PREFIX = "incident-badge:";
 
-export function getBadgeIconId(imageUrl: string | null | undefined): string {
-  return imageUrl ? `${BADGE_ICON_PREFIX}${imageUrl}` : DEFAULT_BADGE_ICON_ID;
+type Rgb = { r: number; g: number; b: number };
+
+let colorProbeCtx: CanvasRenderingContext2D | null = null;
+
+/** Normalizes any CSS color (including `oklch(...)` from `styles.css`) to `{ r, g, b }` for Canvas & Mapbox GL. */
+function cssColorToRgb(cssColor: string): Rgb {
+  if (typeof document === "undefined") return { r: 217, g: 119, b: 6 };
+  if (!colorProbeCtx) {
+    const c = document.createElement("canvas");
+    c.width = 1;
+    c.height = 1;
+    colorProbeCtx = c.getContext("2d", { willReadFrequently: true });
+  }
+  if (!colorProbeCtx) return { r: 217, g: 119, b: 6 };
+  colorProbeCtx.clearRect(0, 0, 1, 1);
+  colorProbeCtx.fillStyle = "#d97706";
+  colorProbeCtx.fillStyle = cssColor;
+  colorProbeCtx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = colorProbeCtx.getImageData(0, 0, 1, 1).data;
+  return { r: r ?? 217, g: g ?? 119, b: b ?? 6 };
 }
 
-const loadedImageCache = new Map<string, Promise<HTMLImageElement | null>>();
-
-function loadIconImage(url: string): Promise<HTMLImageElement | null> {
-  const cached = loadedImageCache.get(url);
-  if (cached) return cached;
-
-  const promise = new Promise<HTMLImageElement | null>((resolve) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = url;
-  });
-
-  loadedImageCache.set(url, promise);
-  return promise;
+function mixRgb(base: Rgb, target: Rgb, amount: number): string {
+  const r = Math.round(base.r + (target.r - base.r) * amount);
+  const g = Math.round(base.g + (target.g - base.g) * amount);
+  const b = Math.round(base.b + (target.b - base.b) * amount);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
-function drawBadgeImageData(img: HTMLImageElement | null): ImageData | null {
+const WHITE: Rgb = { r: 255, g: 255, b: 255 };
+const BLACK: Rgb = { r: 12, g: 12, b: 15 };
+
+/**
+ * Resolves a Mapbox-safe `rgb(...)` label color for an unselected incident marker:
+ * slightly brightened on dark/satellite maps so colored labels pop clearly,
+ * slightly deepened on light maps for crisp legibility over bright streets.
+ */
+export function resolveMapLabelColor(code: string | null | undefined, isDarkMap: boolean): string {
+  const cssColor = resolveIncidentTypeColor(code);
+  const rgb = cssColorToRgb(cssColor);
+  return isDarkMap ? mixRgb(rgb, WHITE, 0.28) : mixRgb(rgb, BLACK, 0.16);
+}
+
+export function getBadgeIconId(code: string | null | undefined, isDarkMap = false): string {
+  const glyph = getIncidentGlyphKey(code);
+  const parent = getParentIncidentCode(code) ?? "other";
+  const theme = isDarkMap ? "dark" : "light";
+  return `${BADGE_ICON_PREFIX}${parent}:${glyph}:${theme}`;
+}
+
+function parseIconId(iconId: string): {
+  parent: string;
+  glyph: ReturnType<typeof getIncidentGlyphKey>;
+  isDark: boolean;
+} {
+  if (!iconId.startsWith(BADGE_ICON_PREFIX)) {
+    return { parent: "other", glyph: "warning", isDark: false };
+  }
+  const rest = iconId.slice(BADGE_ICON_PREFIX.length);
+  const [parent = "other", glyph = "warning", theme = "light"] = rest.split(":");
+  const validGlyph = glyph in INCIDENT_GLYPHS ? glyph : "warning";
+  return {
+    parent,
+    glyph: validGlyph as ReturnType<typeof getIncidentGlyphKey>,
+    isDark: theme === "dark"
+  };
+}
+
+function drawBadgeImageData(
+  parentCode: string,
+  glyphKey: ReturnType<typeof getIncidentGlyphKey>,
+  isDark: boolean
+): ImageData | null {
   if (typeof document === "undefined") return null;
   const size = 64;
   const canvas = document.createElement("canvas");
@@ -38,17 +91,27 @@ function drawBadgeImageData(img: HTMLImageElement | null): ImageData | null {
   const cy = size / 2;
   const r = 24;
 
-  // Soft outer drop shadow
+  const baseCss = resolveIncidentTypeColor(parentCode === "other" ? null : parentCode);
+  const baseRgb = cssColorToRgb(baseCss);
+  // On dark/satellite maps, lift luminance slightly for luminous discs
+  const discBase = isDark
+    ? {
+        r: Math.round(baseRgb.r + (255 - baseRgb.r) * 0.18),
+        g: Math.round(baseRgb.g + (255 - baseRgb.g) * 0.18),
+        b: Math.round(baseRgb.b + (255 - baseRgb.b) * 0.18)
+      }
+    : baseRgb;
+
+  // Soft outer drop shadow + full-bleed top-lit colored disc
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
-  ctx.shadowBlur = 8;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.36)";
+  ctx.shadowBlur = 7;
   ctx.shadowOffsetY = 2;
 
-  // Glossy top-lit warm cream circle (gives high contrast to colorful incident icons on both light & dark maps)
-  const grad = ctx.createRadialGradient(cx - 5, cy - 8, 3, cx, cy, r);
-  grad.addColorStop(0, "#ffffff");
-  grad.addColorStop(0.68, "#f7f2e8");
-  grad.addColorStop(1, "#e6dccb");
+  const grad = ctx.createRadialGradient(cx, cy - r * 0.72, r * 0.1, cx, cy, r * 1.15);
+  grad.addColorStop(0, mixRgb(discBase, WHITE, 0.44));
+  grad.addColorStop(0.58, mixRgb(discBase, WHITE, 0));
+  grad.addColorStop(1, mixRgb(discBase, BLACK, 0.2));
 
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -56,26 +119,33 @@ function drawBadgeImageData(img: HTMLImageElement | null): ImageData | null {
   ctx.fill();
   ctx.restore();
 
-  // Crisp outer ring
+  // Crisp outer ring (dark charcoal on dark maps, white on light maps)
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.lineWidth = 3;
-  ctx.strokeStyle = "rgba(24, 24, 27, 0.78)";
+  ctx.strokeStyle = isDark ? "rgba(24, 24, 27, 0.9)" : "rgba(255, 255, 255, 0.96)";
   ctx.stroke();
 
-  if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-    const iconBox = 30;
-    const scale = Math.min(iconBox / img.naturalWidth, iconBox / img.naturalHeight);
-    const w = img.naturalWidth * scale;
-    const h = img.naturalHeight * scale;
-    ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+  // Draw crisp SVG silhouette synchronously via Path2D (supports Phosphor, MDI & Lucide Lab)
+  const glyph = INCIDENT_GLYPHS[glyphKey];
+  const glyphSize = 26 * (glyph.scale ?? 1);
+  const scale = glyphSize / glyph.viewBox;
+  const glyphColor = isDark ? mixRgb(baseRgb, BLACK, 0.78) : "#ffffff";
+  const path = new Path2D(glyph.d);
+  ctx.save();
+  ctx.translate(cx - glyphSize / 2, cy - glyphSize / 2);
+  ctx.scale(scale, scale);
+  if (glyph.strokeWidth) {
+    ctx.strokeStyle = glyphColor;
+    ctx.lineWidth = glyph.strokeWidth;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke(path);
   } else {
-    // Clean amber fallback dot
-    ctx.beginPath();
-    ctx.arc(cx, cy, 9, 0, Math.PI * 2);
-    ctx.fillStyle = "#d97706";
-    ctx.fill();
+    ctx.fillStyle = glyphColor;
+    ctx.fill(path);
   }
+  ctx.restore();
 
   return ctx.getImageData(0, 0, size, size);
 }
@@ -83,33 +153,13 @@ function drawBadgeImageData(img: HTMLImageElement | null): ImageData | null {
 export function registerBadgeIcon(map: MapboxMap, iconId: string) {
   if (map.hasImage(iconId)) return;
 
-  // Register a synchronous fallback immediately so Mapbox never emits missing-image warnings
-  const fallback = drawBadgeImageData(null);
-  if (fallback) {
-    try {
-      map.addImage(iconId, fallback, { pixelRatio: 2 });
-    } catch {
-      // Ignore duplicate race
-    }
-  }
+  const { parent, glyph, isDark } = parseIconId(iconId);
+  const imageData = drawBadgeImageData(parent, glyph, isDark);
+  if (!imageData) return;
 
-  if (iconId === DEFAULT_BADGE_ICON_ID || !iconId.startsWith(BADGE_ICON_PREFIX)) {
-    return;
+  try {
+    map.addImage(iconId, imageData, { pixelRatio: 2 });
+  } catch {
+    // Ignore duplicate race
   }
-
-  const url = iconId.slice(BADGE_ICON_PREFIX.length);
-  void loadIconImage(url).then((img) => {
-    if (!img) return;
-    const imageData = drawBadgeImageData(img);
-    if (!imageData) return;
-    try {
-      if (map.hasImage(iconId)) {
-        map.updateImage(iconId, imageData);
-      } else {
-        map.addImage(iconId, imageData, { pixelRatio: 2 });
-      }
-    } catch {
-      // Ignore if map was removed or style changed
-    }
-  });
 }

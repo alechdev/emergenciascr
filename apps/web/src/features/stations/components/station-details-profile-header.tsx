@@ -170,7 +170,7 @@ export function StationDetailsProfileHeader({
         />
       </div>
 
-      {/* Identity, social-style bio info, counts, and Apple Maps-style action row */}
+      {/* Identity, social-style bio info, counts, and action row */}
       <div className="mt-4 sm:px-4">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
           Estación de Bomberos {station.displayName}
@@ -277,7 +277,7 @@ export function StationDetailsProfileHeader({
           </button>
         </div>
 
-        {/* Apple Maps-style action button row */}
+        {/* Action button row */}
         {hasAnyAction && (
           <div className="mt-4 flex items-stretch gap-2 sm:max-w-lg sm:gap-2.5">
             {hasCoordinates && (

@@ -9,7 +9,7 @@ import {
   setServerFnCacheControl
 } from "@/features/shared/server/cache-control";
 
-import type { IncidentCardItem } from "@/features/incidents/components/card";
+import type { IncidentCardItem } from "@/features/incidents/lib/types";
 
 const LATEST_INCIDENTS_PAGE_SIZE = 5;
 const HOURS_12_MS = 12 * 60 * 60 * 1000;

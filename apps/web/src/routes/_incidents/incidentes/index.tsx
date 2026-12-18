@@ -15,7 +15,7 @@ import {
   IncidentsQuickChips,
   IncidentsSearchInput,
   IncidentsSummaryBar
-} from "@/features/incidents/components/search/apple-maps-controls";
+} from "@/features/incidents/components/search/map-search-controls";
 import {
   SelectedIncidentBody,
   SelectedIncidentCard,
@@ -293,7 +293,7 @@ function IncidentesPage() {
         })}
       />
 
-      {/* Full-bleed Apple Maps-style canvas */}
+      {/* Full-bleed map canvas */}
       <div className="absolute inset-0">
         <IncidentsMap
           highlightedIncidentId={hoveredIncidentId}
@@ -374,7 +374,7 @@ function IncidentesPage() {
 
       {isCompactLayout && (
         <>
-          {/* Base mobile 3-snap Apple Maps drawer (search & results) */}
+          {/* Base mobile 3-snap drawer (search & results) */}
           <MobileBottomSheet
             snap={mobileSnap}
             onSnapChange={setMobileSnap}

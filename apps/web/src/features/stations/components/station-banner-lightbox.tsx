@@ -206,7 +206,7 @@ export function StationBannerLightbox({
         return next.x === current.x && next.y === current.y ? current : next;
       });
     } else if (event.pointerType !== "mouse") {
-      // Apple Photos-style downward swipe to dismiss on touch when unzoomed.
+      // Downward swipe to dismiss on touch when unzoomed.
       // Track every move so reversing the swipe cancels the dismissal.
       setSwipeY(Math.max(0, dy));
     }
@@ -277,7 +277,7 @@ export function StationBannerLightbox({
               Mapa de cobertura — Estación de Bomberos {displayName}
             </DialogPrimitive.Title>
 
-            {/* Floating minimal Apple-style translucent top controls */}
+            {/* Floating minimal translucent top controls */}
             <div
               className={cn(
                 "pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 p-4 transition-opacity duration-200 sm:p-5",

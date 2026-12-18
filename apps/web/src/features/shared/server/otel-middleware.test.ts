@@ -36,8 +36,6 @@ const ROUTE_CASES: Array<[pathname: string, route: string, kind: WebRouteKind]> 
   ["/media/incidents/42/map/original/7", "/media/incidents/$id/map/original/$version", "media"],
   ["/media/stations/rio-virilla/image", "/media/stations/$name/image", "media"],
   ["/media/stations/rio-virilla/image/original", "/media/stations/$name/image/original", "media"],
-  ["/media/types/deslizamiento/image", "/media/types/$code/image", "media"],
-  ["/media/types/deslizamiento/image/original", "/media/types/$code/image/original", "media"],
   ["/sitemap.xml", "/sitemap.xml", "sitemap"],
   ["/sitemap-pages.xml", "/sitemap-pages.xml", "sitemap"],
   ["/sitemap-incidents-2026-01.xml", "/sitemap-incidents-{$yearMonth}.xml", "sitemap"],

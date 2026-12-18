@@ -493,7 +493,7 @@ export function IncidentsQuickChips({
         }
       }}
       className={cn(
-        "flex items-center gap-1.5 overflow-x-auto pb-0.5 select-none [scrollbar-width:none] sm:cursor-grab sm:active:cursor-grabbing [&::-webkit-scrollbar]:hidden",
+        "flex [scrollbar-width:none] items-center gap-1.5 overflow-x-auto pb-0.5 select-none sm:cursor-grab sm:active:cursor-grabbing [&::-webkit-scrollbar]:hidden",
         className
       )}>
       {useMobileFilterSheet ? (

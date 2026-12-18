@@ -35,7 +35,7 @@ export function buildImgproxyUrl(
   return `${normalizeBaseUrl(getMediaEnv().IMGPROXY_BASE_URL)}/${signature}${path}`;
 }
 
-/** Original media endpoints imgproxy fetches from, e.g. `types/6.1/image/original`. */
+/** Original media endpoints imgproxy fetches from, e.g. `stations/central/image/original`. */
 export function buildOriginalSourceUrl(mediaPath: string): string {
   const baseUrl = getInternalWebBaseUrl();
   const path = mediaPath.replace(/^\/+/, "");

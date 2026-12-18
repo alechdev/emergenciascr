@@ -1,4 +1,3 @@
-import { WarningIcon } from "@phosphor-icons/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
@@ -14,6 +13,8 @@ import {
   assignMobileCalloutSlots,
   separateOverlappingPoints
 } from "@/features/homepage/lib/mobile-map-layout";
+import { IncidentTypeBadge } from "@/features/shared/ui/incident-type-icon";
+import { getIncidentTypeColorVar } from "@/lib/incident-type-colors";
 import { cn } from "@/lib/utils";
 
 export type HeroMapPing = {
@@ -21,7 +22,7 @@ export type HeroMapPing = {
   slug: string;
   title: string;
   stationName: string | null;
-  imageUrl?: string | null;
+  typeCode?: string | null;
   latitude: number;
   longitude: number;
   isOpen?: boolean;
@@ -130,11 +131,6 @@ function findProvinceName(lon: number, lat: number): string | null {
   }
   return null;
 }
-
-const GLOSSY_BUBBLE_STYLE = {
-  background: "radial-gradient(circle at 35% 22%, #ffffff 0%, #f7f2e8 68%, #e6dccb 100%)",
-  boxShadow: "inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.08)"
-} as const;
 
 export function CostaRicaPreviewMap({
   pings = [],
@@ -270,22 +266,10 @@ export function CostaRicaPreviewMap({
                   top: `${(pin.y / MOBILE_H) * 100}%`
                 }}
                 className="pointer-events-auto absolute z-10 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full">
-                <span
-                  aria-hidden="true"
-                  style={GLOSSY_BUBBLE_STYLE}
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-zinc-900/75 shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:border-zinc-900">
-                  {pin.imageUrl ? (
-                    <img
-                      src={pin.imageUrl}
-                      alt=""
-                      aria-hidden="true"
-                      className="size-4 object-contain"
-                      draggable={false}
-                    />
-                  ) : (
-                    <span className="size-2 rounded-full bg-amber-600" />
-                  )}
-                </span>
+                <IncidentTypeBadge
+                  code={pin.typeCode}
+                  size="sm"
+                />
               </Link>
 
               {/* Perimeter callout bubble */}
@@ -338,7 +322,7 @@ export function CostaRicaPreviewMap({
           </g>
         </svg>
 
-        {/* Interactive badge bubbles & Apple Maps-style active balloon pin (matching /incidentes) */}
+        {/* Interactive badge bubbles & active balloon pin (matching /incidentes) */}
         <div className="pointer-events-none absolute inset-0">
           {projectedDesktopPings.map((ping) => {
             const isActive = ping.id === activeIncidentId;
@@ -371,16 +355,16 @@ export function CostaRicaPreviewMap({
                   )}>
                   {isActive ? (
                     <>
-                      {/* Active coordinate anchor dot */}
+                      {/* Active coordinate anchor dot (matches incident category color) */}
                       <span
                         aria-hidden="true"
-                        className="size-2 rounded-full border-[1.5px] border-white shadow-xs dark:border-zinc-900"
+                        className="size-2.5 rounded-full border-[1.5px] border-white shadow-xs dark:border-zinc-900"
                         style={{
-                          backgroundColor: ping.isOpen ? "#ef4444" : "#d97706"
+                          backgroundColor: getIncidentTypeColorVar(ping.typeCode)
                         }}
                       />
 
-                      {/* Glossy balloon pin anchored above the coordinate */}
+                      {/* Glossy full-bleed balloon pin anchored above the coordinate */}
                       <motion.div
                         key={`balloon-${ping.id}`}
                         aria-hidden="true"
@@ -414,25 +398,12 @@ export function CostaRicaPreviewMap({
                               }
                         }
                         className="pointer-events-none absolute bottom-1/2 left-1/2 mb-1 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.34)] will-change-transform">
-                        <div
-                          className="relative z-10 flex size-12 items-center justify-center rounded-full border-2 border-white p-2 dark:border-zinc-900"
-                          style={GLOSSY_BUBBLE_STYLE}>
-                          {ping.imageUrl ? (
-                            <img
-                              src={ping.imageUrl}
-                              alt=""
-                              aria-hidden="true"
-                              className="size-7 object-contain"
-                              draggable={false}
-                            />
-                          ) : (
-                            <WarningIcon
-                              className="size-6 text-amber-600"
-                              weight="fill"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </div>
+                        <IncidentTypeBadge
+                          code={ping.typeCode}
+                          size="balloon"
+                          ring="none"
+                          className="relative z-10 border-2 border-white dark:border-zinc-900"
+                        />
 
                         <svg
                           width="14"
@@ -447,32 +418,23 @@ export function CostaRicaPreviewMap({
                           />
                           <path
                             d="M3.2 0C5.3 0.5 6.8 3 8 6.4C9.2 3 10.7 0.5 12.8 0H3.2Z"
-                            fill="#e6dccb"
+                            style={{
+                              fill: `color-mix(in oklab, ${getIncidentTypeColorVar(ping.typeCode)} 84%, black)`
+                            }}
                           />
                         </svg>
                       </motion.div>
                     </>
                   ) : (
-                    /* Idle glossy badge bubble (matching /incidentes badge-icons.ts) */
-                    <span
-                      aria-hidden="true"
-                      style={GLOSSY_BUBBLE_STYLE}
+                    /* Idle full-bleed badge bubble */
+                    <IncidentTypeBadge
+                      code={ping.typeCode}
+                      size="md"
                       className={cn(
-                        "flex size-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-zinc-900/75 shadow-[0_2px_6px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-150 dark:border-zinc-900",
+                        "transition-[opacity,transform] duration-150",
                         isDimmed ? "scale-90 opacity-45" : "opacity-100"
-                      )}>
-                      {ping.imageUrl ? (
-                        <img
-                          src={ping.imageUrl}
-                          alt=""
-                          aria-hidden="true"
-                          className="size-5 object-contain"
-                          draggable={false}
-                        />
-                      ) : (
-                        <span className="size-2 rounded-full bg-amber-600" />
                       )}
-                    </span>
+                    />
                   )}
                 </button>
               </div>

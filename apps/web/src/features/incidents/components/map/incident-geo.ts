@@ -1,6 +1,6 @@
 import { formatIncidentMapLabel } from "@/features/incidents/components/selected-map-pin";
 
-import { getBadgeIconId } from "./badge-icons";
+import { getBadgeIconId, resolveMapLabelColor } from "./badge-icons";
 import { prefersReducedMotion } from "./mapbox";
 
 import type { MapboxMap } from "./mapbox";
@@ -19,6 +19,7 @@ export type IncidentPointFeature = {
     title: string;
     mapLabel: string;
     iconId: string;
+    labelColor: string;
     dispatchedCount: number;
   };
 };
@@ -35,7 +36,10 @@ export function hasMappableCoordinates(longitude: number, latitude: number): boo
   );
 }
 
-export function toFeatureCollection(incidents: IncidentListItem[]): IncidentFeatureCollection {
+export function toFeatureCollection(
+  incidents: IncidentListItem[],
+  isDarkMap = false
+): IncidentFeatureCollection {
   const features: IncidentPointFeature[] = [];
 
   for (const incident of incidents) {
@@ -57,7 +61,8 @@ export function toFeatureCollection(incidents: IncidentListItem[]): IncidentFeat
         isOpen: incident.isOpen,
         title: incident.title,
         mapLabel: formatIncidentMapLabel(incident),
-        iconId: getBadgeIconId(incident.imageUrl),
+        iconId: getBadgeIconId(incident.typeCode, isDarkMap),
+        labelColor: resolveMapLabelColor(incident.typeCode, isDarkMap),
         dispatchedCount: incident.dispatchedStationsCount + incident.dispatchedVehiclesCount
       }
     });

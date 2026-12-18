@@ -1,6 +1,7 @@
 import { FireTruckIcon, GarageIcon, WarningIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
+import { IncidentTypeBadge } from "@/features/shared/ui/incident-type-icon";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 import { formatRelativeTime } from "@/lib/utils";
 import { Route } from "@/routes/_incidents/incidentes";
@@ -93,17 +94,11 @@ export function IncidentsFeedRows({
       {incidents.map((incident) => {
         const rowContent = (
           <>
-            {incident.imageUrl && (
-              <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/65 p-1.5 shadow-(--shadow-tactile-recessed)">
-                <img
-                  src={incident.imageUrl}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  className="size-full object-contain"
-                />
-              </div>
-            )}
+            <IncidentTypeBadge
+              code={incident.typeCode}
+              size="md"
+              className="mt-0.5"
+            />
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">

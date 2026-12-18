@@ -164,7 +164,7 @@ export function ensureIncidentLayers(
   // Layer order matters for Mapbox symbol placement (placed top-to-bottom):
   // 1. Cluster counts (top) & incident icons place first and register their collision boxes.
   // 2. Incident labels (below icons) only appear when their centered-below box doesn't collide
-  //    with ANY icon, cluster, or other label — matching Apple Maps' progressive label reveal.
+  //    with ANY icon, cluster, or other label for progressive label reveal.
   const isDarkMap = styleMode === "satellite";
   if (!map.getLayer(POINT_LABEL_LAYER_ID)) {
     map.addLayer({
@@ -185,9 +185,9 @@ export function ensureIncidentLayers(
         "text-ignore-placement": false
       },
       paint: {
-        "text-color": isDarkMap ? "#f5f5f4" : "#1c1917",
-        "text-halo-color": isDarkMap ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.94)",
-        "text-halo-width": 1.75,
+        "text-color": ["coalesce", ["get", "labelColor"], isDarkMap ? "#f5f5f4" : "#1c1917"],
+        "text-halo-color": isDarkMap ? "rgba(12, 12, 12, 0.92)" : "rgba(255, 255, 255, 0.96)",
+        "text-halo-width": 1.85,
         "text-emissive-strength": 1
       }
     });

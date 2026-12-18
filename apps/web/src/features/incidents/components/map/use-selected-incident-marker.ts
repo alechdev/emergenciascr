@@ -37,7 +37,7 @@ export function useSelectedIncidentMarker({
     marker.setLngLat([selectedIncidentLng, selectedIncidentLat]);
   }, [selectedIncidentLng, selectedIncidentLat]);
 
-  // Mount a single Mapbox Marker for the selected incident's animated Apple Maps balloon pin
+  // Mount a single Mapbox Marker for the selected incident's animated balloon pin
   useEffect(() => {
     const map = mapRef.current;
     const mapboxgl = window.mapboxgl;

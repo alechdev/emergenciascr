@@ -14,6 +14,7 @@ import {
   getCostaRicaDateParts,
   startOfCostaRicaDay,
   startOfCostaRicaHour,
+  startOfCostaRicaMonth,
   startOfCostaRicaYear
 } from "@emergenciascr/lib/costa-rica-time";
 import { and, desc, gte, lt } from "drizzle-orm";
@@ -22,7 +23,8 @@ import {
   costaRicaDayKey,
   costaRicaDayOfWeek,
   costaRicaHourKey,
-  costaRicaHourOfDay
+  costaRicaHourOfDay,
+  costaRicaMonthKey
 } from "./costa-rica-time";
 
 // ============================================================================
@@ -655,5 +657,150 @@ export async function getSystemOverview() {
     stationCount: stationCount[0]?.count ?? 0,
     activeVehicleCount: activeVehicleCount[0]?.count ?? 0,
     avgResponseTimeMinutes: avgResult.rows?.[0]?.avg_response_time_minutes ?? null
+  };
+}
+
+// ============================================================================
+// Monthly Incidents by Parent Type (Last 12 Months)
+// ============================================================================
+
+export type MonthlyIncidentsParentType = {
+  code: string;
+  name: string;
+  total: number;
+};
+
+export type MonthlyIncidentsBucket = {
+  monthKey: string;
+  isCurrentMonth: boolean;
+  total: number;
+  countsByCode: Record<string, number>;
+};
+
+export type PeriodComparison = {
+  current: number;
+  previous: number;
+};
+
+export type MonthlyIncidentsByParentTypeResult = {
+  months: MonthlyIncidentsBucket[];
+  parentTypes: MonthlyIncidentsParentType[];
+  total: number;
+  monthlyComparison: PeriodComparison;
+  yearlyComparison: PeriodComparison;
+};
+
+export async function getMonthlyIncidentsByParentType(
+  now: Date = new Date(),
+  database: Database = db
+): Promise<MonthlyIncidentsByParentTypeResult> {
+  const { year, month } = getCostaRicaDateParts(now);
+  const startDate = startOfCostaRicaMonth(year, month - 11);
+  const endDate = startOfCostaRicaMonth(year, month + 1);
+
+  const monthKeys: string[] = [];
+  for (let offset = -11; offset <= 0; offset++) {
+    const instant = startOfCostaRicaMonth(year, month + offset);
+    const parts = getCostaRicaDateParts(instant);
+    monthKeys.push(
+      `${String(parts.year).padStart(4, "0")}-${String(parts.month).padStart(2, "0")}`
+    );
+  }
+  const currentMonthKey = monthKeys[monthKeys.length - 1]!;
+
+  const incidentMonth = costaRicaMonthKey(incidents.incidentTimestamp);
+  const parentCodeExpr = sql<string>`coalesce(${incidents.incidentCode}, ${incidents.dispatchIncidentCode}, 'unknown')`;
+
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const nowMs = now.getTime();
+  const last30Start = new Date(nowMs - 30 * DAY_MS);
+  const prev30Start = new Date(nowMs - 60 * DAY_MS);
+  const last365Start = new Date(nowMs - 365 * DAY_MS);
+  const prev365Start = new Date(nowMs - 730 * DAY_MS);
+
+  const [rows, parentTypeRows, comparisonRows] = await Promise.all([
+    database
+      .select({
+        monthKey: incidentMonth,
+        code: parentCodeExpr,
+        count: sql<number>`count(*)::int`
+      })
+      .from(incidents)
+      .where(
+        and(gte(incidents.incidentTimestamp, startDate), lt(incidents.incidentTimestamp, endDate))
+      )
+      .groupBy(incidentMonth, parentCodeExpr),
+
+    database
+      .select({
+        code: incidentTypes.incidentCode,
+        name: incidentTypes.name
+      })
+      .from(incidentTypes)
+      .where(sql`${incidentTypes.parentId} IS NULL`),
+
+    database
+      .select({
+        last30: sql<number>`count(*) filter (where ${incidents.incidentTimestamp} >= ${last30Start} and ${incidents.incidentTimestamp} <= ${now})::int`,
+        prev30: sql<number>`count(*) filter (where ${incidents.incidentTimestamp} >= ${prev30Start} and ${incidents.incidentTimestamp} < ${last30Start})::int`,
+        last365: sql<number>`count(*) filter (where ${incidents.incidentTimestamp} >= ${last365Start} and ${incidents.incidentTimestamp} <= ${now})::int`,
+        prev365: sql<number>`count(*) filter (where ${incidents.incidentTimestamp} >= ${prev365Start} and ${incidents.incidentTimestamp} < ${last365Start})::int`
+      })
+      .from(incidents)
+      .where(
+        and(
+          gte(incidents.incidentTimestamp, prev365Start),
+          sql`${incidents.incidentTimestamp} <= ${now}`
+        )
+      )
+  ]);
+
+  const comparison = comparisonRows[0];
+
+  const typeNames = new Map(parentTypeRows.map((row) => [row.code, row.name]));
+  const bucketMap = new Map<string, MonthlyIncidentsBucket>(
+    monthKeys.map((monthKey) => [
+      monthKey,
+      {
+        monthKey,
+        isCurrentMonth: monthKey === currentMonthKey,
+        total: 0,
+        countsByCode: {}
+      }
+    ])
+  );
+  const totalsByCode = new Map<string, number>();
+  let total = 0;
+
+  for (const row of rows) {
+    const bucket = bucketMap.get(row.monthKey);
+    if (!bucket) continue;
+    const countVal = Number(row.count);
+    bucket.countsByCode[row.code] = (bucket.countsByCode[row.code] ?? 0) + countVal;
+    bucket.total += countVal;
+    totalsByCode.set(row.code, (totalsByCode.get(row.code) ?? 0) + countVal);
+    total += countVal;
+  }
+
+  const parentTypes: MonthlyIncidentsParentType[] = Array.from(totalsByCode.entries())
+    .map(([code, codeTotal]) => ({
+      code,
+      name: typeNames.get(code) ?? "Otros incidentes",
+      total: codeTotal
+    }))
+    .sort((a, b) => b.total - a.total);
+
+  return {
+    months: monthKeys.map((monthKey) => bucketMap.get(monthKey)!),
+    parentTypes,
+    total,
+    monthlyComparison: {
+      current: Number(comparison?.last30 ?? 0),
+      previous: Number(comparison?.prev30 ?? 0)
+    },
+    yearlyComparison: {
+      current: Number(comparison?.last365 ?? 0),
+      previous: Number(comparison?.prev365 ?? 0)
+    }
   };
 }

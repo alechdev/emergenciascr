@@ -78,8 +78,8 @@
   --shadow-xl: 0px 12px 24px -6px hsl(0 0% 0% / 0.12), 0px 6px 10px -4px hsl(0 0% 0% / 0.06);
   --shadow-2xl: 0px 20px 36px -8px hsl(0 0% 0% / 0.2);
   --shadow-tactile:
-    inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(0 0 0 / 6%),
-    0 1px 2px oklch(0 0 0 / 8%), 0 2px 6px -2px oklch(0 0 0 / 5%);
+    inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(0 0 0 / 6%), 0 1px 2px oklch(0 0 0 / 8%),
+    0 2px 6px -2px oklch(0 0 0 / 5%);
   --shadow-tactile-primary:
     inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 -1px 0 oklch(0 0 0 / 18%),
     0 1px 2px oklch(0 0 0 / 16%), 0 3px 8px -2px oklch(0.67 0.16 58 / 28%);
@@ -111,6 +111,21 @@
   --chart-marker-foreground: oklch(0.3 0.01 95);
   --chart-ring-background: oklch(0.9 0.005 95 / 0.25);
   --chart-label: oklch(0.45 0.01 95);
+
+  /* Incident parent-type semantic colors (Bomberos SIGAE level-1 codes) */
+  --incident-type-1: oklch(0.58 0.22 25); /* Fuego — crimson red */
+  --incident-type-2: oklch(0.55 0.19 255); /* Agua — ocean blue */
+  --incident-type-3: oklch(0.58 0.14 215); /* Aire — sky cyan */
+  --incident-type-4: oklch(0.56 0.14 60); /* Tierra — terracotta ochre */
+  --incident-type-5: oklch(0.54 0.22 293); /* Fisicoquímicas — electric violet */
+  --incident-type-6: oklch(0.53 0.16 148); /* Rescates — rescue emerald */
+  --incident-type-7: oklch(0.51 0.19 272); /* Vehículos de transporte — cobalt indigo */
+  --incident-type-8: oklch(0.58 0.21 355); /* Pre-hospitalaria — medical rose */
+  --incident-type-9: oklch(0.53 0.015 65); /* Otros incidentes — warm stone */
+  --incident-type-10: oklch(0.55 0.13 178); /* Servicios especiales — civic teal */
+  --incident-type-11: oklch(0.56 0.025 250); /* Servicios declinados — cool slate */
+  --incident-type-98: oklch(0.62 0.008 260); /* Boleta fantasma — muted zinc */
+  --incident-type-other: var(--incident-type-9);
 }
 
 .dark {
@@ -192,12 +207,28 @@
   --chart-marker-foreground: oklch(0.92 0.004 95);
   --chart-ring-background: oklch(0.35 0.01 95 / 0.25);
   --chart-label: oklch(0.75 0.01 95);
+
+  /* Incident parent-type semantic colors (dark-tuned for contrast & glow) */
+  --incident-type-1: oklch(0.65 0.21 25); /* Fuego */
+  --incident-type-2: oklch(0.66 0.18 250); /* Agua */
+  --incident-type-3: oklch(0.72 0.14 210); /* Aire */
+  --incident-type-4: oklch(0.68 0.14 62); /* Tierra */
+  --incident-type-5: oklch(0.67 0.21 295); /* Fisicoquímicas */
+  --incident-type-6: oklch(0.68 0.18 148); /* Rescates */
+  --incident-type-7: oklch(0.66 0.18 272); /* Vehículos de transporte */
+  --incident-type-8: oklch(0.69 0.19 355); /* Pre-hospitalaria */
+  --incident-type-9: oklch(0.68 0.012 65); /* Otros incidentes */
+  --incident-type-10: oklch(0.69 0.13 178); /* Servicios especiales */
+  --incident-type-11: oklch(0.66 0.022 250); /* Servicios declinados */
+  --incident-type-98: oklch(0.56 0.008 260); /* Boleta fantasma */
+  --incident-type-other: var(--incident-type-9);
 }
 
 @theme inline {
   --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   --font-serif: "Franziska", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
   --color-background: var(--background);
@@ -230,6 +261,19 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-incident-type-1: var(--incident-type-1);
+  --color-incident-type-2: var(--incident-type-2);
+  --color-incident-type-3: var(--incident-type-3);
+  --color-incident-type-4: var(--incident-type-4);
+  --color-incident-type-5: var(--incident-type-5);
+  --color-incident-type-6: var(--incident-type-6);
+  --color-incident-type-7: var(--incident-type-7);
+  --color-incident-type-8: var(--incident-type-8);
+  --color-incident-type-9: var(--incident-type-9);
+  --color-incident-type-10: var(--incident-type-10);
+  --color-incident-type-11: var(--incident-type-11);
+  --color-incident-type-98: var(--incident-type-98);
+  --color-incident-type-other: var(--incident-type-other);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -677,7 +721,6 @@ html body[data-scroll-locked] {
       line-height: var(--text-5xl--line-height);
     }
   }
-
 }
 
 /* Incident detail article body */
@@ -817,11 +860,7 @@ html body[data-scroll-locked] {
   background-color: #facc15;
   background-image:
     linear-gradient(rgb(17 17 17 / 0.66), rgb(17 17 17 / 0.66)),
-    repeating-linear-gradient(
-      -45deg,
-      rgb(24 24 27 / 0.96) 0 10px,
-      rgb(250 204 21 / 0.98) 10px 20px
-    );
+    repeating-linear-gradient(-45deg, rgb(24 24 27 / 0.96) 0 10px, rgb(250 204 21 / 0.98) 10px 20px);
 }
 
 .incident-popup-warning-copy {

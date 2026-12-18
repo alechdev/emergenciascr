@@ -54,9 +54,7 @@ const isoDateTimeSearchParam = z.iso.datetime({ offset: true }).optional().catch
 const COMPACT_LAYOUT_MEDIA_QUERY = "(max-width: 639px)";
 
 function useIsCompactLayout(): boolean {
-  const [isCompactLayout, setIsCompactLayout] = useState(() =>
-    typeof window === "undefined" ? false : window.matchMedia(COMPACT_LAYOUT_MEDIA_QUERY).matches
-  );
+  const [isCompactLayout, setIsCompactLayout] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(COMPACT_LAYOUT_MEDIA_QUERY);
@@ -85,7 +83,7 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
     span: mapSpanSearchParam,
     incidente: z.coerce.number().int().positive().optional().catch(undefined)
   }),
-  ssr: false,
+  ssr: true,
   staleTime: Infinity,
   loaderDeps: ({ search }) => ({
     sort: search.sort,
@@ -98,10 +96,12 @@ export const Route = createFileRoute("/_incidents/incidentes/")({
     center: search.center,
     span: search.span
   }),
-  loader: ({ context, deps }) => {
-    void context.queryClient.prefetchQuery(getIncidentsQueryOptions(deps));
-    void context.queryClient.prefetchQuery(filterStationsQueryOptions());
-    void context.queryClient.prefetchQuery(incidentTypesQueryOptions());
+  loader: async ({ context, deps }) => {
+    await Promise.allSettled([
+      context.queryClient.ensureQueryData(getIncidentsQueryOptions(deps)),
+      context.queryClient.ensureQueryData(filterStationsQueryOptions()),
+      context.queryClient.ensureQueryData(incidentTypesQueryOptions())
+    ]);
   },
   head: () => {
     const incidentsUrl = `${SITE_URL}/incidentes`;
@@ -320,7 +320,7 @@ function IncidentesPage() {
               </div>
             ) : (
               <>
-                <h1 className="sr-only">Incidentes</h1>
+                <h1 className="sr-only">Incidentes de Bomberos en Costa Rica</h1>
                 <div className="flex shrink-0 flex-col gap-2.5 border-b border-border/60 p-3.5">
                   <div className="flex items-center gap-2">
                     <IncidentsSearchInput

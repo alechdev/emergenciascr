@@ -2,7 +2,6 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createDatabase } from "../../src/client";
 import { sql } from "../../src/operators";
-import { getSitemapIncidentMonths, getSitemapIncidentsByMonth } from "../../src/queries/sitemap";
 import { getStationIncidentsPerDay } from "../../src/queries/stations";
 import {
   getDailyIncidents,
@@ -168,18 +167,6 @@ describe.skipIf(!TEST_DATABASE_URL)("Costa Rica time buckets", () => {
 
       const recap2027 = await getYearRecap(2027, db);
       expect(recap2027.topIncidentDays).toEqual([{ date: "2027-01-01", count: 1 }]);
-    });
-
-    it("puts incidents in the sitemap month they were reported in Costa Rica", async () => {
-      const months = await getSitemapIncidentMonths(db);
-      expect(months.map((row) => row.month)).toEqual(["2027-01", "2026-12", "2026-10"]);
-
-      const ids = async (yearMonth: string) =>
-        (await getSitemapIncidentsByMonth(yearMonth, db)).map((row) => row.id).sort();
-      expect(await ids("2026-10")).toEqual([1, 2]);
-      expect(await ids("2026-11")).toEqual([]);
-      expect(await ids("2026-12")).toEqual([3]);
-      expect(await ids("2027-01")).toEqual([4]);
     });
   });
 });

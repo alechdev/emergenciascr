@@ -53,19 +53,23 @@ export const Route = createFileRoute("/_dashboard/")({
       context.queryClient.ensureQueryData(incidentArchiveSummaryQueryOptions())
     ]);
   },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: SITE_URL },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      { name: "twitter:url", content: SITE_URL }
-    ],
-    links: [{ rel: "canonical", href: SITE_URL }]
-  }),
+  head: () => {
+    const homeUrl = `${SITE_URL}/`;
+
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: homeUrl },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:url", content: homeUrl }
+      ],
+      links: [{ rel: "canonical", href: homeUrl }]
+    };
+  },
   component: HomePage
 });
 

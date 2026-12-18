@@ -1,7 +1,3 @@
-import {
-  getIncidentRobotsContent,
-  isIncidentIndexable
-} from "@emergenciascr/lib/incident-indexability";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
@@ -98,19 +94,6 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
     if (!loaderData) return {};
     const { incident, stations } = loaderData;
 
-    const dispatchedStationsCount = stations.length;
-    const dispatchedVehiclesCount = stations.reduce(
-      (acc, station) => acc + station.vehicles.length,
-      0
-    );
-    const totalDispatched = dispatchedStationsCount + dispatchedVehiclesCount;
-    const indexable = isIncidentIndexable({
-      isOpen: incident.isOpen,
-      incidentTimestamp: incident.incidentTimestamp,
-      totalDispatched
-    });
-    const robotsContent = getIncidentRobotsContent(indexable);
-
     const description = buildIncidentDescription(incident, stations);
 
     const titleWithLocation = incident.headline;
@@ -121,13 +104,8 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
       meta: [
         { title: `${titleWithLocation} | EE-${incident.EEConsecutive}` },
         { name: "description", content: description },
-        { name: "robots", content: robotsContent },
-        {
-          name: "googlebot",
-          content: indexable
-            ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-            : "noindex, follow"
-        },
+        { name: "robots", content: "noindex, follow" },
+        { name: "googlebot", content: "noindex, follow" },
         { property: "og:title", content: titleWithLocation },
         { property: "og:description", content: description },
         { property: "og:url", content: fullUrl },

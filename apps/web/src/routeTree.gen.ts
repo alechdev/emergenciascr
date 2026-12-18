@@ -11,10 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as IncidentsRouteImport } from './routes/_incidents'
-import { Route as SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport } from './routes/sitemap-incidents-{$yearMonth}[.]xml'
-import { Route as SitemapIncidentsDotxmlRouteImport } from './routes/sitemap-incidents[.]xml'
-import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
-import { Route as SitemapStationsDotxmlRouteImport } from './routes/sitemap-stations[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known/api-catalog'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
@@ -35,27 +31,6 @@ const DashboardRoute = DashboardRouteImport.update({
 } as any)
 const IncidentsRoute = IncidentsRouteImport.update({
   id: '/_incidents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapIncidentsChar123yearMonthChar125DotxmlRoute =
-  SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport.update({
-    id: '/sitemap-incidents-{$yearMonth}.xml',
-    path: '/sitemap-incidents-{$yearMonth}.xml',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SitemapIncidentsDotxmlRoute = SitemapIncidentsDotxmlRouteImport.update({
-  id: '/sitemap-incidents.xml',
-  path: '/sitemap-incidents.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
-  id: '/sitemap-pages.xml',
-  path: '/sitemap-pages.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapStationsDotxmlRoute = SitemapStationsDotxmlRouteImport.update({
-  id: '/sitemap-stations.xml',
-  path: '/sitemap-stations.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -130,10 +105,6 @@ const MediaIncidentsIdMapOriginalVersionRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
-  '/sitemap-incidents-{$yearMonth}.xml': typeof SitemapIncidentsChar123yearMonthChar125DotxmlRoute
-  '/sitemap-incidents.xml': typeof SitemapIncidentsDotxmlRoute
-  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
-  '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/media/og': typeof MediaOgRoute
@@ -149,10 +120,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof DashboardIndexRoute
-  '/sitemap-incidents-{$yearMonth}.xml': typeof SitemapIncidentsChar123yearMonthChar125DotxmlRoute
-  '/sitemap-incidents.xml': typeof SitemapIncidentsDotxmlRoute
-  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
-  '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/media/og': typeof MediaOgRoute
@@ -170,10 +137,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_dashboard': typeof DashboardRouteWithChildren
   '/_incidents': typeof IncidentsRouteWithChildren
-  '/sitemap-incidents-{$yearMonth}.xml': typeof SitemapIncidentsChar123yearMonthChar125DotxmlRoute
-  '/sitemap-incidents.xml': typeof SitemapIncidentsDotxmlRoute
-  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
-  '/sitemap-stations.xml': typeof SitemapStationsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/media/og': typeof MediaOgRoute
@@ -192,10 +155,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/sitemap-incidents-{$yearMonth}.xml'
-    | '/sitemap-incidents.xml'
-    | '/sitemap-pages.xml'
-    | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/media/og'
@@ -211,10 +170,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/sitemap-incidents-{$yearMonth}.xml'
-    | '/sitemap-incidents.xml'
-    | '/sitemap-pages.xml'
-    | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/media/og'
@@ -231,10 +186,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_dashboard'
     | '/_incidents'
-    | '/sitemap-incidents-{$yearMonth}.xml'
-    | '/sitemap-incidents.xml'
-    | '/sitemap-pages.xml'
-    | '/sitemap-stations.xml'
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/media/og'
@@ -253,10 +204,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   IncidentsRoute: typeof IncidentsRouteWithChildren
-  SitemapIncidentsChar123yearMonthChar125DotxmlRoute: typeof SitemapIncidentsChar123yearMonthChar125DotxmlRoute
-  SitemapIncidentsDotxmlRoute: typeof SitemapIncidentsDotxmlRoute
-  SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
-  SitemapStationsDotxmlRoute: typeof SitemapStationsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
   MediaOgRoute: typeof MediaOgRoute
@@ -279,34 +226,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof IncidentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-incidents-{$yearMonth}.xml': {
-      id: '/sitemap-incidents-{$yearMonth}.xml'
-      path: '/sitemap-incidents-{$yearMonth}.xml'
-      fullPath: '/sitemap-incidents-{$yearMonth}.xml'
-      preLoaderRoute: typeof SitemapIncidentsChar123yearMonthChar125DotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-incidents.xml': {
-      id: '/sitemap-incidents.xml'
-      path: '/sitemap-incidents.xml'
-      fullPath: '/sitemap-incidents.xml'
-      preLoaderRoute: typeof SitemapIncidentsDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-pages.xml': {
-      id: '/sitemap-pages.xml'
-      path: '/sitemap-pages.xml'
-      fullPath: '/sitemap-pages.xml'
-      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-stations.xml': {
-      id: '/sitemap-stations.xml'
-      path: '/sitemap-stations.xml'
-      fullPath: '/sitemap-stations.xml'
-      preLoaderRoute: typeof SitemapStationsDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -462,11 +381,6 @@ const MediaStationsNameImageRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   IncidentsRoute: IncidentsRouteWithChildren,
-  SitemapIncidentsChar123yearMonthChar125DotxmlRoute:
-    SitemapIncidentsChar123yearMonthChar125DotxmlRoute,
-  SitemapIncidentsDotxmlRoute: SitemapIncidentsDotxmlRoute,
-  SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
-  SitemapStationsDotxmlRoute: SitemapStationsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
   MediaOgRoute: MediaOgRoute,

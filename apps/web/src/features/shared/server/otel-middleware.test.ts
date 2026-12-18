@@ -37,8 +37,6 @@ const ROUTE_CASES: Array<[pathname: string, route: string, kind: WebRouteKind]> 
   ["/media/stations/rio-virilla/image", "/media/stations/$name/image", "media"],
   ["/media/stations/rio-virilla/image/original", "/media/stations/$name/image/original", "media"],
   ["/sitemap.xml", "/sitemap.xml", "sitemap"],
-  ["/sitemap-pages.xml", "/sitemap-pages.xml", "sitemap"],
-  ["/sitemap-incidents-2026-01.xml", "/sitemap-incidents-{$yearMonth}.xml", "sitemap"],
   ["/.well-known/api-catalog", "/.well-known/api-catalog", "other"],
   ["/algo-que-no-existe", "/*", "other"]
 ];

@@ -1,5 +1,5 @@
 import { ArrowsDownUpIcon, MagnifyingGlassIcon, SpinnerIcon, XIcon } from "@phosphor-icons/react";
-import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
@@ -25,7 +25,7 @@ import {
 } from "@/features/shared/ui/select";
 import { Tabs, TabsList, TabsTab } from "@/features/shared/ui/tabs";
 import { StationCard, StationCardSkeleton } from "@/features/stations/components/station-card";
-import { stationsInfiniteListQueryOptions } from "@/features/stations/functions/list-stations";
+import { stationsListQueryOptions } from "@/features/stations/functions/list-stations";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,8 @@ const title = "Estaciones de Bomberos de Costa Rica | Emergencias CR";
 const description =
   "Consulta las estaciones del Cuerpo de Bomberos de Costa Rica: ubicación, código, unidades asignadas y actividad reciente.";
 
-const STATIONS_PER_PAGE = 12;
+const ALL_STATIONS_LIMIT = 500;
+const SKELETON_COUNT = 12;
 
 type StationStatus = "all" | "operative" | "non-operative";
 type StationSort = "name-asc" | "name-desc" | "key-asc" | "key-desc";
@@ -78,9 +79,9 @@ export const Route = createFileRoute("/_dashboard/estaciones/")({
   },
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
-    await context.queryClient.ensureInfiniteQueryData(
-      stationsInfiniteListQueryOptions({
-        limit: STATIONS_PER_PAGE,
+    await context.queryClient.ensureQueryData(
+      stationsListQueryOptions({
+        limit: ALL_STATIONS_LIMIT,
         operative: statusToOperative(deps.status),
         q: deps.q,
         sort: sortToTuple(deps.sort)
@@ -139,22 +140,13 @@ function Page() {
   const [searchInputValue, setSearchInputValue] = useState(q || "");
   const [isToolbarStuck, setIsToolbarStuck] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const toolbarSentinelRef = useRef<HTMLDivElement | null>(null);
 
   const operative = statusToOperative(status);
   const sortTuple = sortToTuple(sort);
-  const {
-    data,
-    isPending,
-    isFetching,
-    isFetchingNextPage,
-    isPlaceholderData,
-    hasNextPage,
-    fetchNextPage
-  } = useInfiniteQuery({
-    ...stationsInfiniteListQueryOptions({
-      limit: STATIONS_PER_PAGE,
+  const { data, isPending, isFetching, isPlaceholderData } = useQuery({
+    ...stationsListQueryOptions({
+      limit: ALL_STATIONS_LIMIT,
       operative,
       q,
       sort: sortTuple
@@ -188,25 +180,6 @@ function Page() {
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const sentinel = loadMoreRef.current;
-    if (!sentinel || !hasNextPage || isFetchingNextPage || isPlaceholderData) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          void fetchNextPage();
-        }
-      },
-      { rootMargin: "300px 0px" }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage, isPlaceholderData]);
 
   const handleSearchChange = (value: string) => {
     setSearchInputValue(value);
@@ -268,8 +241,8 @@ function Page() {
     });
   };
 
-  const total = data?.pages[0]?.meta.total ?? 0;
-  const stations = data?.pages.flatMap((p) => p.data) ?? [];
+  const total = data?.meta.total ?? 0;
+  const stations = data?.data ?? [];
   const hasActiveFilters = Boolean(q?.trim()) || status !== DEFAULT_SEARCH.status;
 
   const showSkeleton = isPending;
@@ -410,23 +383,10 @@ function Page() {
             onReset={handleResetFilters}
           />
         ) : (
-          <>
-            <StationsList
-              stations={stations}
-              isUpdating={isUpdatingQuery}
-            />
-            {hasNextPage ? (
-              <div
-                ref={loadMoreRef}
-                role="status"
-                aria-label="Cargando más estaciones"
-                className="flex h-12 items-center justify-center">
-                {isFetchingNextPage ? (
-                  <SpinnerIcon className="size-5 animate-spin text-muted-foreground" />
-                ) : null}
-              </div>
-            ) : null}
-          </>
+          <StationsList
+            stations={stations}
+            isUpdating={isUpdatingQuery}
+          />
         )}
       </section>
     </div>
@@ -510,7 +470,7 @@ function StationsEmptyState({
 function StationsListSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: STATIONS_PER_PAGE }).map((_, i) => (
+      {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
         <StationCardSkeleton key={i} />
       ))}
     </div>

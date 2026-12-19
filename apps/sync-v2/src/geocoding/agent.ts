@@ -84,10 +84,10 @@ export async function runGeocodingAgent(
 
   const steps: GeocodingStepTrace[] = result.steps.map((step, index) => toStepTrace(step, index));
 
-  let totalInputTokens = result.totalUsage?.inputTokens ?? null;
-  let totalCachedInputTokens = result.totalUsage?.inputTokenDetails?.cacheReadTokens ?? null;
-  let totalOutputTokens = result.totalUsage?.outputTokens ?? null;
-  let totalTokens = result.totalUsage?.totalTokens ?? null;
+  let totalInputTokens = result.usage?.inputTokens ?? null;
+  let totalCachedInputTokens = result.usage?.inputTokenDetails?.cacheReadTokens ?? null;
+  let totalOutputTokens = result.usage?.outputTokens ?? null;
+  let totalTokens = result.usage?.totalTokens ?? null;
 
   let parsed = tryParseAgentOutput(result.text);
 
@@ -97,7 +97,7 @@ export async function runGeocodingAgent(
   if (!parsed) {
     const finalizeMessages = [
       { role: "user" as const, content: userPrompt },
-      ...result.response.messages,
+      ...result.responseMessages,
       {
         role: "user" as const,
         content:
@@ -125,13 +125,13 @@ export async function runGeocodingAgent(
         steps.push(toStepTrace(step, steps.length));
       }
 
-      totalInputTokens = sumTokens(totalInputTokens, structured.totalUsage?.inputTokens);
+      totalInputTokens = sumTokens(totalInputTokens, structured.usage?.inputTokens);
       totalCachedInputTokens = sumTokens(
         totalCachedInputTokens,
-        structured.totalUsage?.inputTokenDetails?.cacheReadTokens
+        structured.usage?.inputTokenDetails?.cacheReadTokens
       );
-      totalOutputTokens = sumTokens(totalOutputTokens, structured.totalUsage?.outputTokens);
-      totalTokens = sumTokens(totalTokens, structured.totalUsage?.totalTokens);
+      totalOutputTokens = sumTokens(totalOutputTokens, structured.usage?.outputTokens);
+      totalTokens = sumTokens(totalTokens, structured.usage?.totalTokens);
 
       parsed = structured.output ?? tryParseAgentOutput(structured.text);
     } catch {
@@ -153,13 +153,13 @@ export async function runGeocodingAgent(
         steps.push(toStepTrace(step, steps.length));
       }
 
-      totalInputTokens = sumTokens(totalInputTokens, plain.totalUsage?.inputTokens);
+      totalInputTokens = sumTokens(totalInputTokens, plain.usage?.inputTokens);
       totalCachedInputTokens = sumTokens(
         totalCachedInputTokens,
-        plain.totalUsage?.inputTokenDetails?.cacheReadTokens
+        plain.usage?.inputTokenDetails?.cacheReadTokens
       );
-      totalOutputTokens = sumTokens(totalOutputTokens, plain.totalUsage?.outputTokens);
-      totalTokens = sumTokens(totalTokens, plain.totalUsage?.totalTokens);
+      totalOutputTokens = sumTokens(totalOutputTokens, plain.usage?.outputTokens);
+      totalTokens = sumTokens(totalTokens, plain.usage?.totalTokens);
 
       parsed = tryParseAgentOutput(plain.text);
     }

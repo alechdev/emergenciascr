@@ -31,6 +31,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .cache
 *.tsbuildinfo
 
+# local evaluation data and run outputs (scraped news articles, results)
+apps/sync-v2/eval/**/*.json
+
 # IntelliJ based IDEs
 .idea
 

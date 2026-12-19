@@ -79,6 +79,7 @@
       "dependencies": {
         "@ai-sdk/openai-compatible": "^3.0.105",
         "@emergenciascr/db": "workspace:*",
+        "@emergenciascr/lib": "workspace:*",
         "@emergenciascr/sigae": "workspace:*",
         "@emergenciascr/sync-domain": "workspace:*",
         "@opentelemetry/api": "^1.9.0",

@@ -9,15 +9,18 @@
     "start": "bun run --no-install dist/index.mjs",
     "adopt-legacy-open": "bun run --no-install dist/adopt-legacy-open.mjs",
     "eval:geocoding": "tsx src/eval-geocoding.ts",
+    "eval:news-gate": "tsx eval/news-gate/run.ts",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsgo --noEmit",
+    "eval:incident-match": "tsx eval/incident-match/run.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.105",
     "@emergenciascr/db": "workspace:*",
+    "@emergenciascr/lib": "workspace:*",
     "@emergenciascr/sigae": "workspace:*",
     "@emergenciascr/sync-domain": "workspace:*",
     "@opentelemetry/api": "^1.9.0",

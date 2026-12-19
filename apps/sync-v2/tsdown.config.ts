@@ -6,5 +6,8 @@ export default defineConfig({
   platform: "node",
   clean: true,
   sourcemap: true,
-  noExternal: [/@emergenciascr\/.*/]
+  noExternal: [/@emergenciascr\/.*/],
+  // Static agent instructions sit next to agent.ts in src and are loaded relative to the
+  // bundled entry (dist/index.mjs) at runtime.
+  copy: ["./src/news/agent/instructions.md"]
 });

@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-export const GEOCODING_USER_AGENT = "emergenciascr-sync/1.0 (+https://emergenciascr.com)";
+import { AI_USER_AGENT } from "@/lib/ai/model";
+
+export const GEOCODING_USER_AGENT = AI_USER_AGENT;
 
 export const GEOCODING_PRECISIONS = ["landmark", "street", "area", "station"] as const;
 export type GeocodingPrecision = (typeof GEOCODING_PRECISIONS)[number];

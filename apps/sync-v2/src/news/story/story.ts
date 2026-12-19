@@ -1,6 +1,8 @@
 import { generateText, type LanguageModel } from "ai";
 import { randomUUID } from "node:crypto";
 
+import { AI_USER_AGENT } from "@/lib/ai/model";
+
 import { loadIncidentStoryInstructions } from "./lib/instructions";
 import {
   IncidentStoryOutputSchema,
@@ -21,8 +23,7 @@ export {
   parseIncidentStoryOutput
 };
 
-export const INCIDENT_STORY_USER_AGENT =
-  "emergenciascr-news-story/0.1 (+https://emergenciascr.com)";
+export const INCIDENT_STORY_USER_AGENT = AI_USER_AGENT;
 const DEFAULT_STORY_TIMEOUT_MS = 60_000;
 
 export interface RunIncidentStoryParams {

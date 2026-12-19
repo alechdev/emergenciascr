@@ -1,7 +1,8 @@
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 
-import { NEWS_SCRAPER_USER_AGENT, type FetchLike } from "../types";
+import { AI_USER_AGENT } from "@/lib/ai/model";
 
+import type { FetchLike } from "../types";
 import type { StoryIncidentContext, StorySourceArticle } from "./lib/prompt";
 
 const REWRITE_GATE_TIMEOUT_MS = 12_000;
@@ -148,7 +149,7 @@ export async function evaluateStoryRewriteGate(
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${params.apiKey}`,
-            "User-Agent": NEWS_SCRAPER_USER_AGENT
+            "User-Agent": AI_USER_AGENT
           },
           body: JSON.stringify({
             model: params.model,

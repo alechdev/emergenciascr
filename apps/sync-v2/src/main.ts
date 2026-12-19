@@ -17,7 +17,6 @@ import { expectOk } from "@/lib/sigae";
 import { createNewsAgentModel } from "@/news/agent/agent";
 import { evaluateNewsGate } from "@/news/gate";
 import { evaluateStoryRewriteGate } from "@/news/story/rewrite-gate";
-import { INCIDENT_STORY_USER_AGENT } from "@/news/story/story";
 import {
   DISCOVERY_JOB_NAME,
   GAP_FILL_JOB_NAME,
@@ -254,8 +253,7 @@ async function main(): Promise<void> {
       const storyModel = createOpenAICompatibleModel({
         baseURL,
         apiKey,
-        model: env.OPENAI_MODEL,
-        userAgent: INCIDENT_STORY_USER_AGENT
+        model: env.OPENAI_MODEL
       });
       workers.push(
         createIncidentStoryWorker({

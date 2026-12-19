@@ -13,7 +13,7 @@ import { generateText, stepCountIs, type LanguageModel } from "ai";
  */
 import { randomUUID } from "node:crypto";
 
-import { createOpenAICompatibleModel } from "@/lib/ai/model";
+import { AI_USER_AGENT, createOpenAICompatibleModel } from "@/lib/ai/model";
 
 import { loadIncidentMatchInstructions } from "./lib/instructions";
 import { parseIncidentMatchOutput, type IncidentMatchOutput } from "./lib/output";
@@ -26,8 +26,7 @@ export type { IncidentMatchOutput, NewsArticleInput };
 export { IncidentMatchOutputSchema, parseIncidentMatchOutput } from "./lib/output";
 export { buildIncidentMatchPrompt } from "./lib/prompt";
 
-export const INCIDENT_MATCH_USER_AGENT =
-  "emergenciascr-news-match/0.1 (+https://emergenciascr.com)";
+export const INCIDENT_MATCH_USER_AGENT = AI_USER_AGENT;
 export const DEFAULT_MATCH_MAX_STEPS = 12;
 const DEFAULT_MATCH_TIMEOUT_MS = 120_000;
 

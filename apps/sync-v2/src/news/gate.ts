@@ -1,6 +1,8 @@
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 
-import { NEWS_OUTLET_LABELS, NEWS_SCRAPER_USER_AGENT, type FetchLike } from "./types";
+import { AI_USER_AGENT } from "@/lib/ai/model";
+
+import { NEWS_OUTLET_LABELS, type FetchLike } from "./types";
 
 import type { NewsOutlet } from "@emergenciascr/db/schema";
 
@@ -137,7 +139,7 @@ export async function evaluateNewsGate(params: RunNewsGateParams): Promise<NewsG
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${params.apiKey}`,
-            "User-Agent": NEWS_SCRAPER_USER_AGENT
+            "User-Agent": AI_USER_AGENT
           },
           body: JSON.stringify({
             model: params.model,

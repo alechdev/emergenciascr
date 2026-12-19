@@ -2,6 +2,8 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 
 import type { LanguageModel } from "ai";
 
+export const AI_USER_AGENT = "emergenciascr-sync/1.0 (+https://emergenciascr.com)";
+
 export interface OpenAICompatibleModelConfig {
   baseURL: string;
   apiKey: string;
@@ -19,7 +21,7 @@ export function createOpenAICompatibleModel(config: OpenAICompatibleModelConfig)
     name: config.name ?? "openai-compatible",
     baseURL: config.baseURL,
     apiKey: config.apiKey,
-    ...(config.userAgent ? { headers: { "User-Agent": config.userAgent } } : {}),
+    headers: { "User-Agent": config.userAgent ?? AI_USER_AGENT },
     supportsStructuredOutputs: config.supportsStructuredOutputs ?? true
   });
   return provider(config.model);

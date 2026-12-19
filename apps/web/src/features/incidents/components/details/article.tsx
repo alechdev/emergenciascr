@@ -7,6 +7,7 @@ import {
 import { isKnownDate } from "@emergenciascr/lib/missing-date";
 import { Link } from "@tanstack/react-router";
 
+import { StoryMarkdown } from "@/features/incidents/components/details/story-markdown";
 import {
   DesktopPageToolbar,
   DesktopPageToolbarSkeleton
@@ -59,15 +60,17 @@ function calculateResponseTime(dispatchTime: Date, arrivalTime: Date): string {
 }
 
 export function IncidentHeader() {
-  const { incident, stations, responseTimes, timeline } = Route.useLoaderData();
+  const { incident, stations, responseTimes, timeline, story } = Route.useLoaderData();
 
   const attentionSeconds = getAttentionSeconds(incident.incidentTimestamp, timeline);
-  const deck = buildIncidentDeck({
-    isOpen: incident.isOpen,
-    stations,
-    responseTimes,
-    attentionSeconds
-  });
+  const deck =
+    story?.summary ??
+    buildIncidentDeck({
+      isOpen: incident.isOpen,
+      stations,
+      responseTimes,
+      attentionSeconds
+    });
 
   return (
     <header>
@@ -78,7 +81,7 @@ export function IncidentHeader() {
       />
       <IncidentOpenStatus />
       <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
-        {incident.headline}
+        {story?.headline ?? incident.headline}
       </h1>
       {deck && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty">{deck}</p>}
       <IncidentLeadFigure />
@@ -186,7 +189,16 @@ function joinTypeNames(...names: (string | null | undefined)[]): string {
 }
 
 export function IncidentStory() {
-  const { incident } = Route.useLoaderData();
+  const { incident, story } = Route.useLoaderData();
+
+  if (story) {
+    return (
+      <>
+        <StoryMarkdown markdown={story.bodyMarkdown} />
+        <StatisticsNote />
+      </>
+    );
+  }
 
   const incidentTimestamp = new Date(incident.incidentTimestamp);
   const alertType =
@@ -351,6 +363,19 @@ function ClassificationParagraph() {
     <p>
       Los bomberos en la escena confirman la categoría del incidente como "{actualTypeDisplay}".
     </p>
+  );
+}
+
+function StatisticsNote() {
+  const { incident } = Route.useLoaderData();
+  if (incident.statistics.currentYearCount === 0) return null;
+
+  return (
+    <section
+      aria-label="Estadísticas"
+      className="border-t border-border/60 pt-6 text-sm leading-relaxed text-muted-foreground">
+      <StatisticsParagraph />
+    </section>
   );
 }
 

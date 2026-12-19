@@ -12,6 +12,7 @@ import {
   DispatchedStations,
   DispatchedStationsSkeleton
 } from "@/features/incidents/components/details/dispatched-stations";
+import { MediaCoverageCarousel } from "@/features/incidents/components/details/media-coverage";
 import { getIncidentPage } from "@/features/incidents/functions/get-incident-page";
 import { Skeleton } from "@/features/shared/ui/skeleton";
 
@@ -92,11 +93,11 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const { incident, stations } = loaderData;
+    const { incident, stations, story } = loaderData;
 
-    const description = buildIncidentDescription(incident, stations);
-
-    const titleWithLocation = incident.headline;
+    const description = story?.summary ?? buildIncidentDescription(incident, stations);
+    const titleWithLocation = story?.headline ?? incident.headline;
+    const robotsDirective = story ? "index, follow" : "noindex, follow";
     const fullUrl = `${SITE_URL}/incidentes/${incident.slug}`;
     const ogImageUrl = `${SITE_URL}/media/incidents/${incident.id}/og`;
 
@@ -104,8 +105,8 @@ export const Route = createFileRoute("/_dashboard/incidentes/$slug")({
       meta: [
         { title: `${titleWithLocation} | EE-${incident.EEConsecutive}` },
         { name: "description", content: description },
-        { name: "robots", content: "noindex, follow" },
-        { name: "googlebot", content: "noindex, follow" },
+        { name: "robots", content: robotsDirective },
+        { name: "googlebot", content: robotsDirective },
         { property: "og:title", content: titleWithLocation },
         { property: "og:description", content: description },
         { property: "og:url", content: fullUrl },
@@ -171,16 +172,18 @@ function IncidentDetailSkeleton() {
 }
 
 function IncidenteDetailPage() {
-  const { incident, stations } = Route.useLoaderData();
+  const { incident, stations, story } = Route.useLoaderData();
 
-  const description = buildIncidentDescription(incident, stations);
+  const headline = story?.headline ?? incident.headline;
+  const description = story?.summary ?? buildIncidentDescription(incident, stations);
+  const dateModified = story?.updatedAt ?? incident.modifiedAt;
 
   const jsonLd = buildIncidentJsonLd({
-    title: incident.headline,
+    title: headline,
     description,
     url: `${SITE_URL}/incidentes/${incident.slug}`,
     datePublished: incident.incidentTimestamp,
-    dateModified: incident.modifiedAt,
+    dateModified,
     address: incident.address,
     latitude: incident.latitude,
     longitude: incident.longitude,
@@ -194,13 +197,16 @@ function IncidenteDetailPage() {
       <JsonLdScript data={jsonLd} />
       <MobilePageHeader
         backTo="/incidentes"
-        title={incident.headline}
-        trailing={<MobileHeaderShareButton title={incident.headline} />}
+        title={headline}
+        trailing={<MobileHeaderShareButton title={headline} />}
       />
       <article className={pageClassName}>
         <IncidentHeader />
         <div className={columnClassName}>
           <IncidentStory />
+        </div>
+        {story && story.sources.length > 0 && <MediaCoverageCarousel sources={story.sources} />}
+        <div className={columnClassName}>
           <Suspense fallback={<VehicleResponseTimesFallback />}>
             <VehicleResponseTimes />
           </Suspense>

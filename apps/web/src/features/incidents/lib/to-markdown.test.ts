@@ -43,7 +43,8 @@ function page(currentYear: number): IncidentPageData {
       { id: "dispatch", date: REPORTED_AT, title: "Despacho" },
       { id: "close", date: "2026-10-11T07:10:00.000Z", title: "Cierre" }
     ],
-    responseTimes: []
+    responseTimes: [],
+    story: null
   };
 }
 
@@ -61,5 +62,37 @@ describe("incidentPageToMarkdown", () => {
     const markdown = incidentPageToMarkdown(page(2025), new Date("2026-01-01T00:30:00.000Z"));
 
     expect(markdown).toContain("En lo que va del 2025 se han reportado 3 incidentes");
+  });
+
+  it("includes published story and media coverage when present", () => {
+    const data: IncidentPageData = {
+      ...page(2026),
+      story: {
+        headline: "Bomberos controla incendio en bodega de San José",
+        summary: "El fuego afectó 1.200 metros cuadrados sin personas heridas.",
+        bodyMarkdown: "El Cuerpo de Bomberos atendió la emergencia a las 8:25 p. m.",
+        updatedAt: "2026-10-11T04:00:00.000Z",
+        sources: [
+          {
+            id: 1,
+            outlet: "crhoy",
+            outletName: "CRHoy",
+            title: "Bomberos atiende incendio en San José",
+            url: "https://crhoy.com/ejemplo",
+            imageUrl: "https://example.com/foto.jpg",
+            publishedAt: "2026-10-11T03:00:00.000Z"
+          }
+        ]
+      }
+    };
+
+    const markdown = incidentPageToMarkdown(data, new Date("2026-10-11T04:00:00.000Z"));
+
+    expect(markdown).toContain("# Bomberos controla incendio en bodega de San José");
+    expect(markdown).toContain("El fuego afectó 1.200 metros cuadrados sin personas heridas.");
+    expect(markdown).toContain("## Cobertura en medios");
+    expect(markdown).toContain(
+      "**CRHoy**: [Bomberos atiende incendio en San José](https://crhoy.com/ejemplo)"
+    );
   });
 });

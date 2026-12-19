@@ -1,4 +1,9 @@
-import { getSitemapStations } from "@emergenciascr/db/queries/sitemap";
+import {
+  getSitemapPublishedStoryIncidents,
+  getSitemapStations
+} from "@emergenciascr/db/queries/sitemap";
+import { getIncidentTitle } from "@emergenciascr/lib/incidents/formatters";
+import { buildIncidentSlug } from "@emergenciascr/lib/slug";
 
 import { SITE_URL } from "@/lib/site";
 
@@ -6,6 +11,7 @@ const SIX_HOURS_SECONDS = 6 * 60 * 60;
 
 type UrlEntry = {
   loc: string;
+  lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 };
@@ -35,6 +41,9 @@ function buildUrlSetXml(entries: UrlEntry[]): string {
   for (const entry of entries) {
     xml += "  <url>\n";
     xml += `    <loc>${escapeXml(entry.loc)}</loc>\n`;
+    if (entry.lastmod) {
+      xml += `    <lastmod>${escapeXml(entry.lastmod)}</lastmod>\n`;
+    }
     if (entry.changefreq) {
       xml += `    <changefreq>${entry.changefreq}</changefreq>\n`;
     }
@@ -49,7 +58,28 @@ function buildUrlSetXml(entries: UrlEntry[]): string {
 }
 
 export async function buildSitemapResponse(): Promise<Response> {
-  const stations = await getSitemapStations();
+  const [stations, storyIncidents] = await Promise.all([
+    getSitemapStations(),
+    getSitemapPublishedStoryIncidents()
+  ]);
+
+  const incidentEntries: UrlEntry[] = storyIncidents.map((row) => {
+    const title = getIncidentTitle(
+      row.importantDetails,
+      row.specificIncidentTypeName,
+      row.incidentTypeName,
+      {
+        districtName: row.districtName,
+        cantonName: row.cantonName,
+        provinceName: row.provinceName
+      }
+    );
+    const slug = buildIncidentSlug(row.id, title, row.incidentTimestamp);
+    return {
+      loc: `${SITE_URL}/incidentes/${slug}`,
+      lastmod: row.storyUpdatedAt.toISOString()
+    };
+  });
 
   const xml = buildUrlSetXml([
     { loc: `${SITE_URL}/`, changefreq: "daily", priority: "1.0" },
@@ -58,7 +88,8 @@ export async function buildSitemapResponse(): Promise<Response> {
     ...stations.map((station) => ({
       loc: `${SITE_URL}/estaciones/${encodeURIComponent(station.name)}`,
       changefreq: "daily" as const
-    }))
+    })),
+    ...incidentEntries
   ]);
 
   return xmlResponse(xml, SIX_HOURS_SECONDS);

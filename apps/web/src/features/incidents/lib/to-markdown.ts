@@ -163,7 +163,7 @@ function contextSection(page: IncidentPageData, now: Date): string | null {
 }
 
 export function incidentPageToMarkdown(page: IncidentPageData, now = new Date()): string {
-  const { incident } = page;
+  const { incident, story } = page;
   const url = `${SITE_URL}/incidentes/${incident.slug}`;
   const status = incident.isOpen ? "abierto" : "cerrado";
   const dispatchType = joinTypes(incident.dispatchTypeName, incident.specificDispatchTypeName);
@@ -192,10 +192,23 @@ export function incidentPageToMarkdown(page: IncidentPageData, now = new Date())
     )
   ].filter((line): line is string => Boolean(line));
 
+  const mediaCoverage =
+    story && story.sources.length > 0
+      ? `## Cobertura en medios\n\n${story.sources
+          .map(
+            (source) =>
+              `- **${source.outletName}**: [${source.title}](${source.url}) (${formatDateTime(source.publishedAt)})`
+          )
+          .join("\n")}`
+      : null;
+
   const sections = [
-    `# ${incident.headline}`,
+    `# ${story?.headline ?? incident.headline}`,
+    story?.summary ?? null,
     incident.isOpen ? "Incidente en progreso." : null,
+    story?.bodyMarkdown ?? null,
     facts.join("\n"),
+    mediaCoverage,
     stationsSection(page.stations),
     responseTimesSection(page.responseTimes),
     timelineSection(page),

@@ -1,4 +1,4 @@
-import { getIncidentById } from "@emergenciascr/db/queries/incidents";
+import { getIncidentById, getPublishedIncidentStory } from "@emergenciascr/db/queries/incidents";
 import {
   getFirstValidCoordinatePair,
   resolveIncidentCoordinates,
@@ -23,6 +23,8 @@ import { z } from "zod";
 
 import { getIncidentStatistics } from "@/features/incidents/server/statistics";
 import { buildMapImageUrl, buildStationImageUrl } from "@/features/shared/server/media-url";
+
+import type { NewsOutlet } from "@emergenciascr/db/schema";
 
 type IncidentPageTypeNames = {
   dispatchTypeName: string | null;
@@ -98,11 +100,40 @@ type IncidentPageIncident = {
   statistics: IncidentPageStatistics;
 } & IncidentPageTypeNames;
 
+const NEWS_OUTLET_LABELS: Record<NewsOutlet, string> = {
+  crhoy: "CRHoy",
+  teletica: "Teletica",
+  nacion: "La Nación",
+  repretel: "Repretel",
+  lateja: "La Teja",
+  diarioextra: "Diario Extra",
+  observador: "El Observador CR"
+};
+
+type IncidentPageNewsSource = {
+  id: number;
+  outlet: NewsOutlet;
+  outletName: string;
+  title: string;
+  url: string;
+  imageUrl: string | null;
+  publishedAt: string;
+};
+
+type IncidentPageStory = {
+  headline: string;
+  summary: string;
+  bodyMarkdown: string;
+  updatedAt: string;
+  sources: IncidentPageNewsSource[];
+};
+
 type IncidentPageData = {
   incident: IncidentPageIncident;
   stations: IncidentPageStation[];
   timeline: IncidentPageTimelineEvent[];
   responseTimes: IncidentPageResponseTime[];
+  story: IncidentPageStory | null;
 };
 
 function parseIncidentIdFromSlug(slug: string): number | null {
@@ -158,13 +189,16 @@ export const getIncidentPage = createServerFn({ method: "GET" })
       fallbackLongitude: fallbackCoordinates?.longitude
     });
 
-    const statistics = await getIncidentStatistics({
-      incidentTimestamp: incident.incidentTimestamp,
-      incidentCode: incident.incidentCode,
-      specificIncidentCode: incident.specificIncidentCode,
-      cantonId: incident.cantonId,
-      cantonName: incident.canton?.name ?? null
-    });
+    const [statistics, publishedStory] = await Promise.all([
+      getIncidentStatistics({
+        incidentTimestamp: incident.incidentTimestamp,
+        incidentCode: incident.incidentCode,
+        specificIncidentCode: incident.specificIncidentCode,
+        cantonId: incident.cantonId,
+        cantonName: incident.canton?.name ?? null
+      }),
+      getPublishedIncidentStory(incident.id)
+    ]);
 
     const stations: IncidentPageStation[] = buildDispatchedStationsSummary(incident).map(
       (station) => ({
@@ -251,14 +285,33 @@ export const getIncidentPage = createServerFn({ method: "GET" })
       },
       stations,
       timeline,
-      responseTimes
+      responseTimes,
+      story: publishedStory
+        ? {
+            headline: publishedStory.headline,
+            summary: publishedStory.summary,
+            bodyMarkdown: publishedStory.bodyMarkdown,
+            updatedAt: publishedStory.updatedAt.toISOString(),
+            sources: publishedStory.sources.map((source) => ({
+              id: source.id,
+              outlet: source.outlet,
+              outletName: NEWS_OUTLET_LABELS[source.outlet],
+              title: source.title,
+              url: source.canonicalUrl,
+              imageUrl: source.imageUrl,
+              publishedAt: source.publishedAt.toISOString()
+            }))
+          }
+        : null
     };
   });
 
 export type {
   IncidentPageData,
   IncidentPageIncident,
+  IncidentPageNewsSource,
   IncidentPageResponseTime,
   IncidentPageStation,
+  IncidentPageStory,
   IncidentPageTimelineEvent
 };

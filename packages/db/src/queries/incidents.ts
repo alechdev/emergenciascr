@@ -5,11 +5,13 @@ import {
   dispatchedVehicles,
   districts,
   incidents,
+  incidentStories,
   incidentTypes,
+  newsArticles,
   provinces,
   stations as stationsTable
 } from "@emergenciascr/db/schema";
-import { type SQL, and, between, eq, gte, ilike, inArray, lte, or, sql } from "drizzle-orm";
+import { type SQL, and, between, desc, eq, gte, ilike, inArray, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 // Create aliases for the incident_types table since we join it multiple times
@@ -554,6 +556,47 @@ export async function getExistingIncidentIds(ids: number[]) {
     .from(incidents)
     .where(inArray(incidents.id, ids));
   return rows.map((r) => r.id);
+}
+
+export async function getPublishedIncidentStory(incidentId: number) {
+  const [story] = await db
+    .select({
+      headline: incidentStories.headline,
+      summary: incidentStories.summary,
+      bodyMarkdown: incidentStories.bodyMarkdown,
+      sourceArticleIds: incidentStories.sourceArticleIds,
+      updatedAt: incidentStories.updatedAt
+    })
+    .from(incidentStories)
+    .where(and(eq(incidentStories.incidentId, incidentId), eq(incidentStories.status, "published")))
+    .limit(1);
+
+  if (!story) return null;
+
+  const sourceIds = Array.isArray(story.sourceArticleIds) ? story.sourceArticleIds : [];
+  const sources =
+    sourceIds.length > 0
+      ? await db
+          .select({
+            id: newsArticles.id,
+            outlet: newsArticles.outlet,
+            title: newsArticles.title,
+            canonicalUrl: newsArticles.canonicalUrl,
+            imageUrl: newsArticles.imageUrl,
+            publishedAt: newsArticles.publishedAt
+          })
+          .from(newsArticles)
+          .where(inArray(newsArticles.id, sourceIds))
+          .orderBy(desc(newsArticles.publishedAt))
+      : [];
+
+  return {
+    headline: story.headline,
+    summary: story.summary,
+    bodyMarkdown: story.bodyMarkdown,
+    updatedAt: story.updatedAt,
+    sources
+  };
 }
 
 // Type exports

@@ -28,6 +28,14 @@ function formatPublishedAt(publishedAt: string): string {
   return `${date.toISOString()} (${local} Costa Rica)`;
 }
 
+const MAX_ARTICLE_CHARS = 12_000;
+
+function sanitizeArticleBody(content: string): string {
+  const capped =
+    content.length > MAX_ARTICLE_CHARS ? `${content.slice(0, MAX_ARTICLE_CHARS)}\n[...]` : content;
+  return capped.replace(/<\/article_body>/gi, "&lt;/article_body&gt;");
+}
+
 export function buildIncidentMatchPrompt(article: NewsArticleInput): string {
   return [
     `Medio: ${article.outletName}`,
@@ -35,7 +43,8 @@ export function buildIncidentMatchPrompt(article: NewsArticleInput): string {
     `Título: ${article.title}`,
     `URL: ${article.url}`,
     "",
-    "Texto del artículo:",
-    article.content
+    "<article_body>",
+    sanitizeArticleBody(article.content),
+    "</article_body>"
   ].join("\n");
 }

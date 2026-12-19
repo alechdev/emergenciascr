@@ -61,6 +61,30 @@ export const geocodeDecisionChecks = meter.createCounter("sync.geocode.decisions
   description: "Re-geocoding decision model checks by outcome (rerun, skip, error)"
 });
 
+export const newsArticlesFetched = meter.createCounter("sync.news.articles.fetched", {
+  description: "News articles ingested by outlet and prefilter outcome"
+});
+
+export const newsGateResults = meter.createCounter("sync.news.gate.results", {
+  description: "News decision-gate outcomes by outlet and decision (pass, reject, fail_open, error)"
+});
+
+export const newsMatchResults = meter.createCounter("sync.news.match.results", {
+  description: "News incident-matching outcomes by outlet and status (matched, unmatched, failed)"
+});
+
+export const newsMatchTokens = meter.createCounter("sync.news.match.tokens", {
+  description: "News incident-matching LLM tokens by type (input, output)"
+});
+
+export const newsStoryResults = meter.createCounter("sync.news.story.results", {
+  description: "Synthesized incident story outcomes by status (published, gated, failed)"
+});
+
+export const newsStoryTokens = meter.createCounter("sync.news.story.tokens", {
+  description: "Synthesized incident story LLM tokens by type (input, output)"
+});
+
 /**
  * Reports tracked incidents per phase (from `incident_sync_state`) on every metric
  * collection. Call the returned function before closing the database.

@@ -57,6 +57,13 @@
       "when": 1797236527167,
       "tag": "20261214082207_agentic-geocoding",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797664112981,
+      "tag": "20261219070832_news-pipeline",
+      "breakpoints": true
     }
   ]
 }

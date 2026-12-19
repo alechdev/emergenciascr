@@ -44,7 +44,7 @@ export type JobProcessor<Data, Result> = (job: Job<Data>, token?: string) => Pro
 export function createWorker<Data, Result>(
   name: string,
   processor: JobProcessor<Data, Result>,
-  options: { concurrency: number; maxStalledCount?: number }
+  options: { concurrency: number; maxStalledCount?: number; lockDuration?: number }
 ): Worker<Data, Result> {
   const log = logger.child({ queue: name });
 
@@ -72,7 +72,10 @@ export function createWorker<Data, Result>(
       connection: redis,
       telemetry: new BullMQOtel(TRACER_NAME),
       concurrency: options.concurrency,
-      ...(options.maxStalledCount === undefined ? {} : { maxStalledCount: options.maxStalledCount })
+      ...(options.maxStalledCount === undefined
+        ? {}
+        : { maxStalledCount: options.maxStalledCount }),
+      ...(options.lockDuration === undefined ? {} : { lockDuration: options.lockDuration })
     }
   );
 

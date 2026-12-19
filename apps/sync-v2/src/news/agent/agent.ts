@@ -1,3 +1,4 @@
+import { generateText, stepCountIs, type LanguageModel } from "ai";
 /**
  * Incident-matching agent: model configuration and tool-calling loop.
  *
@@ -10,8 +11,9 @@
  *
  * Evals live outside this directory at apps/sync-v2/eval/incident-match.
  */
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { generateText, stepCountIs, type LanguageModel } from "ai";
+import { randomUUID } from "node:crypto";
+
+import { createOpenAICompatibleModel } from "@/lib/ai/model";
 
 import { loadIncidentMatchInstructions } from "./lib/instructions";
 import { parseIncidentMatchOutput, type IncidentMatchOutput } from "./lib/output";
@@ -27,6 +29,7 @@ export { buildIncidentMatchPrompt } from "./lib/prompt";
 export const INCIDENT_MATCH_USER_AGENT =
   "emergenciascr-news-match/0.1 (+https://emergenciascr.com)";
 export const DEFAULT_MATCH_MAX_STEPS = 12;
+const DEFAULT_MATCH_TIMEOUT_MS = 120_000;
 
 export interface IncidentMatchToolCallTrace {
   toolName: string;
@@ -61,14 +64,10 @@ export function createNewsAgentModel(config: {
   apiKey: string;
   model: string;
 }): LanguageModel {
-  const provider = createOpenAICompatible({
-    name: "openai-compatible",
-    baseURL: config.baseURL,
-    apiKey: config.apiKey,
-    headers: { "User-Agent": INCIDENT_MATCH_USER_AGENT },
-    supportsStructuredOutputs: true
+  return createOpenAICompatibleModel({
+    ...config,
+    userAgent: INCIDENT_MATCH_USER_AGENT
   });
-  return provider(config.model);
 }
 
 function summarizeToolOutput(output: unknown): unknown {
@@ -112,6 +111,13 @@ export async function runIncidentMatchAgent(
   const instructions = loadIncidentMatchInstructions();
   const tools = createIncidentSearchTools(params.database);
   const prompt = buildIncidentMatchPrompt(params.article);
+  const headers = {
+    "User-Agent": INCIDENT_MATCH_USER_AGENT,
+    "x-session-affinity": randomUUID()
+  };
+  const abortSignal = params.abortSignal
+    ? AbortSignal.any([params.abortSignal, AbortSignal.timeout(DEFAULT_MATCH_TIMEOUT_MS)])
+    : AbortSignal.timeout(DEFAULT_MATCH_TIMEOUT_MS);
 
   const result = await generateText({
     model: params.model,
@@ -120,7 +126,12 @@ export async function runIncidentMatchAgent(
     tools,
     stopWhen: stepCountIs(maxSteps),
     temperature: 0,
-    abortSignal: params.abortSignal
+    headers,
+    experimental_telemetry: {
+      isEnabled: true,
+      functionId: "news-match"
+    },
+    abortSignal
   });
 
   const steps: IncidentMatchStepTrace[] = result.steps.map((step, index) => ({
@@ -158,7 +169,12 @@ export async function runIncidentMatchAgent(
         system: instructions,
         messages: finalizeMessages,
         temperature: 0,
-        abortSignal: params.abortSignal
+        headers,
+        experimental_telemetry: {
+          isEnabled: true,
+          functionId: "news-match-finalize"
+        },
+        abortSignal
       });
       rawText = finalized.text;
       output = parseIncidentMatchOutput(rawText);

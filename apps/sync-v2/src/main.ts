@@ -8,11 +8,16 @@ import { lastSigaeSuccessAt, sigae } from "@/config/sigae";
 import { createOpenAIModel } from "@/geocoding/agent";
 import { shouldRegeocodeWithDecisionModel } from "@/geocoding/decision";
 import { createRedisDailyQuotaLimiter } from "@/geocoding/quota";
+import { createOpenAICompatibleModel } from "@/lib/ai/model";
 import { type HealthServer, startHealthServer } from "@/lib/health";
 import { removeFinishedJob, removeLegacyQueues } from "@/lib/jobs";
 import logger from "@/lib/logger";
 import { observeIncidentPhases, observeQueues } from "@/lib/metrics";
 import { expectOk } from "@/lib/sigae";
+import { createNewsAgentModel } from "@/news/agent/agent";
+import { evaluateNewsGate } from "@/news/gate";
+import { evaluateStoryRewriteGate } from "@/news/story/rewrite-gate";
+import { INCIDENT_STORY_USER_AGENT } from "@/news/story/story";
 import {
   DISCOVERY_JOB_NAME,
   GAP_FILL_JOB_NAME,
@@ -20,11 +25,23 @@ import {
 } from "@/queues/incidentDiscovery.queue";
 import { createGeocodeScheduler } from "@/queues/incidentGeocode.queue";
 import { createPollScheduler } from "@/queues/incidentPoll.queue";
+import { createIncidentStoryScheduler } from "@/queues/incidentStory.queue";
 import { allQueues } from "@/queues/index";
+import {
+  NEWS_FETCH_JOB_NAME,
+  NEWS_REMATCH_JOB_NAME,
+  newsFetchQueue
+} from "@/queues/newsFetch.queue";
+import { createNewsGateScheduler } from "@/queues/newsGate.queue";
+import { createNewsMatchScheduler } from "@/queues/newsMatch.queue";
 import { referenceQueue } from "@/queues/reference.queue";
 import { createIncidentDiscoveryWorker } from "@/workers/incidentDiscovery.worker";
 import { createIncidentGeocodeWorker } from "@/workers/incidentGeocode.worker";
 import { createIncidentPollWorker } from "@/workers/incidentPoll.worker";
+import { createIncidentStoryWorker } from "@/workers/incidentStory.worker";
+import { createNewsFetchWorker } from "@/workers/newsFetch.worker";
+import { createNewsGateWorker } from "@/workers/newsGate.worker";
+import { createNewsMatchWorker } from "@/workers/newsMatch.worker";
 import { createReferenceWorker } from "@/workers/reference.worker";
 import { createStationsWorker } from "@/workers/stations.worker";
 import { createVehiclesWorker } from "@/workers/vehicles.worker";
@@ -46,16 +63,27 @@ interface Scheduler {
 }
 
 /** The only job schedulers each queue should have; any other one is left over and removed. */
-const SCHEDULERS = new Map<Queue, Scheduler[]>([
-  [referenceQueue, [{ id: "reference", pattern: "0 */12 * * *", name: "reference" }]],
-  [
-    incidentDiscoveryQueue,
+function buildExpectedSchedulers(): Map<Queue, Scheduler[]> {
+  const schedulers = new Map<Queue, Scheduler[]>([
+    [referenceQueue, [{ id: "reference", pattern: "0 */12 * * *", name: "reference" }]],
     [
-      { id: "incident-discovery", pattern: "* * * * *", name: DISCOVERY_JOB_NAME },
-      { id: "incident-gap-fill", pattern: "30 * * * *", name: GAP_FILL_JOB_NAME }
+      incidentDiscoveryQueue,
+      [
+        { id: "incident-discovery", pattern: "* * * * *", name: DISCOVERY_JOB_NAME },
+        { id: "incident-gap-fill", pattern: "30 * * * *", name: GAP_FILL_JOB_NAME }
+      ]
     ]
-  ]
-]);
+  ]);
+
+  if (env.NEWS_SYNC_ENABLED) {
+    schedulers.set(newsFetchQueue, [
+      { id: "news-fetch", pattern: "*/10 * * * *", name: NEWS_FETCH_JOB_NAME },
+      { id: "news-rematch", pattern: "15,45 * * * *", name: NEWS_REMATCH_JOB_NAME }
+    ]);
+  }
+
+  return schedulers;
+}
 
 const shutdownController = new AbortController();
 const workers: Worker[] = [];
@@ -164,6 +192,103 @@ async function main(): Promise<void> {
   } else {
     logger.info("agentic geocoding is off: OPENAI_BASE_URL or OPENAI_API_KEY is not set");
   }
+
+  if (env.NEWS_SYNC_ENABLED) {
+    const aiConfigured = Boolean(env.OPENAI_BASE_URL && env.OPENAI_API_KEY);
+    const decisionModel = env.OPENAI_DECISION_MODEL;
+    const matchScheduler = aiConfigured ? createNewsMatchScheduler() : undefined;
+    const gateScheduler = aiConfigured && decisionModel ? createNewsGateScheduler() : undefined;
+    const storyScheduler = aiConfigured ? createIncidentStoryScheduler() : undefined;
+
+    workers.push(
+      createNewsFetchWorker({
+        db,
+        gateScheduler,
+        matchScheduler,
+        storyScheduler,
+        storyMinConfidence: env.NEWS_STORY_MIN_CONFIDENCE,
+        now,
+        signal: shutdownController.signal
+      })
+    );
+
+    if (aiConfigured && env.OPENAI_BASE_URL && env.OPENAI_API_KEY) {
+      const baseURL = env.OPENAI_BASE_URL;
+      const apiKey = env.OPENAI_API_KEY;
+
+      if (decisionModel) {
+        workers.push(
+          createNewsGateWorker({
+            db,
+            matchScheduler,
+            evaluateGate: (input) =>
+              evaluateNewsGate({
+                baseURL,
+                apiKey,
+                model: decisionModel,
+                input,
+                rejectThreshold: env.NEWS_GATE_REJECT_THRESHOLD
+              }),
+            now
+          })
+        );
+      }
+
+      const matchModel = createNewsAgentModel({
+        baseURL,
+        apiKey,
+        model: env.OPENAI_MODEL
+      });
+      workers.push(
+        createNewsMatchWorker({
+          db,
+          model: matchModel,
+          modelName: env.OPENAI_MODEL,
+          storyScheduler,
+          storyMinConfidence: env.NEWS_STORY_MIN_CONFIDENCE,
+          now,
+          signal: shutdownController.signal
+        })
+      );
+
+      const storyModel = createOpenAICompatibleModel({
+        baseURL,
+        apiKey,
+        model: env.OPENAI_MODEL,
+        userAgent: INCIDENT_STORY_USER_AGENT
+      });
+      workers.push(
+        createIncidentStoryWorker({
+          db,
+          model: storyModel,
+          modelName: env.OPENAI_MODEL,
+          minConfidence: env.NEWS_STORY_MIN_CONFIDENCE,
+          ...(decisionModel
+            ? {
+                evaluateRewriteGate: (input) =>
+                  evaluateStoryRewriteGate({
+                    baseURL,
+                    apiKey,
+                    model: decisionModel,
+                    input
+                  })
+              }
+            : {}),
+          now,
+          signal: shutdownController.signal
+        })
+      );
+    }
+
+    logger.info("news scraping pipeline enabled", {
+      model: aiConfigured ? env.OPENAI_MODEL : null,
+      decisionModel: aiConfigured ? (decisionModel ?? null) : null,
+      gateRejectThreshold: env.NEWS_GATE_REJECT_THRESHOLD,
+      storyMinConfidence: env.NEWS_STORY_MIN_CONFIDENCE
+    });
+  } else {
+    logger.info("news scraping pipeline is off: NEWS_SYNC_ENABLED is not true");
+  }
   queueEvents.push(...reference.queueEvents);
 
   // Reference data runs once at boot, then on the 12h cron. A boot job postponed by the
@@ -180,8 +305,9 @@ async function main(): Promise<void> {
 }
 
 async function syncSchedulers(): Promise<void> {
+  const schedulers = buildExpectedSchedulers();
   for (const queue of allQueues) {
-    const expected = SCHEDULERS.get(queue) ?? [];
+    const expected = schedulers.get(queue) ?? [];
     const existing = await queue.getJobSchedulers();
     for (const scheduler of existing) {
       const id = scheduler.id ?? scheduler.key;

@@ -1,6 +1,7 @@
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { type LanguageModel, Output, generateText, stepCountIs } from "ai";
 import { randomUUID } from "node:crypto";
+
+import { createOpenAICompatibleModel } from "@/lib/ai/model";
 
 import { GEOCODING_SYSTEM_PROMPT, buildGeocodingUserPrompt } from "./prompt";
 import { type GeocodingToolsConfig, createGeocodingTools } from "./tools";
@@ -23,14 +24,11 @@ export interface OpenAIConfig {
 }
 
 export function createOpenAIModel(config: OpenAIConfig): LanguageModel {
-  const provider = createOpenAICompatible({
+  return createOpenAICompatibleModel({
+    ...config,
     name: "openai",
-    baseURL: config.baseURL,
-    apiKey: config.apiKey,
-    headers: { "User-Agent": GEOCODING_USER_AGENT },
-    supportsStructuredOutputs: true
+    userAgent: GEOCODING_USER_AGENT
   });
-  return provider(config.model);
 }
 
 export interface RunGeocodingAgentParams {

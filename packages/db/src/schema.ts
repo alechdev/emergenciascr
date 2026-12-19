@@ -4,11 +4,13 @@ import {
   bigint,
   bigserial,
   boolean,
+  doublePrecision,
   index,
   integer,
   jsonb,
   numeric,
   pgTable,
+  primaryKey,
   text
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
@@ -381,6 +383,170 @@ export const incidentSyncState = pgTable(
   (table) => [index("incident_sync_state_phase_next_poll_idx").on(table.phase, table.nextPollAt)]
 );
 
+export const NEWS_OUTLETS = [
+  "crhoy",
+  "teletica",
+  "nacion",
+  "repretel",
+  "lateja",
+  "diarioextra",
+  "observador"
+] as const;
+export type NewsOutlet = (typeof NEWS_OUTLETS)[number];
+
+export const NEWS_ARTICLE_STATUSES = [
+  "prefilter_rejected",
+  "pending_gate",
+  "gate_rejected",
+  "pending_match",
+  "matched",
+  "unmatched",
+  "failed"
+] as const;
+export type NewsArticleStatus = (typeof NEWS_ARTICLE_STATUSES)[number];
+
+export const NEWS_MATCH_RUN_STATUSES = ["matched", "unmatched", "failed"] as const;
+export type NewsMatchRunStatus = (typeof NEWS_MATCH_RUN_STATUSES)[number];
+
+export const INCIDENT_STORY_STATUSES = ["published", "failed"] as const;
+export type IncidentStoryStatus = (typeof INCIDENT_STORY_STATUSES)[number];
+
+/**
+ * Scraped news articles from Costa Rican outlets, deduped by `canonicalUrl`. Tracks keyword
+ * prefiltering, decision-model gating, and incident-matching lifecycle.
+ */
+export const newsArticles = pgTable(
+  "news_articles",
+  {
+    id: bigserial({ mode: "number" }).primaryKey(),
+    outlet: text({ enum: NEWS_OUTLETS }).notNull(),
+    externalId: text(),
+    canonicalUrl: text().notNull().unique(),
+    title: text().notNull(),
+    excerpt: text(),
+    contentText: text().notNull(),
+    contentHash: text().notNull(),
+    section: text(),
+    author: text(),
+    imageUrl: text(),
+    publishedAt: timestamptz().notNull(),
+    modifiedAt: timestamptz(),
+    fetchedAt: timestamptz().notNull().defaultNow(),
+    keywordHits: text().array().notNull().default([]),
+    status: text({ enum: NEWS_ARTICLE_STATUSES }).notNull(),
+    gateProbability: doublePrecision(),
+    gateCategory: text(),
+    gateModel: text(),
+    gateCheckedAt: timestamptz(),
+    matchAttempts: integer().notNull().default(0),
+    lastMatchAttemptAt: timestamptz(),
+    lastError: text(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow()
+  },
+  (table) => [
+    index("news_articles_outlet_published_idx").on(table.outlet, table.publishedAt.desc()),
+    index("news_articles_status_updated_idx").on(table.status, table.updatedAt.desc()),
+    index("news_articles_published_idx").on(table.publishedAt.desc())
+  ]
+);
+
+/** Per-outlet polling watermark and health state for the news scraping queue. */
+export const newsOutletCursors = pgTable("news_outlet_cursors", {
+  outlet: text({ enum: NEWS_OUTLETS }).primaryKey(),
+  lastPublishedAt: timestamptz(),
+  lastPolledAt: timestamptz(),
+  lastSuccessAt: timestamptz(),
+  consecutiveFailures: integer().notNull().default(0),
+  lastError: text(),
+  articlesIngested: integer().notNull().default(0)
+});
+
+/**
+ * Audit log of every agentic news-to-incident matching run, including the full AI SDK
+ * tool-calling step trace so real-world matches can be inspected and improved.
+ */
+export const newsMatchRuns = pgTable(
+  "news_match_runs",
+  {
+    id: bigserial({ mode: "number" }).primaryKey(),
+    articleId: bigint({ mode: "number" })
+      .notNull()
+      .references(() => newsArticles.id, { onDelete: "cascade" }),
+    status: text({ enum: NEWS_MATCH_RUN_STATUSES }).notNull(),
+    model: text().notNull(),
+    contentHash: text().notNull(),
+    matchedIncidentIds: integer().array().notNull().default([]),
+    matches: jsonb().notNull().default([]),
+    notes: text(),
+    error: text(),
+    steps: jsonb().notNull().default([]),
+    stepCount: integer().notNull().default(0),
+    toolCalls: integer().notNull().default(0),
+    inputTokens: integer(),
+    outputTokens: integer(),
+    totalTokens: integer(),
+    durationMs: integer().notNull(),
+    createdAt: timestamptz().notNull().defaultNow()
+  },
+  (table) => [
+    index("news_match_runs_article_created_idx").on(table.articleId, table.createdAt.desc()),
+    index("news_match_runs_status_created_idx").on(table.status, table.createdAt.desc())
+  ]
+);
+
+/**
+ * Many-to-many link between matched news articles and SIGAE incidents. `incidentId` is not a
+ * foreign key so links survive incident re-syncs or upstream deletions.
+ */
+export const incidentNewsArticles = pgTable(
+  "incident_news_articles",
+  {
+    incidentId: integer().notNull(),
+    articleId: bigint({ mode: "number" })
+      .notNull()
+      .references(() => newsArticles.id, { onDelete: "cascade" }),
+    confidence: doublePrecision().notNull(),
+    reason: text().notNull(),
+    matchRunId: bigint({ mode: "number" }).references(() => newsMatchRuns.id, {
+      onDelete: "set null"
+    }),
+    matchedAt: timestamptz().notNull().defaultNow()
+  },
+  (table) => [
+    primaryKey({ columns: [table.incidentId, table.articleId] }),
+    index("incident_news_articles_incident_idx").on(table.incidentId),
+    index("incident_news_articles_article_idx").on(table.articleId)
+  ]
+);
+
+/**
+ * Synthesized journalistic narrative for a notable SIGAE incident backed by one or more
+ * high-confidence linked news articles. Presence of a `published` row gates search-engine
+ * indexing and sitemap inclusion.
+ */
+export const incidentStories = pgTable(
+  "incident_stories",
+  {
+    incidentId: integer().primaryKey(),
+    status: text({ enum: INCIDENT_STORY_STATUSES }).notNull(),
+    headline: text().notNull(),
+    summary: text().notNull(),
+    bodyMarkdown: text().notNull().default(""),
+    sourceArticleIds: bigint({ mode: "number" }).array().notNull().default([]),
+    inputHash: text().notNull(),
+    model: text().notNull(),
+    inputTokens: integer(),
+    outputTokens: integer(),
+    totalTokens: integer(),
+    durationMs: integer().notNull(),
+    error: text(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow()
+  },
+  (table) => [index("incident_stories_status_updated_idx").on(table.status, table.updatedAt.desc())]
+);
+
 export const provincesRelations = relations(provinces, ({ many }) => ({
   cantons: many(cantons)
 }));
@@ -509,6 +675,40 @@ export type SyncAnomaly = typeof syncAnomalies.$inferSelect;
 export type SyncAnomalyInsert = typeof syncAnomalies.$inferInsert;
 export type IncidentSyncState = typeof incidentSyncState.$inferSelect;
 export type IncidentSyncStateInsert = typeof incidentSyncState.$inferInsert;
+export const newsArticlesRelations = relations(newsArticles, ({ many }) => ({
+  matchRuns: many(newsMatchRuns),
+  incidentLinks: many(incidentNewsArticles)
+}));
+
+export const newsMatchRunsRelations = relations(newsMatchRuns, ({ one, many }) => ({
+  article: one(newsArticles, {
+    fields: [newsMatchRuns.articleId],
+    references: [newsArticles.id]
+  }),
+  incidentLinks: many(incidentNewsArticles)
+}));
+
+export const incidentNewsArticlesRelations = relations(incidentNewsArticles, ({ one }) => ({
+  article: one(newsArticles, {
+    fields: [incidentNewsArticles.articleId],
+    references: [newsArticles.id]
+  }),
+  matchRun: one(newsMatchRuns, {
+    fields: [incidentNewsArticles.matchRunId],
+    references: [newsMatchRuns.id]
+  })
+}));
+
 export type IncidentGeocodingRun = typeof incidentGeocodingRuns.$inferSelect;
 export type IncidentGeocodingRunInsert = typeof incidentGeocodingRuns.$inferInsert;
 export type VehicleStationHistory = typeof vehicleStationHistory.$inferSelect;
+export type NewsArticle = typeof newsArticles.$inferSelect;
+export type NewsArticleInsert = typeof newsArticles.$inferInsert;
+export type NewsOutletCursor = typeof newsOutletCursors.$inferSelect;
+export type NewsOutletCursorInsert = typeof newsOutletCursors.$inferInsert;
+export type NewsMatchRun = typeof newsMatchRuns.$inferSelect;
+export type NewsMatchRunInsert = typeof newsMatchRuns.$inferInsert;
+export type IncidentNewsArticle = typeof incidentNewsArticles.$inferSelect;
+export type IncidentNewsArticleInsert = typeof incidentNewsArticles.$inferInsert;
+export type IncidentStory = typeof incidentStories.$inferSelect;
+export type IncidentStoryInsert = typeof incidentStories.$inferInsert;

@@ -32,6 +32,15 @@ const EnvSchema = z.object({
   GOOGLE_MAPS_API_KEY: optional(z.string().min(1)),
   GOOGLE_MAPS_DAILY_LIMIT: optional(z.coerce.number().int().min(0)).transform(
     (value) => value ?? 250
+  ),
+  NEWS_SYNC_ENABLED: optional(z.enum(["true", "false", "1", "0"])).transform(
+    (value) => value === "true" || value === "1"
+  ),
+  NEWS_GATE_REJECT_THRESHOLD: optional(z.coerce.number().min(0).max(1)).transform(
+    (value) => value ?? 0.15
+  ),
+  NEWS_STORY_MIN_CONFIDENCE: optional(z.coerce.number().min(0).max(1)).transform(
+    (value) => value ?? 0.85
   )
 });
 
